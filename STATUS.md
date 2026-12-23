@@ -23,7 +23,7 @@ or gaps suggest; they are not counted until something stronger confirms them. Th
 `mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). This is a floor: the tool names only a
 function that matches at one place and is at least 8 bytes long. Only `SWAT.EXE` is counted. The game has five more
 modules of its own (`TileEngine.dll`, `AUDIOMGR.DLL`, `MOVIEMGR.DLL`, `MPLAYMGR.DLL`, `BPATHING.DLL`), and `SHW32.DLL`
-is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 23 files.
+is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 25 files.
 
 Count a function only when the Reddington x86 gate printed `SAME` for it, every call and global resolved
 against the original and no byte masked.
