@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 65, 1,053 bytes of at most 1,306,456 (0.08 percent).
+Matched functions: 308, 7,589 bytes of at most 1,306,456 (0.58 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 65, 1,053 bytes (0.08 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 65, 1,053 bytes (0.11 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 308, 7,589 bytes (0.58 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 308, 7,589 bytes (0.80 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,6 +30,11 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
+- 243 (6,536 bytes) are constructors of a derived class written by `reddington-x86gate seeds` (the `ctor` kind,
+  Reddington v0.36.0): `this` kept in `esi`, the base constructor called, the fields set (the first is usually the
+  table of virtual functions) and `this` returned. The base and every global are named by address, so the gate checks
+  each one. `308 functions: 308 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 580 resolved references, 0 masked`.
+  22 more constructors of this shape differ in the order of their parameter loads and stores.
 - 7 wrappers call a function that pops its own arguments, declared `__stdcall` (Reddington v0.34.1). `65 functions: 65
   SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 28 resolved references, 0 masked`.
 - 0x004424a0 is a member-call wrapper with `this` in `ecx` (Reddington v0.34.0). `58 functions: 58 SAME, 0 DIFFERENT, 0
