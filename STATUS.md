@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 47, 809 bytes of at most 1,306,456 (0.06 percent).
+Matched functions: 53, 858 bytes of at most 1,306,456 (0.07 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 47, 809 bytes (0.06 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 47, 809 bytes (0.09 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 53, 858 bytes (0.07 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 53, 858 bytes (0.09 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,7 +30,10 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
-- The 47 matched functions come from earlier work by the maintainer, its padding arrays replaced by the structures in
+- 6 are written by `reddington-x86gate seeds` from their instructions alone (a field getter, setters and stores of a
+  constant; the members of `S` are named by their offsets): `53 functions: 53 SAME, 0 DIFFERENT, 0 refused, 0 compile
+  failed, 13 resolved references, 0 masked`.
+- The other 47 matched functions come from earlier work by the maintainer, its padding arrays replaced by the structures in
   `include/class_a.h` to `class_l.h`: a member at each offset the code uses, named by that offset (`field_f0`), and
   the gaps between them as `unknown_` arrays. Every struct, field and type name is a guess. Gate:
   `47 functions: 47 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 13 resolved references, 0 masked`.
