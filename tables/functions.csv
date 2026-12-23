@@ -1977,7 +1977,7 @@ address,end,size,kind,name,name_from,detail,called_by,calls,imports,in_ghidra_li
 0x00479760,0x00479779,25,program,fn_00479760,address,,2,0x00442580,,yes,ghidra
 0x00479780,0x0047979e,30,program,fn_00479780,address,,0,0x004797a0 0x005273d0,,yes,ghidra
 0x004797a0,0x004797ab,11,program,fn_004797a0,address,,1,,,yes,ghidra
-0x004797d0,0x004797d1,1,program,fn_004797d0,address,,11,,,yes,ghidra
+0x004797d0,0x004797d1,1,rtl,__setargv,library symbol,,11,,,yes,ghidra
 0x004797e0,0x00479a15,565,program,fn_004797e0,address,,1,0x005252d0 0x005277d6 0x005272b0 0x005277a0 0x0048a640 0x00479760 0x00515f60 0x00442860,TileEngine.dll!?GetGame@@YAPAVCGame@@XZ TileEngine.dll!?GetXSize@CMap@@QAEIXZ TileEngine.dll!?GetYSize@CMap@@QAEIXZ,yes,ghidra
 0x00479a20,0x00479a81,97,program,fn_00479a20,address,,1,0x00442910 0x00525350,TileEngine.dll!?Dispose@CGraphicalObject@@QAEXXZ,yes,ghidra
 0x00479ae0,0x00479b52,114,program,fn_00479ae0,address,,5,,,yes,ghidra
@@ -5086,16 +5086,16 @@ address,end,size,kind,name,name_from,detail,called_by,calls,imports,in_ghidra_li
 0x00528100,0x00528106,6,import thunk,#3089,import,jumps through the import table to MFC42.DLL!#3089,1,,MFC42.DLL!#3089,yes,ghidra
 0x00528106,0x0052810c,6,import thunk,#859,import,jumps through the import table to MFC42.DLL!#859,0,,MFC42.DLL!#859,no,call
 0x0052810c,0x00528112,6,import thunk,__CxxFrameHandler,import,jumps through the import table to MSVCRT.dll!__CxxFrameHandler,0,,MSVCRT.dll!__CxxFrameHandler,no,gap
-0x00528120,0x00528150,48,program,fn_00528120,address,,1,0x0052854c,MSVCRT.dll!_onexit,yes,ghidra
-0x00528150,0x00528165,21,program,fn_00528150,address,,46,0x00528120,,yes,ghidra
+0x00528120,0x00528150,48,rtl,__onexit,library symbol,,1,0x0052854c,MSVCRT.dll!_onexit,yes,ghidra
+0x00528150,0x00528165,21,rtl,_atexit,library symbol,,46,0x00528120,,yes,ghidra
 0x00528170,0x00528176,6,import thunk,_ftol,import,jumps through the import table to MSVCRT.dll!_ftol,18,,MSVCRT.dll!_ftol,yes,ghidra
 0x00528176,0x0052817c,6,import thunk,_purecall,import,jumps through the import table to MSVCRT.dll!_purecall,0,,MSVCRT.dll!_purecall,no,pointer
-0x00528180,0x005281ef,111,program,fn_00528180,address,,2,0x005281f8,,yes,ghidra
+0x00528180,0x005281ef,111,rtl,??_L@YGXPAXIHP6EX0@Z1@Z,library symbol,,2,0x005281f8,,yes,ghidra
 0x005281f8,0x0052820c,20,program,fn_005281f8,address,,1,0x005282d0,,yes,ghidra
-0x00528220,0x00528293,115,program,fn_00528220,address,,3,0x00528299,,yes,ghidra
+0x00528220,0x00528293,115,rtl,??_M@YGXPAXIHP6EX0@Z@Z,library symbol,,3,0x00528299,,yes,ghidra
 0x00528299,0x005282b0,23,program,fn_00528299,address,,1,0x005282d0,,yes,ghidra
-0x005282d0,0x0052833a,106,program,fn_005282d0,address,,2,,,yes,ghidra
-0x00528390,0x0052853e,430,program,fn_00528390,address,,0,0x004797d0 0x00528570 0x00528564 0x005285b0,MSVCRT.dll!__set_app_type MSVCRT.dll!__p__fmode MSVCRT.dll!__p__commode MSVCRT.dll!__setusermatherr MSVCRT.dll!__getmainargs KERNEL32.dll!GetStartupInfoA KERNEL32.dll!GetModuleHandleA MSVCRT.dll!exit,yes,ghidra
+0x005282d0,0x0052833a,106,rtl,?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z,library symbol,,2,,,yes,ghidra
+0x00528390,0x0052853e,430,rtl,_WinMainCRTStartup,library symbol,,0,0x004797d0 0x00528570 0x00528564 0x005285b0,MSVCRT.dll!__set_app_type MSVCRT.dll!__p__fmode MSVCRT.dll!__p__commode MSVCRT.dll!__setusermatherr MSVCRT.dll!__getmainargs KERNEL32.dll!GetStartupInfoA KERNEL32.dll!GetModuleHandleA MSVCRT.dll!exit,yes,ghidra
 0x00528540,0x00528546,6,import thunk,?_query_new_handler@@YAP6AHI@ZXZ,import,jumps through the import table to MSVCRT.dll!?_query_new_handler@@YAP6AHI@ZXZ,1,,MSVCRT.dll!?_query_new_handler@@YAP6AHI@ZXZ,yes,ghidra
 0x00528546,0x0052854c,6,import thunk,?_query_new_mode@@YAHXZ,import,jumps through the import table to MSVCRT.dll!?_query_new_mode@@YAHXZ,1,,MSVCRT.dll!?_query_new_mode@@YAHXZ,yes,ghidra
 0x0052854c,0x00528552,6,import thunk,__dllonexit,import,jumps through the import table to MSVCRT.dll!__dllonexit,1,,MSVCRT.dll!__dllonexit,yes,ghidra
@@ -5103,10 +5103,10 @@ address,end,size,kind,name,name_from,detail,called_by,calls,imports,in_ghidra_li
 0x00528558,0x0052855e,6,import thunk,?terminate@@YAXXZ,import,jumps through the import table to MSVCRT.dll!?terminate@@YAXXZ,0,,MSVCRT.dll!?terminate@@YAXXZ,no,gap
 0x0052855e,0x00528564,6,import thunk,_XcptFilter,import,jumps through the import table to MSVCRT.dll!_XcptFilter,0,,MSVCRT.dll!_XcptFilter,yes,ghidra
 0x00528564,0x0052856a,6,import thunk,_initterm,import,jumps through the import table to MSVCRT.dll!_initterm,1,,MSVCRT.dll!_initterm,yes,ghidra
-0x00528570,0x00528583,19,program,fn_00528570,address,,1,0x005285a0,,yes,ghidra
+0x00528570,0x00528583,19,rtl,__setdefaultprecision,library symbol,,1,0x005285a0,,yes,ghidra
 0x005285a0,0x005285a6,6,import thunk,_controlfp,import,jumps through the import table to MSVCRT.dll!_controlfp,1,,MSVCRT.dll!_controlfp,yes,ghidra
-0x005285b0,0x005285c8,24,program,fn_005285b0,address,,1,0x00528614,,yes,ghidra
-0x005285c8,0x005285f1,41,program,fn_005285c8,address,,0,0x00527a16,MSVCRT.dll!_setmbcp,yes,ghidra
+0x005285b0,0x005285c8,24,rtl,_WinMain@16,library symbol,,1,0x00528614,,yes,ghidra
+0x005285c8,0x005285f1,41,rtl,?AfxInitialize@@YGHHK@Z,library symbol,,0,0x00527a16,MSVCRT.dll!_setmbcp,yes,ghidra
 0x00528614,0x0052861a,6,import thunk,#1576,import,jumps through the import table to MFC42.DLL!#1576,1,,MFC42.DLL!#1576,yes,ghidra
 0x00528620,0x00528628,8,program,fn_00528620,address,,0,,,yes,ghidra
 0x00528640,0x00528648,8,program,fn_00528640,address,,0,,,yes,ghidra

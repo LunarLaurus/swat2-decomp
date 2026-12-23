@@ -1,0 +1,11 @@
+address,name
+0x004797d0,__setargv
+0x00528120,__onexit
+0x00528150,_atexit
+0x00528180,??_L@YGXPAXIHP6EX0@Z1@Z
+0x00528220,??_M@YGXPAXIHP6EX0@Z@Z
+0x005282d0,?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+0x00528390,_WinMainCRTStartup
+0x00528570,__setdefaultprecision
+0x005285b0,_WinMain@16
+0x005285c8,?AfxInitialize@@YGHHK@Z
