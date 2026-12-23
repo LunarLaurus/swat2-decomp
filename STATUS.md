@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 417, 11,307 bytes of at most 1,306,456 (0.87 percent).
+Matched functions: 945, 27,147 bytes of at most 1,306,456 (2.08 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 417, 11,307 bytes (0.87 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 417, 11,307 bytes (1.19 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 945, 27,147 bytes (2.08 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 945, 27,147 bytes (2.85 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,6 +30,10 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
+- 528 (15,840 bytes) are scalar deleting destructors written by `reddington-x86gate seeds` (the `dtor` kind,
+  Reddington v0.42.0): the destructor called on `this`, the object released when bit 0 of the argument is set, and
+  `this` returned. Both calls are named by address, so the gate checks each one. `945 functions: 945 SAME, 0
+  DIFFERENT, 0 refused, 0 compile failed, 1872 resolved references, 0 masked`.
 - 45 (630 bytes) are wrappers that pass a function by its address, nearly all `atexit` of the static destructor that
   follows (Reddington v0.38.0). 0x0045cf10 (26 bytes) is written by hand from its instructions, with gotos.
   `412 functions: 412 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 803 resolved references, 0 masked`.
