@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 308, 7,589 bytes of at most 1,306,456 (0.58 percent).
+Matched functions: 366, 10,356 bytes of at most 1,306,456 (0.79 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 308, 7,589 bytes (0.58 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 308, 7,589 bytes (0.80 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 366, 10,356 bytes (0.79 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 366, 10,356 bytes (1.09 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -34,7 +34,10 @@ against the original and no byte masked.
   Reddington v0.36.0): `this` kept in `esi`, the base constructor called, the fields set (the first is usually the
   table of virtual functions) and `this` returned. The base and every global are named by address, so the gate checks
   each one. `308 functions: 308 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 580 resolved references, 0 masked`.
-  22 more constructors of this shape differ in the order of their parameter loads and stores.
+- 58 (2,767 bytes) more constructors clear fields through a zeroed register or carry an argument in `ecx` before
+  putting `this` back (Reddington v0.37.0). `366 functions: 366 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 713
+  resolved references, 0 masked`. 29 more constructors of these shapes differ in the order of their parameter loads and
+  stores.
 - 7 wrappers call a function that pops its own arguments, declared `__stdcall` (Reddington v0.34.1). `65 functions: 65
   SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 28 resolved references, 0 masked`.
 - 0x004424a0 is a member-call wrapper with `this` in `ecx` (Reddington v0.34.0). `58 functions: 58 SAME, 0 DIFFERENT, 0
