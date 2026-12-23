@@ -13,3 +13,4 @@ flags = '/O2'
 compiler = 'msvc-5.0-sp3'
 exe = 'SWAT.EXE'
 code_end = '0x541000'
+sha256 = ['5f537db0e7a1a3c3a3e95597f9c64a949e9905ae68daaca687aa4305201fe47c']
