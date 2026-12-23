@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 0, 0 bytes of at most 1,306,456 (0.00 percent).
+Matched functions: 1, 16 bytes of at most 1,306,456 (0.00 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 0, 0 bytes | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 0, 0 bytes | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 1, 16 bytes (0.00 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 1, 16 bytes (0.00 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,6 +30,9 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
+- The one matched function, 0x004b7310, comes from earlier work by the maintainer. Its names (`S`, `v`,
+  `fn_004b7310`) are placeholders. 67 more units of that work place fields with padding arrays; they wait for their
+  structures to be recovered with fields at the proven offsets.
 
 ## Next
 
