@@ -1,0 +1,22 @@
+{
+"generated": "2026-12-23T01:46:31Z",
+"commit": "",
+"overall": {"matched":0,"matched_bytes":0,"open":0,"program_functions":10074,"program_bytes":1310720,"matched_pct_bytes":0.0,"matched_pct_functions":0.0},
+"bands": [
+{"label":"1-16","total":3417,"matched":0,"bytes_total":34443,"bytes_matched":0},
+{"label":"17-32","total":2876,"matched":0,"bytes_total":87540,"bytes_matched":0},
+{"label":"33-64","total":751,"matched":0,"bytes_total":40006,"bytes_matched":0},
+{"label":"65-128","total":1055,"matched":0,"bytes_total":107925,"bytes_matched":0},
+{"label":"129-256","total":1012,"matched":0,"bytes_total":178630,"bytes_matched":0},
+{"label":"257-512","total":440,"matched":0,"bytes_total":163984,"bytes_matched":0},
+{"label":"513-1024","total":300,"matched":0,"bytes_total":218336,"bytes_matched":0},
+{"label":"1025+","total":223,"matched":0,"bytes_total":479856,"bytes_matched":0}
+],
+"flags": [],
+"ranges": [],
+"regions": {"program":{"start":4198400,"end":5509120,"functions":10074},"library":{"start":5509120,"end":5509120,"functions":0},"thunks":{"start":0,"functions":0}},
+"history": [],
+"documents": [
+["docs/TOOLCHAIN.md","Toolchain"]
+]
+}
