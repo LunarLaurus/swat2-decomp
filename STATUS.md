@@ -16,8 +16,9 @@ Matched functions: 0, 0 bytes of at most 1,310,720 (0.00 percent).
 | Import thunks | 558 | 3,348 | 0, 0 bytes | not recorded | contributor-claimed |
 
 The parts come from `tables/functions.csv`, written by `reddington-x86gate map`: the 10,074 functions that
-Ghidra lists and 255 import thunks it does not. `tables/candidates.csv` holds 4,609 more that only pointers or gaps suggest; they are not
-counted until something stronger confirms them. The run-time library is not separated yet.
+Ghidra lists and 255 import thunks it does not. `tables/candidates.csv` holds 4,609 more that only pointers
+or gaps suggest; they are not counted until something stronger confirms them. The run-time library is not
+separated yet.
 
 Count a function only when the Reddington x86 gate printed `SAME` for it, every call and global resolved
 against the original and no byte masked.
