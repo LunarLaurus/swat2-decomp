@@ -30,11 +30,11 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
-- 7 wrappers call a function that pops its own arguments, declared `__stdcall` (Reddington PR #87). `65 functions: 65
+- 7 wrappers call a function that pops its own arguments, declared `__stdcall` (Reddington v0.34.1). `65 functions: 65
   SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 28 resolved references, 0 masked`.
-- 0x004424a0 is a member-call wrapper with `this` in `ecx` (Reddington PR #86). `58 functions: 58 SAME, 0 DIFFERENT, 0
+- 0x004424a0 is a member-call wrapper with `this` in `ecx` (Reddington v0.34.0). `58 functions: 58 SAME, 0 DIFFERENT, 0
   refused, 0 compile failed, 21 resolved references, 0 masked`.
-- 4 are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington PR #85): 0x00404670, 0x0048fb20,
+- 4 are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington v0.33.0): 0x00404670, 0x0048fb20,
   0x0050cf80 and 0x005272b0. `57 functions: 57 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 19 resolved references,
   0 masked`.
 - 6 are written by `reddington-x86gate seeds` from their instructions alone (a field getter, setters and stores of a
