@@ -33,5 +33,8 @@ against the original and no byte masked.
 
 ## Next
 
-1. Separate the run-time library and the import thunks from the program's own code.
-2. Match the program's functions, smallest first.
+1. Name the rest of the run-time library by whole objects: a library object found at one address places all its
+   functions, so the small and ambiguous ones are named too.
+2. Check whether `TileEngine.dll` and `SHW32.dll` are the game's own; count each the game's own as a module of its
+   own beside `SWAT.EXE`.
+3. Match the program's functions, smallest first.
