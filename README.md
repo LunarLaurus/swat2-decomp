@@ -30,7 +30,8 @@ With Reddington's x86 gate and Visual C++ 5.0 SP3 (cl 11.00.7022, c1xx and c2 11
 ```sh
 reddington-x86gate regress --target orig/SWAT.EXE \
   --functions .reddington/functions.toml --functions-sha256 <sha256 of that file> \
-  --compiler-dir <your compiler folder> --compiler msvc-5.0-sp3 --symbols-from-names --max-masked 0
+  --compiler-dir <your compiler folder> --compiler msvc-5.0-sp3 --symbols-from-names --max-masked 0 \
+  --include-dir include
 ```
 
 Only `SAME` counts.
