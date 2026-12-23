@@ -81,6 +81,14 @@ flags = "/O2"
 symbol = "fn_0043c1a0"
 
 [[function]]
+name = "sw_004424a0"
+source = "src/sw_004424a0.cpp"
+address = "0x004424a0"
+size = 13
+flags = "/O2"
+symbol = "fn_004424a0"
+
+[[function]]
 name = "sw_00442850"
 source = "src/sw_00442850.cpp"
 address = "0x00442850"

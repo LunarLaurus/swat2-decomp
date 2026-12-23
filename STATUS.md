@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 57, 948 bytes of at most 1,306,456 (0.07 percent).
+Matched functions: 58, 961 bytes of at most 1,306,456 (0.07 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 57, 948 bytes (0.07 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 57, 948 bytes (0.10 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 58, 961 bytes (0.07 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 58, 961 bytes (0.10 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,6 +30,8 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
+- 0x004424a0 is a member-call wrapper with `this` in `ecx` (Reddington PR #86). `58 functions: 58 SAME, 0 DIFFERENT, 0
+  refused, 0 compile failed, 21 resolved references, 0 masked`.
 - 4 are wrappers written by `reddington-x86gate seeds` (the `call` kind, Reddington PR #85): 0x00404670, 0x0048fb20,
   0x0050cf80 and 0x005272b0. `57 functions: 57 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 19 resolved references,
   0 masked`.
