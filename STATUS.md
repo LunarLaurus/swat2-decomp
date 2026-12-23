@@ -21,9 +21,9 @@ or gaps suggest; they are not counted until something stronger confirms them. Th
 (`MSVCRT.dll`, MFC by ordinal), so only their static start-up pieces are linked in: ten functions, from
 `tables/rtl_symbols.csv`, which `tools/rtl_symbols.py` writes by comparing Visual C++ 5.0 SP3's `msvcrt.lib` (8) and
 `mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). This is a floor: the tool names only a
-function that matches at one place and is at least 8 bytes long. The DLLs `SWAT.EXE` calls besides Windows and the C
-library (`TileEngine.dll`, `SHW32.dll`) are not counted here; whether each is the game's own or a third party's is
-not checked yet.
+function that matches at one place and is at least 8 bytes long. Only `SWAT.EXE` is counted. The game has five more
+modules of its own (`TileEngine.dll`, `AUDIOMGR.DLL`, `MOVIEMGR.DLL`, `MPLAYMGR.DLL`, `BPATHING.DLL`), and `SHW32.DLL`
+is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 23 files.
 
 Count a function only when the Reddington x86 gate printed `SAME` for it, every call and global resolved
 against the original and no byte masked.
@@ -35,6 +35,6 @@ against the original and no byte masked.
 
 1. Name the rest of the run-time library by whole objects: a library object found at one address places all its
    functions, so the small and ambiguous ones are named too.
-2. Check whether `TileEngine.dll` and `SHW32.dll` are the game's own; count each the game's own as a module of its
-   own beside `SWAT.EXE`.
+2. Count each of the game's own modules (`docs/MODULES.md`) with a table of its own beside `SWAT.EXE`, and the
+   static MFC, C library and SmartHeap inside the four linker 5.00 DLLs apart from the game's code.
 3. Match the program's functions, smallest first.
