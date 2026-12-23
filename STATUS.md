@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 366, 10,356 bytes of at most 1,306,456 (0.79 percent).
+Matched functions: 412, 11,012 bytes of at most 1,306,456 (0.84 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 366, 10,356 bytes (0.79 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 366, 10,356 bytes (1.09 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 412, 11,012 bytes (0.84 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 412, 11,012 bytes (1.16 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -30,6 +30,9 @@ against the original and no byte masked.
 
 - 10074 functions is Ghidra's count (`ghidra_functions.txt`). The main line leaves out the run-time library and
   the import thunks wherever the linker placed them.
+- 45 (630 bytes) are wrappers that pass a function by its address, nearly all `atexit` of the static destructor that
+  follows (Reddington v0.38.0). 0x0045cf10 (26 bytes) is written by hand from its instructions, with gotos.
+  `412 functions: 412 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 803 resolved references, 0 masked`.
 - 243 (6,536 bytes) are constructors of a derived class written by `reddington-x86gate seeds` (the `ctor` kind,
   Reddington v0.36.0): `this` kept in `esi`, the base constructor called, the fields set (the first is usually the
   table of virtual functions) and `this` returned. The base and every global are named by address, so the gate checks

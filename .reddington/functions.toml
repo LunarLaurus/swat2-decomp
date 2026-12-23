@@ -34,6 +34,14 @@ flags = "/O2"
 symbol = "fn_00404670"
 
 [[function]]
+name = "sw_00406a90"
+source = "src/sw_00406a90.cpp"
+address = "0x00406a90"
+size = 14
+flags = "/O2"
+symbol = "fn_00406a90"
+
+[[function]]
 name = "sw_004074d0"
 source = "src/sw_004074d0.cpp"
 address = "0x004074d0"
@@ -753,6 +761,14 @@ flags = "/O2"
 symbol = "fn_0042d890"
 
 [[function]]
+name = "sw_0042f730"
+source = "src/sw_0042f730.cpp"
+address = "0x0042f730"
+size = 14
+flags = "/O2"
+symbol = "fn_0042f730"
+
+[[function]]
 name = "sw_00430980"
 source = "src/sw_00430980.cpp"
 address = "0x00430980"
@@ -1025,6 +1041,14 @@ flags = "/O2"
 symbol = "fn_004424a0"
 
 [[function]]
+name = "sw_004424b0"
+source = "src/sw_004424b0.cpp"
+address = "0x004424b0"
+size = 14
+flags = "/O2"
+symbol = "fn_004424b0"
+
+[[function]]
 name = "sw_00442850"
 source = "src/sw_00442850.cpp"
 address = "0x00442850"
@@ -1102,6 +1126,14 @@ source = "src/sw_0045a720.cpp"
 address = "0x0045a720"
 size = 32
 flags = "/O2"
+
+[[function]]
+name = "sw_0045cf10"
+source = "src/sw_0045cf10.cpp"
+address = "0x0045cf10"
+size = 26
+flags = "/O2"
+symbol = "fn_0045cf10"
 
 [[function]]
 name = "sw_0045dfa0"
@@ -1320,12 +1352,28 @@ flags = "/O2"
 symbol = "fn_00476e40"
 
 [[function]]
+name = "sw_004778c0"
+source = "src/sw_004778c0.cpp"
+address = "0x004778c0"
+size = 14
+flags = "/O2"
+symbol = "fn_004778c0"
+
+[[function]]
 name = "sw_004778e0"
 source = "src/sw_004778e0.cpp"
 address = "0x004778e0"
 size = 20
 flags = "/O2"
 symbol = "fn_004778e0"
+
+[[function]]
+name = "sw_00477d90"
+source = "src/sw_00477d90.cpp"
+address = "0x00477d90"
+size = 14
+flags = "/O2"
+symbol = "fn_00477d90"
 
 [[function]]
 name = "sw_00479760"
@@ -1352,12 +1400,28 @@ flags = "/O2"
 symbol = "fn_00479ff0"
 
 [[function]]
+name = "sw_0047af70"
+source = "src/sw_0047af70.cpp"
+address = "0x0047af70"
+size = 14
+flags = "/O2"
+symbol = "fn_0047af70"
+
+[[function]]
 name = "sw_0047b020"
 source = "src/sw_0047b020.cpp"
 address = "0x0047b020"
 size = 38
 flags = "/O2"
 symbol = "fn_0047b020"
+
+[[function]]
+name = "sw_0047bd30"
+source = "src/sw_0047bd30.cpp"
+address = "0x0047bd30"
+size = 14
+flags = "/O2"
+symbol = "fn_0047bd30"
 
 [[function]]
 name = "sw_0047bd60"
@@ -1414,6 +1478,22 @@ address = "0x0047df10"
 size = 13
 flags = "/O2"
 symbol = "fn_0047df10"
+
+[[function]]
+name = "sw_00482630"
+source = "src/sw_00482630.cpp"
+address = "0x00482630"
+size = 14
+flags = "/O2"
+symbol = "fn_00482630"
+
+[[function]]
+name = "sw_00482670"
+source = "src/sw_00482670.cpp"
+address = "0x00482670"
+size = 14
+flags = "/O2"
+symbol = "fn_00482670"
 
 [[function]]
 name = "sw_0048a0c0"
@@ -1486,6 +1566,14 @@ address = "0x0048e6f0"
 size = 25
 flags = "/O2"
 symbol = "fn_0048e6f0"
+
+[[function]]
+name = "sw_0048f140"
+source = "src/sw_0048f140.cpp"
+address = "0x0048f140"
+size = 14
+flags = "/O2"
+symbol = "fn_0048f140"
 
 [[function]]
 name = "sw_0048fb20"
@@ -1807,12 +1895,28 @@ flags = "/O2"
 symbol = "fn_004b7310"
 
 [[function]]
+name = "sw_004b73e0"
+source = "src/sw_004b73e0.cpp"
+address = "0x004b73e0"
+size = 14
+flags = "/O2"
+symbol = "fn_004b73e0"
+
+[[function]]
 name = "sw_004b7410"
 source = "src/sw_004b7410.cpp"
 address = "0x004b7410"
 size = 18
 flags = "/O2"
 symbol = "fn_004b7410"
+
+[[function]]
+name = "sw_004b7f50"
+source = "src/sw_004b7f50.cpp"
+address = "0x004b7f50"
+size = 14
+flags = "/O2"
+symbol = "fn_004b7f50"
 
 [[function]]
 name = "sw_004b7f80"
@@ -1823,12 +1927,28 @@ flags = "/O2"
 symbol = "fn_004b7f80"
 
 [[function]]
+name = "sw_004b8c30"
+source = "src/sw_004b8c30.cpp"
+address = "0x004b8c30"
+size = 14
+flags = "/O2"
+symbol = "fn_004b8c30"
+
+[[function]]
 name = "sw_004b8c60"
 source = "src/sw_004b8c60.cpp"
 address = "0x004b8c60"
 size = 48
 flags = "/O2"
 symbol = "fn_004b8c60"
+
+[[function]]
+name = "sw_004b9420"
+source = "src/sw_004b9420.cpp"
+address = "0x004b9420"
+size = 14
+flags = "/O2"
+symbol = "fn_004b9420"
 
 [[function]]
 name = "sw_004b9450"
@@ -1839,12 +1959,52 @@ flags = "/O2"
 symbol = "fn_004b9450"
 
 [[function]]
+name = "sw_004b9fe0"
+source = "src/sw_004b9fe0.cpp"
+address = "0x004b9fe0"
+size = 14
+flags = "/O2"
+symbol = "fn_004b9fe0"
+
+[[function]]
+name = "sw_004bade0"
+source = "src/sw_004bade0.cpp"
+address = "0x004bade0"
+size = 14
+flags = "/O2"
+symbol = "fn_004bade0"
+
+[[function]]
 name = "sw_004bae10"
 source = "src/sw_004bae10.cpp"
 address = "0x004bae10"
 size = 38
 flags = "/O2"
 symbol = "fn_004bae10"
+
+[[function]]
+name = "sw_004bbb80"
+source = "src/sw_004bbb80.cpp"
+address = "0x004bbb80"
+size = 14
+flags = "/O2"
+symbol = "fn_004bbb80"
+
+[[function]]
+name = "sw_004bc650"
+source = "src/sw_004bc650.cpp"
+address = "0x004bc650"
+size = 14
+flags = "/O2"
+symbol = "fn_004bc650"
+
+[[function]]
+name = "sw_004bd070"
+source = "src/sw_004bd070.cpp"
+address = "0x004bd070"
+size = 14
+flags = "/O2"
+symbol = "fn_004bd070"
 
 [[function]]
 name = "sw_004bd0a0"
@@ -1855,12 +2015,36 @@ flags = "/O2"
 symbol = "fn_004bd0a0"
 
 [[function]]
+name = "sw_004bdcd0"
+source = "src/sw_004bdcd0.cpp"
+address = "0x004bdcd0"
+size = 14
+flags = "/O2"
+symbol = "fn_004bdcd0"
+
+[[function]]
+name = "sw_004bdd50"
+source = "src/sw_004bdd50.cpp"
+address = "0x004bdd50"
+size = 14
+flags = "/O2"
+symbol = "fn_004bdd50"
+
+[[function]]
 name = "sw_004bdd90"
 source = "src/sw_004bdd90.cpp"
 address = "0x004bdd90"
 size = 44
 flags = "/O2"
 symbol = "fn_004bdd90"
+
+[[function]]
+name = "sw_004be720"
+source = "src/sw_004be720.cpp"
+address = "0x004be720"
+size = 14
+flags = "/O2"
+symbol = "fn_004be720"
 
 [[function]]
 name = "sw_004be750"
@@ -1871,12 +2055,36 @@ flags = "/O2"
 symbol = "fn_004be750"
 
 [[function]]
+name = "sw_004bf8a0"
+source = "src/sw_004bf8a0.cpp"
+address = "0x004bf8a0"
+size = 14
+flags = "/O2"
+symbol = "fn_004bf8a0"
+
+[[function]]
+name = "sw_004c0c90"
+source = "src/sw_004c0c90.cpp"
+address = "0x004c0c90"
+size = 14
+flags = "/O2"
+symbol = "fn_004c0c90"
+
+[[function]]
 name = "sw_004c0cc0"
 source = "src/sw_004c0cc0.cpp"
 address = "0x004c0cc0"
 size = 54
 flags = "/O2"
 symbol = "fn_004c0cc0"
+
+[[function]]
+name = "sw_004c14e0"
+source = "src/sw_004c14e0.cpp"
+address = "0x004c14e0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c14e0"
 
 [[function]]
 name = "sw_004c1510"
@@ -1887,12 +2095,28 @@ flags = "/O2"
 symbol = "fn_004c1510"
 
 [[function]]
+name = "sw_004c2260"
+source = "src/sw_004c2260.cpp"
+address = "0x004c2260"
+size = 14
+flags = "/O2"
+symbol = "fn_004c2260"
+
+[[function]]
 name = "sw_004c2290"
 source = "src/sw_004c2290.cpp"
 address = "0x004c2290"
 size = 122
 flags = "/O2"
 symbol = "fn_004c2290"
+
+[[function]]
+name = "sw_004c32a0"
+source = "src/sw_004c32a0.cpp"
+address = "0x004c32a0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c32a0"
 
 [[function]]
 name = "sw_004c32d0"
@@ -1903,12 +2127,28 @@ flags = "/O2"
 symbol = "fn_004c32d0"
 
 [[function]]
+name = "sw_004c3b20"
+source = "src/sw_004c3b20.cpp"
+address = "0x004c3b20"
+size = 14
+flags = "/O2"
+symbol = "fn_004c3b20"
+
+[[function]]
 name = "sw_004c3b50"
 source = "src/sw_004c3b50.cpp"
 address = "0x004c3b50"
 size = 42
 flags = "/O2"
 symbol = "fn_004c3b50"
+
+[[function]]
+name = "sw_004c4070"
+source = "src/sw_004c4070.cpp"
+address = "0x004c4070"
+size = 14
+flags = "/O2"
+symbol = "fn_004c4070"
 
 [[function]]
 name = "sw_004c40a0"
@@ -1919,12 +2159,36 @@ flags = "/O2"
 symbol = "fn_004c40a0"
 
 [[function]]
+name = "sw_004c4ad0"
+source = "src/sw_004c4ad0.cpp"
+address = "0x004c4ad0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c4ad0"
+
+[[function]]
+name = "sw_004c61a0"
+source = "src/sw_004c61a0.cpp"
+address = "0x004c61a0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c61a0"
+
+[[function]]
 name = "sw_004c61d0"
 source = "src/sw_004c61d0.cpp"
 address = "0x004c61d0"
 size = 38
 flags = "/O2"
 symbol = "fn_004c61d0"
+
+[[function]]
+name = "sw_004c6e20"
+source = "src/sw_004c6e20.cpp"
+address = "0x004c6e20"
+size = 14
+flags = "/O2"
+symbol = "fn_004c6e20"
 
 [[function]]
 name = "sw_004c6e50"
@@ -1935,6 +2199,22 @@ flags = "/O2"
 symbol = "fn_004c6e50"
 
 [[function]]
+name = "sw_004c7ba0"
+source = "src/sw_004c7ba0.cpp"
+address = "0x004c7ba0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c7ba0"
+
+[[function]]
+name = "sw_004c7c20"
+source = "src/sw_004c7c20.cpp"
+address = "0x004c7c20"
+size = 14
+flags = "/O2"
+symbol = "fn_004c7c20"
+
+[[function]]
 name = "sw_004c7c60"
 source = "src/sw_004c7c60.cpp"
 address = "0x004c7c60"
@@ -1943,12 +2223,36 @@ flags = "/O2"
 symbol = "fn_004c7c60"
 
 [[function]]
+name = "sw_004c89e0"
+source = "src/sw_004c89e0.cpp"
+address = "0x004c89e0"
+size = 14
+flags = "/O2"
+symbol = "fn_004c89e0"
+
+[[function]]
 name = "sw_004c8af0"
 source = "src/sw_004c8af0.cpp"
 address = "0x004c8af0"
 size = 62
 flags = "/O2"
 symbol = "fn_004c8af0"
+
+[[function]]
+name = "sw_004c9660"
+source = "src/sw_004c9660.cpp"
+address = "0x004c9660"
+size = 14
+flags = "/O2"
+symbol = "fn_004c9660"
+
+[[function]]
+name = "sw_004c9f80"
+source = "src/sw_004c9f80.cpp"
+address = "0x004c9f80"
+size = 14
+flags = "/O2"
+symbol = "fn_004c9f80"
 
 [[function]]
 name = "sw_004c9fb0"
@@ -2037,6 +2341,14 @@ address = "0x004d1cf0"
 size = 32
 flags = "/O2"
 symbol = "fn_004d1cf0"
+
+[[function]]
+name = "sw_004d2310"
+source = "src/sw_004d2310.cpp"
+address = "0x004d2310"
+size = 14
+flags = "/O2"
+symbol = "fn_004d2310"
 
 [[function]]
 name = "sw_004dbcb0"
@@ -2639,6 +2951,14 @@ flags = "/O2"
 symbol = "fn_004ff0c0"
 
 [[function]]
+name = "sw_004ffc00"
+source = "src/sw_004ffc00.cpp"
+address = "0x004ffc00"
+size = 14
+flags = "/O2"
+symbol = "fn_004ffc00"
+
+[[function]]
 name = "sw_004ffc30"
 source = "src/sw_004ffc30.cpp"
 address = "0x004ffc30"
@@ -2687,6 +3007,14 @@ flags = "/O2"
 symbol = "fn_00500eb0"
 
 [[function]]
+name = "sw_005021e0"
+source = "src/sw_005021e0.cpp"
+address = "0x005021e0"
+size = 14
+flags = "/O2"
+symbol = "fn_005021e0"
+
+[[function]]
 name = "sw_00502710"
 source = "src/sw_00502710.cpp"
 address = "0x00502710"
@@ -2717,6 +3045,14 @@ address = "0x00504950"
 size = 33
 flags = "/O2"
 symbol = "fn_00504950"
+
+[[function]]
+name = "sw_00506340"
+source = "src/sw_00506340.cpp"
+address = "0x00506340"
+size = 14
+flags = "/O2"
+symbol = "fn_00506340"
 
 [[function]]
 name = "sw_00506360"
@@ -2823,6 +3159,22 @@ flags = "/O2"
 symbol = "fn_0050f370"
 
 [[function]]
+name = "sw_00511a60"
+source = "src/sw_00511a60.cpp"
+address = "0x00511a60"
+size = 14
+flags = "/O2"
+symbol = "fn_00511a60"
+
+[[function]]
+name = "sw_00511db0"
+source = "src/sw_00511db0.cpp"
+address = "0x00511db0"
+size = 14
+flags = "/O2"
+symbol = "fn_00511db0"
+
+[[function]]
 name = "sw_00516340"
 source = "src/sw_00516340.cpp"
 address = "0x00516340"
@@ -2894,6 +3246,14 @@ flags = "/O2"
 symbol = "fn_0051b7a0"
 
 [[function]]
+name = "sw_0051bc60"
+source = "src/sw_0051bc60.cpp"
+address = "0x0051bc60"
+size = 14
+flags = "/O2"
+symbol = "fn_0051bc60"
+
+[[function]]
 name = "sw_0051bc90"
 source = "src/sw_0051bc90.cpp"
 address = "0x0051bc90"
@@ -2916,6 +3276,14 @@ address = "0x00523ef0"
 size = 7
 flags = "/O2"
 symbol = "fn_00523ef0"
+
+[[function]]
+name = "sw_00526290"
+source = "src/sw_00526290.cpp"
+address = "0x00526290"
+size = 14
+flags = "/O2"
+symbol = "fn_00526290"
 
 [[function]]
 name = "sw_005272b0"
