@@ -1,0 +1,408 @@
+# The modules of this game, written by "reddington-x86gate survey" from the game's folder. Do not edit the facts by
+# hand: they are read from each file again on every survey. A person owns "kind" once "confirmed = true", and owns
+# "compiler", "tables" and "sources"; the survey keeps those as they are.
+
+target = 'SWAT.EXE'
+
+[[module]]
+file = 'AUDIOMGR.DLL'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = 'no maker in its version resource, and SWAT.EXE uses it'
+maker = ''
+product = 'AUDIOMGR Dynamic Link Library'
+description = 'AUDIOMGR DLL'
+version = '1, 0, 0, 1'
+linker = '5.00'
+date = '1998-06-30'
+code_bytes = 119890
+uses = ['DINOAV.DLL', 'dmix.dll']
+notices = ['MFC', 'Microsoft C run-time library', 'SmartHeap']
+
+[[module]]
+file = 'ActiveRDX.ocx'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  ActiveRDX OLE Control Module'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 7736
+uses = []
+notices = []
+
+[[module]]
+file = 'BPATHING.DLL'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = 'no maker in its version resource, and TileEngine.dll uses it'
+maker = ''
+product = ''
+description = ''
+version = ''
+linker = '5.00'
+date = '1998-06-30'
+code_bytes = 62011
+uses = []
+notices = ['Microsoft C run-time library', 'SmartHeap']
+
+[[module]]
+file = 'DINO2D.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  DINO2D'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 60415
+uses = ['RDXMMX.DLL', 'RDXP5.DLL', 'dmix.dll']
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'DINOAV.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  DINOAV'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 69104
+uses = ['RDXMMX.DLL', 'RDXP5.DLL', 'dmix.dll']
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'HA312W32.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names MicroQuill Software Publishing, Inc.'
+maker = 'MicroQuill Software Publishing, Inc.'
+product = 'HeapAgent'
+description = 'Heap Debugging Library for Win32'
+version = '3.12'
+linker = '2.50'
+date = '1998-05-14'
+code_bytes = 180316
+uses = []
+notices = ['SmartHeap']
+
+[[module]]
+file = 'IAC25_32.AX'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Indeo® audio software'
+description = 'Indeo® audio software'
+version = '2.05.51'
+linker = '5.00'
+date = '1998-02-13'
+code_bytes = 126780
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'IR50_32.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel Indeo® video 5.06'
+description = 'Intel Indeo® video 5.06'
+version = 'R.5.06.15.2.44'
+linker = '5.00'
+date = '1998-04-22'
+code_bytes = 497989
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'MOVIEMGR.DLL'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = 'no maker in its version resource, and SWAT.EXE uses it'
+maker = ''
+product = 'MOVIEMGR Dynamic Link Library'
+description = 'MOVIEMGR DLL'
+version = '1, 0, 0, 1'
+linker = '5.00'
+date = '1998-06-30'
+code_bytes = 106802
+uses = []
+notices = ['MFC', 'Microsoft C run-time library', 'SmartHeap']
+
+[[module]]
+file = 'MPLAYMGR.DLL'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = 'no maker in its version resource, and SWAT.EXE uses it'
+maker = ''
+product = 'MPLAYMGR Dynamic Link Library'
+description = 'MPLAYMGR DLL'
+version = '1, 0, 0, 1'
+linker = '5.00'
+date = '1998-06-30'
+code_bytes = 136158
+uses = ['SIERRANW.DLL', 'SNWVALID.DLL']
+notices = ['MFC', 'Microsoft C run-time library', 'SmartHeap']
+
+[[module]]
+file = 'MapConstructor.exe'
+format = 'pe'
+kind = 'unknown'
+confirmed = false
+why = 'no maker in its version resource, and the game does not use it'
+maker = ''
+product = 'MAPCONSTRUCTOR Application'
+description = 'MAPCONSTRUCTOR MFC Application'
+version = '1, 0, 0, 1'
+linker = '5.00'
+date = '1998-06-29'
+code_bytes = 81722
+uses = ['BPATHING.DLL', 'TileEngine.dll']
+notices = []
+
+[[module]]
+file = 'RDXAM.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  RDXAM'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 40272
+uses = ['RDXMMX.DLL', 'RDXP5.DLL', 'dmix.dll']
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'RDXCOM.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  RDXCOM'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 84721
+uses = ['DINO2D.DLL', 'RDXAM.DLL', 'dmix.dll']
+notices = []
+
+[[module]]
+file = 'RDXMMX.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  RDXMMX'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 172850
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'RDXP5.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  RDXP5'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 169586
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'RDXVID.AX'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  Video Renderer'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 31324
+uses = ['RDXMMX.DLL', 'RDXP5.DLL', 'dmix.dll']
+notices = []
+
+[[module]]
+file = 'SHW32.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names MicroQuill Software Publishing, Inc.'
+maker = 'MicroQuill Software Publishing, Inc.'
+product = 'SmartHeap'
+description = 'Memory Management Library for Win32'
+version = '4.00'
+linker = '2.50'
+date = '1998-04-08'
+code_bytes = 64588
+uses = ['HA312W32.DLL']
+notices = ['SmartHeap']
+
+[[module]]
+file = 'SIERRANW.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Cendant Software'
+maker = 'Cendant Software'
+product = 'World Opponent Network'
+description = 'WON DLL'
+version = '4, 0, 5, 0'
+linker = '4.20'
+date = '1998-06-10'
+code_bytes = 549002
+uses = ['SNWVALID.DLL']
+notices = ['MFC', 'Microsoft C run-time library']
+
+[[module]]
+file = 'SIGRES.EXE'
+format = 'pe'
+kind = 'system'
+confirmed = false
+why = 'its version resource names Microsoft Corporation'
+maker = 'Microsoft Corporation'
+product = 'Microsoft(R) Windows NT(R) Operating System'
+description = 'Signature for CAPI'
+version = '5.00.1620.82'
+linker = '5.10'
+date = '1997-09-04'
+code_bytes = 8986
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'SIGVERIF.EXE'
+format = 'pe'
+kind = 'system'
+confirmed = false
+why = 'its version resource names Microsoft Corporation'
+maker = 'Microsoft Corporation'
+product = 'Microsoft(R) Windows(R) Operating System'
+description = 'Windows Signature Verification Wizard'
+version = '4.10.1998'
+linker = '5.00'
+date = '1998-04-29'
+code_bytes = 44428
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'SNWVALID.DLL'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Cendant Software'
+maker = 'Cendant Software'
+product = 'World Opponent Network'
+description = 'WON DLL'
+version = '4, 0, 5, 0'
+linker = '4.20'
+date = '1998-06-10'
+code_bytes = 131538
+uses = ['SIERRANW.DLL']
+notices = ['MFC', 'Microsoft C run-time library']
+
+[[module]]
+file = 'SWAT.EXE'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = "the game's program"
+maker = ''
+product = 'SWAT Application'
+description = 'SWAT MFC Application'
+version = '1, 0, 0, 1'
+linker = '5.10'
+date = '1998-07-03'
+code_bytes = 1307362
+uses = ['AUDIOMGR.DLL', 'MOVIEMGR.DLL', 'MPLAYMGR.DLL', 'SHW32.DLL', 'TileEngine.dll']
+notices = ['SmartHeap']
+compiler = 'msvc-5.0-sp3'
+tables = 'tables'
+sources = 'src/sw_*.cpp'
+
+[[module]]
+file = 'TileEngine.dll'
+format = 'pe'
+kind = 'game'
+confirmed = false
+why = 'no maker in its version resource, and SWAT.EXE uses it'
+maker = ''
+product = 'TILEENGINE Dynamic Link Library'
+description = 'TILEENGINE DLL'
+version = '1, 0, 0, 1'
+linker = '5.10'
+date = '1998-07-01'
+code_bytes = 129573
+uses = ['BPATHING.DLL', 'MPLAYMGR.DLL', 'SHW32.DLL']
+notices = []
+
+[[module]]
+file = 'WINCTL32.DLL'
+format = 'pe'
+kind = 'unknown'
+confirmed = false
+why = 'no maker in its version resource, and the game does not use it'
+maker = ''
+product = ''
+description = ''
+version = ''
+linker = '3.10'
+date = '1996-05-20'
+code_bytes = 244134
+uses = []
+notices = ['Microsoft C run-time library']
+
+[[module]]
+file = 'dmix.dll'
+format = 'pe'
+kind = 'third-party'
+confirmed = false
+why = 'its version resource names Intel Corporation'
+maker = 'Intel Corporation'
+product = 'Intel RDX'
+description = 'Intel RDX:  DMIX'
+version = '3.0.1.34'
+linker = '4.20'
+date = '1997-06-09'
+code_bytes = 73712
+uses = ['RDXMMX.DLL', 'RDXP5.DLL']
+notices = ['Microsoft C run-time library']
