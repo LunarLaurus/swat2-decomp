@@ -8,7 +8,7 @@ Matched functions: 0, 0 bytes of at most 1,306,456 (0.00 percent).
 
 | part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 0, 0 bytes | not recorded | reproduced |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 0, 0 bytes | not recorded | contributor-claimed |
 | The program's own code | 9,761 | 951,014 | 0, 0 bytes | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -20,8 +20,10 @@ Ghidra lists and 255 import thunks it does not. `tables/candidates.csv` holds 4,
 or gaps suggest; they are not counted until something stronger confirms them. The C library and MFC are DLLs
 (`MSVCRT.dll`, MFC by ordinal), so only their static start-up pieces are linked in: ten functions, from
 `tables/rtl_symbols.csv`, which `tools/rtl_symbols.py` writes by comparing Visual C++ 5.0 SP3's `msvcrt.lib` (8) and
-`mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). The game's own DLLs (`TileEngine.dll`,
-`SHW32.dll`) are separate programs and not counted here yet.
+`mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). This is a floor: the tool names only a
+function that matches at one place and is at least 8 bytes long. The DLLs `SWAT.EXE` calls besides Windows and the C
+library (`TileEngine.dll`, `SHW32.dll`) are not counted here; whether each is the game's own or a third party's is
+not checked yet.
 
 Count a function only when the Reddington x86 gate printed `SAME` for it, every call and global resolved
 against the original and no byte masked.
