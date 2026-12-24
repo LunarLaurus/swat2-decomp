@@ -1,0 +1,11 @@
+# The symbol map the Reddington gate takes with --symbols: names that no address spells, and where SWAT.EXE has them.
+# Names and addresses only: no bytes.
+#
+# ___CxxFrameHandler is the run-time library's exception frame handler. Every function that is only `return new T;` jumps
+# to it from its exception handler. Reddington's new-expression reader read the address from the target, and the gate's
+# rounds run wrote it (Reddington PR #123). A function that calls it is SAME with no masked byte only when this address is
+# right.
+
+[[symbol]]
+name = "___CxxFrameHandler"
+address = "0x0052810c"
