@@ -21,7 +21,9 @@ or gaps suggest; they are not counted until something stronger confirms them. Th
 (`MSVCRT.dll`, MFC by ordinal), so only their static start-up pieces are linked in: ten functions, from
 `tables/rtl_symbols.csv`, which `tools/rtl_symbols.py` writes by comparing Visual C++ 5.0 SP3's `msvcrt.lib` (8) and
 `mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). This is a floor: the tool names only a
-function that matches at one place and is at least 8 bytes long. Only `SWAT.EXE` is counted. The game has five more
+function that matches at one place and is at least 8 bytes long. Run with `nafxcw.lib` (the static MFC library) the
+tool finds only two tiny functions that fit by shape alone, so no static MFC is linked and no `tables/mfc_functions.csv`
+is written; the two `mfcs42.lib` functions stay under the run-time library. Only `SWAT.EXE` is counted. The game has five more
 modules of its own (`TileEngine.dll`, `AUDIOMGR.DLL`, `MOVIEMGR.DLL`, `MPLAYMGR.DLL`, `BPATHING.DLL`), and `SHW32.DLL`
 is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 25 files.
 
