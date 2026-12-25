@@ -19,10 +19,11 @@ The parts come from `tables/functions.csv`, written by `reddington-x86gate map`:
 Ghidra lists and 255 import thunks it does not. `tables/candidates.csv` holds 4,609 more that only pointers
 or gaps suggest; they are not counted until something stronger confirms them. The C library and MFC are DLLs
 (`MSVCRT.dll`, MFC by ordinal), so only their static start-up pieces are linked in: ten functions, from
-`tables/rtl_symbols.csv`, which `tools/rtl_symbols.py` writes by comparing Visual C++ 5.0 SP3's `msvcrt.lib` (8) and
-`mfcs42.lib` (2) with the program (`map --rtl tables/rtl_symbols.csv`). This is a floor: the tool names only a
-function that matches at one place and is at least 8 bytes long. Run with `nafxcw.lib` (the static MFC library) the
-tool finds only two tiny functions that fit by shape alone, so no static MFC is linked and no `tables/mfc_functions.csv`
+`tables/rtl_symbols.csv`, which `reddington-x86gate libmatch` writes by comparing Visual C++ 5.0 SP3's `msvcrt.lib` (8) and
+`mfcs42.lib` (2) with the program: `reddington-x86gate libmatch --target orig/SWAT.EXE --table tables/functions.csv --write
+tables/rtl_symbols.csv msvcrt.lib mfcs42.lib` (`map --rtl tables/rtl_symbols.csv` reads it). This is a floor: the tool names only a
+function that matches at one place and is at least 8 bytes long. Run with `nafxcw.lib` (the static MFC library) it
+finds only two tiny functions that fit by shape alone, so no static MFC is linked and no `tables/mfc_functions.csv`
 is written; the two `mfcs42.lib` functions stay under the run-time library. Only `SWAT.EXE` is counted. The game has five more
 modules of its own (`TileEngine.dll`, `AUDIOMGR.DLL`, `MOVIEMGR.DLL`, `MPLAYMGR.DLL`, `BPATHING.DLL`), and `SHW32.DLL`
 is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 25 files.
