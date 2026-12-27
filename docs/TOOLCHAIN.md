@@ -25,4 +25,5 @@ other optimisation level before anything else.
   objects with no product record, which is what Visual C++ 5.0's compiler writes (it puts no `@comp.id` in an
   object); 6 (1668) 1, the resource converter 5.00.1668. SimAnt's `SIMANT.EXE` shows the same pattern and matches
   with `msvc-5.0-sp3`.
-- No function has been matched yet, so the switches are not known. `/O2` is the starting guess; SimAnt used `/O1`.
+- Switches of the matched functions (2026-12-27), from their header lines: `/O2` 1425, `/O2 /GX` 636.
+  `/GX` (C++ exception handling) is needed wherever the function has an exception frame.
