@@ -1,4 +1,4 @@
-# reddington-x86gate regress, 2026-12-27 21:06 UTC, 2513 functions: 2513 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 9062 resolved references, 0 masked; 1740 inline functions proved
+# reddington-x86gate regress, 2026-12-27 21:20 UTC, 2587 functions: 2587 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 10007 resolved references, 0 masked; 1768 inline functions proved
 address,size,masked,name,via
 0x005286f0,8,0,.text$x+0,sw_004046a0
 0x005286f8,11,0,.text$x+8,sw_004046a0
@@ -365,6 +365,8 @@ address,size,masked,name,via
 0x0052d85a,10,0,.text$x+10,sw_00438290
 0x0052d9e0,8,0,.text$x+0,sw_00438c50
 0x0052d9e8,10,0,.text$x+8,sw_00438c50
+0x0052da50,10,0,.text$x+0,sw_00439060
+0x0052da5a,10,0,.text$x+10,sw_00439060
 0x0052db40,8,0,.text$x+0,sw_00439a70
 0x0052db48,10,0,.text$x+8,sw_00439a70
 0x0052dbd0,10,0,.text$x+0,sw_00439c90
@@ -449,6 +451,8 @@ address,size,masked,name,via
 0x0052e9b8,10,0,.text$x+8,sw_00440730
 0x0052e9d0,8,0,.text$x+0,sw_004407a0
 0x0052e9d8,10,0,.text$x+8,sw_004407a0
+0x0052ebd0,10,0,.text$x+0,sw_00442390
+0x0052ebda,10,0,.text$x+10,sw_00442390
 0x0052ebf0,8,0,.text$x+0,sw_00442440
 0x0052ebf8,10,0,.text$x+8,sw_00442440
 0x0052ec10,10,0,.text$x+0,sw_004424d0
@@ -538,6 +542,10 @@ address,size,masked,name,via
 0x00531cca,10,0,.text$x+10,sw_0046da10
 0x00531ce0,10,0,.text$x+0,sw_0046dab0
 0x00531cea,10,0,.text$x+10,sw_0046dab0
+0x00531e10,10,0,.text$x+0,sw_0046e730
+0x00531e1a,10,0,.text$x+10,sw_0046e730
+0x00531e30,10,0,.text$x+0,sw_0046e7c0
+0x00531e3a,10,0,.text$x+10,sw_0046e7c0
 0x00531f30,8,0,.text$x+0,sw_0046ecb0
 0x00531f38,11,0,.text$x+8,sw_0046ecb0
 0x00531f43,14,0,.text$x+19,sw_0046ecb0
@@ -557,6 +565,8 @@ address,size,masked,name,via
 0x0053201a,10,0,.text$x+10,sw_0046f1c0
 0x00532030,10,0,.text$x+0,sw_0046f260
 0x0053203a,10,0,.text$x+10,sw_0046f260
+0x00532080,8,0,.text$x+0,sw_0046f620
+0x00532088,10,0,.text$x+8,sw_0046f620
 0x005320a0,10,0,.text$x+0,sw_0046f700
 0x005320aa,10,0,.text$x+10,sw_0046f700
 0x005320c0,8,0,.text$x+0,sw_0046f810
@@ -567,6 +577,8 @@ address,size,masked,name,via
 0x0053225a,10,0,.text$x+10,sw_004707c0
 0x00532290,8,0,.text$x+0,sw_004708e0
 0x00532298,10,0,.text$x+8,sw_004708e0
+0x00532470,10,0,.text$x+0,sw_00471f70
+0x0053247a,10,0,.text$x+10,sw_00471f70
 0x005324b0,10,0,.text$x+0,sw_00472130
 0x005324ba,10,0,.text$x+10,sw_00472130
 0x005324d0,10,0,.text$x+0,sw_004721b0
@@ -605,6 +617,8 @@ address,size,masked,name,via
 0x00532c9a,10,0,.text$x+10,sw_004796d0
 0x00532da0,10,0,.text$x+0,sw_0047ad30
 0x00532daa,10,0,.text$x+10,sw_0047ad30
+0x00532f30,8,0,.text$x+0,sw_0047cc50
+0x00532f38,10,0,.text$x+8,sw_0047cc50
 0x00532f90,10,0,.text$x+0,sw_0047d160
 0x00532f9a,10,0,.text$x+10,sw_0047d160
 0x00532fd0,10,0,.text$x+0,sw_0047d2a0
@@ -679,10 +693,16 @@ address,size,masked,name,via
 0x00534c3a,10,0,.text$x+10,sw_00492560
 0x00534c50,10,0,.text$x+0,sw_00492690
 0x00534c5a,10,0,.text$x+10,sw_00492690
+0x00535930,10,0,.text$x+0,sw_004972f0
+0x0053593a,10,0,.text$x+10,sw_004972f0
+0x00535a60,10,0,.text$x+0,sw_0049a480
+0x00535a6a,10,0,.text$x+10,sw_0049a480
 0x00536470,10,0,.text$x+0,sw_004a5ff0
 0x0053647a,10,0,.text$x+10,sw_004a5ff0
 0x005364d0,10,0,.text$x+0,sw_004a6ad0
 0x005364da,10,0,.text$x+10,sw_004a6ad0
+0x005365d0,10,0,.text$x+0,sw_004a7c80
+0x005365da,10,0,.text$x+10,sw_004a7c80
 0x00536700,10,0,.text$x+0,sw_004aa050
 0x0053670a,10,0,.text$x+10,sw_004aa050
 0x00536720,10,0,.text$x+0,sw_004aa0d0
@@ -1225,6 +1245,8 @@ address,size,masked,name,via
 0x005388a8,10,0,.text$x+8,sw_004b3ca0
 0x005388c0,8,0,.text$x+0,sw_004b3d40
 0x005388c8,10,0,.text$x+8,sw_004b3d40
+0x00538bb0,10,0,.text$x+0,sw_004b5160
+0x00538bba,10,0,.text$x+10,sw_004b5160
 0x00538c60,10,0,.text$x+0,sw_004b57a0
 0x00538c6a,10,0,.text$x+10,sw_004b57a0
 0x00538c80,8,0,.text$x+0,sw_004b5940
@@ -1265,6 +1287,8 @@ address,size,masked,name,via
 0x0053a5fa,10,0,.text$x+10,sw_004d15d0
 0x0053b820,10,0,.text$x+0,sw_004e1a40
 0x0053b82a,10,0,.text$x+10,sw_004e1a40
+0x0053b970,10,0,.text$x+0,sw_004e29d0
+0x0053b97a,10,0,.text$x+10,sw_004e29d0
 0x0053bb60,10,0,.text$x+0,sw_004e4970
 0x0053bb6a,10,0,.text$x+10,sw_004e4970
 0x0053bc20,10,0,.text$x+0,sw_004e5640
@@ -1705,8 +1729,12 @@ address,size,masked,name,via
 0x0053f6ca,10,0,.text$x+10,sw_0051ba60
 0x0053f960,10,0,.text$x+0,sw_0051ecc0
 0x0053f96a,10,0,.text$x+10,sw_0051ecc0
+0x0053f980,10,0,.text$x+0,sw_0051ed40
+0x0053f98a,10,0,.text$x+10,sw_0051ed40
 0x0053fb80,10,0,.text$x+0,sw_00520bc0
 0x0053fb8a,10,0,.text$x+10,sw_00520bc0
+0x0053fba0,10,0,.text$x+0,sw_00520c40
+0x0053fbaa,10,0,.text$x+10,sw_00520c40
 0x0053fbe0,10,0,.text$x+0,sw_00520da0
 0x0053fbea,10,0,.text$x+10,sw_00520da0
 0x0053fc20,10,0,.text$x+0,sw_00521140

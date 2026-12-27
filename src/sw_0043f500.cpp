@@ -1,17 +1,21 @@
-// 0x0043f500 OPEN flags=/O2 size=35
-// OPEN: DIFFERENT size differs: the object's function "?fn_0043f500@S1@@QAEHXZ" is 32 bytes, declared 35; DISTANCE order=5 size=3 slots=0 regs_local=1 regs_eval=1 bytes=18
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-struct S1 { int fn_0043f500(void); };
-int __stdcall fn_005278a2(int);
-int fn_005278a8(void);
+// 0x0043f500 MATCH flags=/O2 size=35
+struct C005278a2
+{
+    int fn_005278a2(int);
+};
+
+int fn_005278a8();
 extern "C" __declspec(dllimport) int __stdcall CreateSolidBrush(int);
 
-int S1::fn_0043f500(void)
+struct Self0043f500
 {
-    int v0 = CreateSolidBrush(0x2bfbfbf);
+    int fn_0043f500();
+};
 
+int Self0043f500::fn_0043f500()
+{
     fn_005278a8();
-    fn_005278a2(v0);
+    int t2 = CreateSolidBrush(46120895);
+    ((C005278a2*)((int)this + 96))->fn_005278a2(t2);
     return 1;
 }

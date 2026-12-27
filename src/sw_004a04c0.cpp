@@ -1,38 +1,64 @@
-// 0x004a04c0 OPEN flags=/O2 size=123
-// OPEN: DIFFERENT size differs: the object's function "?fn_004a04c0@S1@@QAEXXZ" is 128 bytes, declared 123 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=18 size=5 slots=0 regs_local=0 regs_eval=0 bytes=64
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-struct S1 { int unk0[16]; S3 *f40; int unk44[1158]; S4 *f125c; void fn_004a04c0(void); int fn_004a5760(void); };
-struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-struct S3 { int unk0[21]; unsigned int f54; };
-struct S4 { virtual void vf0(void); virtual int vf1(int); int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-extern int g_005d25b0;
-int fn_004a5ad0(void);
-S2 *fn_00527b36(void);
-int __stdcall fn_00527b3c(int);
+// 0x004a04c0 MATCH flags=/O2 size=123
+struct C00527b3c
+{
+    int fn_00527b3c(int);
+};
+
+struct V1_1
+{
+    virtual void v0();
+    virtual int v1(int);
+};
+
+struct C004a5ad0
+{
+    int fn_004a5ad0();
+};
+
+struct C004a5760
+{
+    int fn_004a5760();
+};
+
+struct C00527b36
+{
+    int fn_00527b36();
+};
+
 extern "C" __declspec(dllimport) int __stdcall KillTimer(int, int);
+extern int g_005d25b0;
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void S1::fn_004a04c0(void)
+struct Self004a04c0
 {
-    S2 *v0;
+    void fn_004a04c0();
+};
 
-    this->f40->f54 = 1;
-    if (this->f125c) {
-        KillTimer(this->f125c->f20, 1);
-        fn_00527b3c(1);
-        if (this->f125c) {
-            this->f125c->vf1(1);
-        }
-        this->f125c = 0;
+void Self004a04c0::fn_004a04c0()
+{
+    // STAND-IN: unknown type, value read or written at +0x40, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x54, the structure is unknown
+    *(int*)(*(int*)((int)this + 64) + 84) = 1;
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    if (*(int*)((int)this + 4700)) {
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x20, the structure is unknown
+    KillTimer(*(int*)(*(int*)((int)this + 4700) + 32), 1);
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    ((C00527b3c*)*(int*)((int)this + 4700))->fn_00527b3c(1);
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    if (*(int*)((int)this + 4700)) {
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    ((V1_1*)*(int*)((int)this + 4700))->v1(1);
+    }
+    // STAND-IN: unknown type, value read or written at +0x125c, the structure is unknown
+    *(int*)((int)this + 4700) = 0;
     }
     if (g_005d25b0 >= 28) {
-        fn_004a5ad0();
+    ((C004a5ad0*)(int)this)->fn_004a5ad0();
     }
-    this->fn_004a5760();
-    v0 = fn_00527b36();
-    SendMessageA(v0->f20, 0x10, 0, 0);
+    ((C004a5760*)(int)this)->fn_004a5760();
+    int t6 = ((C00527b36*)(int)this)->fn_00527b36();
+    // STAND-IN: unknown type, value read or written at +0x20, the structure is unknown
+    SendMessageA(*(int*)(t6 + 32), 16, 0, 0);
 }

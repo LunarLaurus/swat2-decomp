@@ -1,20 +1,22 @@
-// 0x004c3ae0 OPEN flags=/O2 size=61
-// OPEN: DIFFERENT size differs: the object's function "?fn_004c3ae0@@YAXXZ" is 48 bytes, declared 61; DISTANCE order=11 size=13 slots=0 regs_local=0 regs_eval=0 bytes=13
-// OPEN: tried: Reddington search over spellings.
-extern int g_0057f5b0;
-extern int g_0057f5b8;
-extern int g_0057f5c0;
-extern int g_0057f5c8;
-extern int g_005d29d8;
-extern int g_005d29dc;
-extern int g_005d29e0;
-extern int g_005d29e4;
-int __stdcall fn_005277c4(int);
-
-void fn_004c3ae0(void)
+// 0x004c3ae0 MATCH flags=/O2 size=61
+struct C005277c4
 {
-    fn_005277c4((int)&g_0057f5c8);
-    fn_005277c4((int)&g_0057f5c0);
-    fn_005277c4((int)&g_0057f5b8);
-    fn_005277c4((int)&g_0057f5b0);
+    int fn_005277c4(int);
+};
+
+extern char g_0057f5c8[];
+extern char g_005d29d8[];
+extern char g_0057f5c0[];
+extern char g_005d29dc[];
+extern char g_0057f5b8[];
+extern char g_005d29e0[];
+extern char g_0057f5b0[];
+extern char g_005d29e4[];
+
+void fn_004c3ae0()
+{
+    ((C005277c4*)(int)g_005d29d8)->fn_005277c4((int)g_0057f5c8);
+    ((C005277c4*)(int)g_005d29dc)->fn_005277c4((int)g_0057f5c0);
+    ((C005277c4*)(int)g_005d29e0)->fn_005277c4((int)g_0057f5b8);
+    ((C005277c4*)(int)g_005d29e4)->fn_005277c4((int)g_0057f5b0);
 }

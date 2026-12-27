@@ -1,34 +1,117 @@
-// 0x0049fa80 OPEN flags=/O2 size=145
-// OPEN: DIFFERENT size differs: the object's function "?fn_0049fa80@S1@@QAEXPAUS2@@@Z" is 144 bytes, declared 145; DISTANCE order=2 size=1 slots=0 regs_local=0 regs_eval=0 bytes=62
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-struct S1 { int unk0[1140]; short unk11d0; char f11d2; char unk11d3; int unk11d4[43]; S3 *f1280; void fn_0049fa80(S2 *); int fn_004a5810(void); };
-struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual int vf11(void); virtual void vf12(void); virtual void vf13(void); virtual int vf14(void); };
-struct S3 { virtual void vf0(void); virtual int vf1(int); };
-struct S4 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual void vf13(void); virtual void vf14(void); virtual void vf15(void); virtual void vf16(void); virtual void vf17(void); virtual void vf18(void); virtual void vf19(void); virtual void vf20(void); virtual void vf21(void); virtual void vf22(void); virtual void vf23(void); virtual int vf24(void); };
-extern S4 *g_005d23e0;
-extern int g_005d25c4;
-int fn_005052d0(int, int, int, int, int);
-int __stdcall fn_005278c0(int);
-
-void S1::fn_0049fa80(S2 *p1)
+// 0x0049fa80 MATCH flags=/O2 size=145
+struct V11_0
 {
-    if (!g_005d25c4 || !p1->vf11() || !p1->vf14()) {
-        return;
-    }
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual int v11();
+};
+
+struct V14_0
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual int v14();
+};
+
+struct C005278c0
+{
+    int fn_005278c0(int);
+};
+
+struct V24_0
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual int v24();
+};
+
+struct V1_1
+{
+    virtual void v0();
+    virtual int v1(int);
+};
+
+struct C004a5810
+{
+    int fn_004a5810();
+};
+
+extern int g_005d25c4;
+extern int g_005d23e0;
+int fn_005052d0(int, int, int, int, int);
+
+struct Self0049fa80
+{
+    void fn_0049fa80(int a0);
+};
+
+void Self0049fa80::fn_0049fa80(int a0)
+{
+    if (g_005d25c4) {
+    int t1 = ((V11_0*)a0)->v11();
+    if (t1) {
+    int t2 = ((V14_0*)a0)->v14();
+    if (t2) {
     if (g_005d23e0) {
-        fn_005278c0(1);
-        g_005d23e0->vf24();
-        g_005d23e0 = 0;
+    ((C005278c0*)(int)this)->fn_005278c0(1);
+    ((V24_0*)g_005d23e0)->v24();
+    g_005d23e0 = 0;
     }
-    if (this->f1280) {
-        this->f1280->vf1(1);
-        this->f1280 = 0;
+    // STAND-IN: unknown type, value read or written at +0x1280, the structure is unknown
+    if (*(int*)((int)this + 4736)) {
+    // STAND-IN: unknown type, value read or written at +0x1280, the structure is unknown
+    ((V1_1*)*(int*)((int)this + 4736))->v1(1);
+    // STAND-IN: unknown type, value read or written at +0x1280, the structure is unknown
+    *(int*)((int)this + 4736) = 0;
     }
-    fn_005052d0(0xefeb, 0, 0, 0, 0);
-    this->f11d2 = 0;
-    this->fn_004a5810();
+    fn_005052d0(61419, 0, 0, 0, 0);
+    // STAND-IN: unknown type, value read or written at +0x11d2, the structure is unknown
+    *(char*)((int)this + 4562) = 0;
+    ((C004a5810*)(int)this)->fn_004a5810();
+    }
+    }
+    }
 }
