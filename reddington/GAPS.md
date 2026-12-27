@@ -50,3 +50,9 @@ gate are marked. Every score in this repository comes from the kit's gate.
 - Patch: reddington/patches/0004-draft-imported-member-calls.patch declares the class as imported and calls the member
   on the object. It reads public non-virtual members with basic, pointer and reference parameters only.
 - With the patched draft, 9 of 389 first drafts were `SAME` through the kit's gate.
+
+## A goto behind a switch or a loop stays a goto
+
+- Gate line, on a kit-drafted open attempt: `DIFFERENT size differs: the object's function "?fn_0040e270@S1@@QAEHXZ" is 80 bytes, declared 84; DISTANCE order=3 size=4 slots=0 regs_local=0 regs_eval=0 bytes=50`
+- Cause: a switch's `default` comes out of `draft` as a `goto` to the statement behind the switch, and no rewrite makes it a `break`.
+- Patch: reddington/patches/0005-goto-to-break.patch adds the rewrite `goto-to-break` and runs it in the structuring passes.

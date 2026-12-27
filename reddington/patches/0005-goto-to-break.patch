@@ -1,0 +1,151 @@
+From e883902abe25561ced4a10a1ffd3ac8112b7784e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 22:03:05 +0000
+Subject: [PATCH] feat: a goto behind a switch or a loop is a break
+
+A first draft leaves a switch's default as a goto to the statement behind
+it. Structure now writes it as break, and search can do the same.
+---
+ docs/GENERATORS.md                 |  1 +
+ internal/permute/gotobreak_test.go | 19 +++++++++++++
+ internal/permute/rewrites_test.go  |  1 +
+ internal/permute/structure.go      | 43 +++++++++++++++++++++++++++---
+ internal/permute/table.go          |  1 +
+ 5 files changed, 62 insertions(+), 3 deletions(-)
+ create mode 100644 internal/permute/gotobreak_test.go
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index 13d76f4..fc986f1 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -84,6 +84,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `name-value` | a value gets a variable |
+ | `copy-tail` | the code a `goto` leads to stands in its place |
+ | `goto-to-if` | `if (a) goto L; x; L:` -> `if (!a) { x; }` |
++| `goto-to-break` | a `goto` to what stands behind its `switch` or loop -> `break` |
+ | `join-conditions` | two `if` with one outcome -> `\|\|` or `&&` |
+ | `split-condition` | the other way round |
+ | `flip-if` | an `if` with its arms exchanged |
+diff --git a/internal/permute/gotobreak_test.go b/internal/permute/gotobreak_test.go
+new file mode 100644
+index 0000000..79320a6
+--- /dev/null
++++ b/internal/permute/gotobreak_test.go
+@@ -0,0 +1,19 @@
++package permute
++
++import (
++	"strings"
++	"testing"
++
++	"reddington/internal/csrc"
++)
++
++func TestAGotoBehindTheSwitchIsABreak(t *testing.T) {
++	source := "int f(int a)\n{\n    switch (a) {\n    default:\n        goto L1;\n    case 7:\n        return g();\n    }\nL1:\n    return 1;\n}\n"
++	f, err := csrc.Parse(source)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := Structure(f).String(); strings.Contains(got, "goto") || !strings.Contains(got, "break;") {
++		t.Errorf("%s", got)
++	}
++}
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 85d8bc3..31e5a88 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -38,6 +38,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"reorder-decls":     {"int v0; char v1; v0 = 1; v1 = 2; return v0 + v1;", "char v1; int v0; v0 = 1; v1 = 2; return v0 + v1;"},
+ 		"copy-tail":         {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (a) { return 5; } fn_00402000(1); return 5;"},
+ 		"goto-to-if":        {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (!a) { fn_00402000(1); } return 5;"},
++		"goto-to-break":     {"while (a) { if (p) { goto L; } fn_00402000(1); } L: return 5;", "while (a) { if (p) { break; } fn_00402000(1); } return 5;"},
+ 		"join-conditions":   {"if (a) { return 1; } if (p) { return 1; } return 0;", "if (a || p) { return 1; } return 0;"},
+ 		"split-condition":   {"if (a && p) { return 1; } return 0;", "if (a) { if (p) { return 1; } } return 0;"},
+ 		"flip-if":           {"if (a) { return 1; } return 0;", "if (!a) { return 0; } return 1;"},
+diff --git a/internal/permute/structure.go b/internal/permute/structure.go
+index 851360c..12c47ed 100644
+--- a/internal/permute/structure.go
++++ b/internal/permute/structure.go
+@@ -9,19 +9,19 @@ import (
+ // Structure returns a copy of a source made of labels and gotos with the ifs and loops that its gotos spell out. It does
+ // what can be done without a choice, and leaves the rest to the search.
+ func Structure(f *csrc.File) *csrc.File {
+-	return structure(f, bringHome, eitherHabit, dropNeedless, gotoToIf, changeLoopFromLabel, copyShortTail)
++	return structure(f, gotoToBreak, bringHome, eitherHabit, dropNeedless, gotoToIf, changeLoopFromLabel, copyShortTail)
+ }
+ 
+ // OneWayOut is Structure without copies of a return that several gotos lead to. The compiler copies a short way out itself, so
+ // where the machine code shares one the source had no return there.
+ func OneWayOut(f *csrc.File) *csrc.File {
+-	return structure(f, bringHome, eitherHabit, dropNeedless, gotoToIf, gotoToElse, changeLoopFromLabel)
++	return structure(f, gotoToBreak, bringHome, eitherHabit, dropNeedless, gotoToIf, gotoToElse, changeLoopFromLabel)
+ }
+ 
+ // InOrder is Structure with the ways of a choice left in the order the machine code has them: the code that a branch jumps
+ // over is the body of the if, and what it jumps to is the else. Some compilers write an if in just that order.
+ func InOrder(f *csrc.File) *csrc.File {
+-	return structure(f, dropNeedless, gotoToIf, gotoToElse, changeLoopFromLabel)
++	return structure(f, gotoToBreak, dropNeedless, gotoToIf, gotoToElse, changeLoopFromLabel)
+ }
+ 
+ // goesOnTo is the labels that stand right behind the end of a list, of the arms of ifs that end where their list ends.
+@@ -78,6 +78,43 @@ func gotoToElse(c *change) bool {
+ 	return false
+ }
+ 
++// gotoToBreak: a goto in a switch or a loop to what stands right behind it is a "break". One in a switch or loop inside
++// that one stays: its "break" would only leave the inner one.
++func gotoToBreak(c *change) bool {
++	for _, p := range c.places() {
++		s, l := p.stmt(), *p.list
++		if s.Kind != csrc.Switch && s.Kind != csrc.While && s.Kind != csrc.For && s.Kind != csrc.DoWhile {
++			continue
++		}
++		behind := map[string]bool{}
++		for i := p.at + 1; i < len(l) && l[i].Kind == csrc.Label; i++ {
++			behind[l[i].Label] = true
++		}
++		if len(behind) > 0 && breaksFor(s.Body, behind) {
++			return true
++		}
++	}
++	return false
++}
++
++// breaksFor makes "break" of the gotos in l to any of the labels, and reports whether there was one.
++func breaksFor(l []*csrc.Stmt, labels map[string]bool) bool {
++	found := false
++	for i, s := range l {
++		switch s.Kind {
++		case csrc.Goto:
++			if labels[s.Label] {
++				l[i], found = &csrc.Stmt{Kind: csrc.Break}, true
++			}
++		case csrc.Switch, csrc.While, csrc.For, csrc.DoWhile:
++		default:
++			found = breaksFor(s.Body, labels) || found
++			found = breaksFor(s.Else, labels) || found
++		}
++	}
++	return found
++}
++
+ func structure(f *csrc.File, ways ...func(*change) bool) *csrc.File {
+ 	best := f.Clone()
+ 	tidy(best)
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index 84c5d75..792a598 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -51,6 +51,7 @@ var table = []rewrite{
+ 	{name: "name-value", tree: nameValue, weight: 5},
+ 	{name: "copy-tail", tree: copyTail, weight: 4},
+ 	{name: "goto-to-if", tree: gotoToIf, weight: 5},
++	{name: "goto-to-break", tree: gotoToBreak, weight: 3},
+ 	{name: "join-conditions", tree: joinConditions, weight: 3},
+ 	{name: "split-condition", tree: splitCondition, weight: 2},
+ 	{name: "flip-if", tree: flipIf, weight: 3},
+-- 
+2.43.0
+
