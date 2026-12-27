@@ -2017,8 +2017,8 @@ flags = "/O2"
 symbol = "fn_0041a9e0"
 
 [[function]]
-name = "sw_0041aef0_1"
-source = "src/sw_0041aef0_1.cpp"
+name = "sw_0041aef0"
+source = "src/sw_0041aef0.cpp"
 address = "0x0041aef0"
 size = 53
 flags = "/O2"
@@ -2761,16 +2761,8 @@ flags = "/O2"
 symbol = "fn_004217f0"
 
 [[function]]
-name = "sw_00421920_1"
-source = "src/sw_00421920_1.cpp"
-address = "0x00421920"
-size = 40
-flags = "/O2"
-symbol = "fn_00421920"
-
-[[function]]
-name = "sw_00421920_3"
-source = "src/sw_00421920_3.cpp"
+name = "sw_00421920"
+source = "src/sw_00421920.cpp"
 address = "0x00421920"
 size = 40
 flags = "/O2"
@@ -16545,8 +16537,8 @@ flags = "/O2"
 symbol = "fn_004f7d30"
 
 [[function]]
-name = "sw_004f7d70_1"
-source = "src/sw_004f7d70_1.cpp"
+name = "sw_004f7d70"
+source = "src/sw_004f7d70.cpp"
 address = "0x004f7d70"
 size = 116
 flags = "/O2"
