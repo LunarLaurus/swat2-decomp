@@ -1,7 +1,7 @@
-From 9ee0ed176edc07aab2508937bc76b967edb4b8bc Mon Sep 17 00:00:00 2001
+From 905166128dcca9c138b36e96ecdc87ff9e142352 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:49:02 +0000
-Subject: [PATCH] feat: draft follows a Visual C++ exception frame
+Subject: [PATCH 6/7] feat: draft follows a Visual C++ exception frame
 
 The link into the chain at fs:0, out of it again, and the stores of the
 state are what no source writes. draft refused every such function with
@@ -17,7 +17,7 @@ state are what no source writes. draft refused every such function with
 
 diff --git a/internal/adapters/x86/draft/frame.go b/internal/adapters/x86/draft/frame.go
 new file mode 100644
-index 0000000..c015d8f
+index 0000000..61997b2
 --- /dev/null
 +++ b/internal/adapters/x86/draft/frame.go
 @@ -0,0 +1,41 @@
@@ -31,7 +31,7 @@ index 0000000..c015d8f
 +	if x.Op != x86asm.MOV {
 +		return false
 +	}
-+	if m, ok := x.Args[1].(x86asm.Mem); ok && m.Segment == x86asm.FS {
++	if m, ok := x.Args[1].(x86asm.Mem); ok && exceptionChain(m) {
 +		if r, ok := x.Args[0].(x86asm.Reg); ok {
 +			if n, _, _, known := register(r); known {
 +				l.st.regs[n] = cell{v: number(0, 4)}
@@ -47,7 +47,7 @@ index 0000000..c015d8f
 +	if !ok {
 +		return false
 +	}
-+	if m.Segment == x86asm.FS {
++	if exceptionChain(m) {
 +		return true
 +	}
 +	if _, constant := x.Args[1].(x86asm.Imm); !constant || l.stateSlot > 0 || m.Index != 0 {
@@ -95,7 +95,7 @@ index 0000000..9df89cf
 +	}
 +}
 diff --git a/internal/adapters/x86/draft/lift.go b/internal/adapters/x86/draft/lift.go
-index 0c58ca5..6b88694 100644
+index 0fe296c..c3abfd7 100644
 --- a/internal/adapters/x86/draft/lift.go
 +++ b/internal/adapters/x86/draft/lift.go
 @@ -36,10 +36,11 @@ func (l *lifter) gap(name, format string, args ...any) *value {
@@ -123,7 +123,7 @@ index 0c58ca5..6b88694 100644
  	for i := 0; i < l.nreg; i++ {
  		l.st.regs[ecx+i].v = l.params[i]
 diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
-index 69e5f0a..30ed9ed 100644
+index 212d0ad..9f15959 100644
 --- a/internal/adapters/x86/draft/step.go
 +++ b/internal/adapters/x86/draft/step.go
 @@ -30,6 +30,9 @@ func (l *lifter) step(x *inst) {

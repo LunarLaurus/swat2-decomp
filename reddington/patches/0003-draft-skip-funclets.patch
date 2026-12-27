@@ -1,7 +1,7 @@
-From 6ddbcca7c9ebc7eac82bffcaa61efeaa78f76881 Mon Sep 17 00:00:00 2001
+From e0d66d37cf26d97fd7df22c1a99a441c6c7bc59b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 17:09:26 +0000
-Subject: [PATCH] fix: Do not draft an unwind funclet
+Subject: [PATCH 3/7] fix: Do not draft an unwind funclet
 
 ---
  cmd/reddington-x86gate/draft.go        | 18 ++++++++++++++++++

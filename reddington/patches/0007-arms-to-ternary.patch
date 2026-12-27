@@ -1,7 +1,7 @@
-From 50be243d1059a4efae341a022e787464e01095a2 Mon Sep 17 00:00:00 2001
+From 5b108e90d23e5b42f6f644eaa12ef561349704f2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:20:08 +0000
-Subject: [PATCH] feat: two ways that differ in one value are one, with a
+Subject: [PATCH 7/7] feat: two ways that differ in one value are one, with a
  ternary
 
 The compiler gives both ways of a conditional expression their own copy of
@@ -18,37 +18,37 @@ one value. arms-to-ternary writes them once.
  create mode 100644 internal/permute/ternary_test.go
 
 diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
-index 13d76f4..caccfcd 100644
+index fc986f1..4fddf6c 100644
 --- a/docs/GENERATORS.md
 +++ b/docs/GENERATORS.md
-@@ -84,6 +84,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
- | `name-value` | a value gets a variable |
+@@ -85,6 +85,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
  | `copy-tail` | the code a `goto` leads to stands in its place |
  | `goto-to-if` | `if (a) goto L; x; L:` -> `if (!a) { x; }` |
+ | `goto-to-break` | a `goto` to what stands behind its `switch` or loop -> `break` |
 +| `arms-to-ternary` | two ways that differ in one value -> the statements once, with `c ? a : b` |
  | `join-conditions` | two `if` with one outcome -> `\|\|` or `&&` |
  | `split-condition` | the other way round |
  | `flip-if` | an `if` with its arms exchanged |
 diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
-index 85d8bc3..b2edc2a 100644
+index 31e5a88..05e6d35 100644
 --- a/internal/permute/rewrites_test.go
 +++ b/internal/permute/rewrites_test.go
-@@ -38,6 +38,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
- 		"reorder-decls":     {"int v0; char v1; v0 = 1; v1 = 2; return v0 + v1;", "char v1; int v0; v0 = 1; v1 = 2; return v0 + v1;"},
+@@ -39,6 +39,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
  		"copy-tail":         {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (a) { return 5; } fn_00402000(1); return 5;"},
  		"goto-to-if":        {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (!a) { fn_00402000(1); } return 5;"},
+ 		"goto-to-break":     {"while (a) { if (p) { goto L; } fn_00402000(1); } L: return 5;", "while (a) { if (p) { break; } fn_00402000(1); } return 5;"},
 +		"arms-to-ternary":   {"if (a) { fn_00402000(a); return 5; } fn_00402000(0); return 5;", "fn_00402000(a ? a : 0); return 5;"},
  		"join-conditions":   {"if (a) { return 1; } if (p) { return 1; } return 0;", "if (a || p) { return 1; } return 0;"},
  		"split-condition":   {"if (a && p) { return 1; } return 0;", "if (a) { if (p) { return 1; } } return 0;"},
  		"flip-if":           {"if (a) { return 1; } return 0;", "if (!a) { return 0; } return 1;"},
 diff --git a/internal/permute/table.go b/internal/permute/table.go
-index 84c5d75..48d5b63 100644
+index 792a598..f2e3efd 100644
 --- a/internal/permute/table.go
 +++ b/internal/permute/table.go
-@@ -51,6 +51,7 @@ var table = []rewrite{
- 	{name: "name-value", tree: nameValue, weight: 5},
+@@ -52,6 +52,7 @@ var table = []rewrite{
  	{name: "copy-tail", tree: copyTail, weight: 4},
  	{name: "goto-to-if", tree: gotoToIf, weight: 5},
+ 	{name: "goto-to-break", tree: gotoToBreak, weight: 3},
 +	{name: "arms-to-ternary", tree: armsToTernary, weight: 4},
  	{name: "join-conditions", tree: joinConditions, weight: 3},
  	{name: "split-condition", tree: splitCondition, weight: 2},

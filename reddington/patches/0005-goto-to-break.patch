@@ -1,7 +1,7 @@
-From e883902abe25561ced4a10a1ffd3ac8112b7784e Mon Sep 17 00:00:00 2001
+From 9cff24c414d866059125ad89d08ecbd509e0e7b3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:03:05 +0000
-Subject: [PATCH] feat: a goto behind a switch or a loop is a break
+Subject: [PATCH 5/7] feat: a goto behind a switch or a loop is a break
 
 A first draft leaves a switch's default as a goto to the statement behind
 it. Structure now writes it as break, and search can do the same.

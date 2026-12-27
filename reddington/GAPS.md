@@ -61,12 +61,17 @@ gate are marked. Every score in this repository comes from the kit's gate.
 
 - Gate line, on the kit's draft: `DIFFERENT size differs: ... is 64 bytes, declared 54; ... DISTANCE order=14 size=10 slots=0 regs_local=0 regs_eval=0 bytes=12`
 - With the two arms written as one call with `c ? a : b`: `SAME 54 bytes at 0x00516550 (resolved 4, masked 0)` (kit gate).
-- Patch: reddington/patches/0006-arms-to-ternary.patch adds the rewrite `arms-to-ternary`.
+- Patch: reddington/patches/0007-arms-to-ternary.patch adds the rewrite `arms-to-ternary`.
 
-## draft follows an exception frame (patch 0007)
+## draft follows an exception frame (patch 0006)
 
 - Before, from the kit's `draft`, refused.csv: `0x004010e0,244,segment FS`
-- With reddington/patches/0007-draft-exception-frames.patch (patched build, used for drafting only), 907 of the 1,051
+- With reddington/patches/0006-draft-exception-frames.patch (patched build, used for drafting only), 907 of the 1,051
   functions refused for this reason are drafted. Through the kit's gate none of the drafts is `SAME` yet; 894 were kept as
   open attempts.
 - Still open: the drafts hold no destructible object, so the compiler writes no frame for them.
+
+## Base of the patches
+
+The patches apply in order with `git am` on tag v0.95.0 (`go test ./internal/... ./cmd/...` passes). Upstream 0.95.0
+already leaves `fs:[0]` out of a draft; patch 0006 adds the stores of the state and the stack bookkeeping around it.
