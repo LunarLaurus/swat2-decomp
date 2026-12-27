@@ -1,0 +1,29 @@
+// 0x0046d8d0 MATCH flags=/O2 /GX size=98
+struct fn_00448090
+{
+    ~fn_00448090();
+    // STAND-IN: fn_00448090, 4 bytes, members and their offsets unknown
+    char pad[4];
+};
+
+struct fn_00504a70
+{
+    ~fn_00504a70();
+    virtual void v0();
+    // STAND-IN: fn_00504a70, 108 bytes at +0x4, members unknown
+    char pad[108];
+};
+
+struct fn_0046d8d0 : public fn_00504a70
+{
+    fn_00448090 f_70;
+    // STAND-IN: fn_0046d8d0, 76 bytes at +0x74, members unknown
+    char pad_74[76];
+    fn_00448090 f_c0;
+    ~fn_0046d8d0();
+    virtual void v0();
+};
+
+fn_0046d8d0::~fn_0046d8d0()
+{
+}
