@@ -1,0 +1,179 @@
+From 50be243d1059a4efae341a022e787464e01095a2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 22:20:08 +0000
+Subject: [PATCH] feat: two ways that differ in one value are one, with a
+ ternary
+
+The compiler gives both ways of a conditional expression their own copy of
+what follows it, so a first draft has an if with two arms that differ in
+one value. arms-to-ternary writes them once.
+---
+ docs/GENERATORS.md                |  1 +
+ internal/permute/rewrites_test.go |  1 +
+ internal/permute/table.go         |  1 +
+ internal/permute/ternary.go       | 86 +++++++++++++++++++++++++++++++
+ internal/permute/ternary_test.go  | 23 +++++++++
+ 5 files changed, 112 insertions(+)
+ create mode 100644 internal/permute/ternary.go
+ create mode 100644 internal/permute/ternary_test.go
+
+diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
+index 13d76f4..caccfcd 100644
+--- a/docs/GENERATORS.md
++++ b/docs/GENERATORS.md
+@@ -84,6 +84,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
+ | `name-value` | a value gets a variable |
+ | `copy-tail` | the code a `goto` leads to stands in its place |
+ | `goto-to-if` | `if (a) goto L; x; L:` -> `if (!a) { x; }` |
++| `arms-to-ternary` | two ways that differ in one value -> the statements once, with `c ? a : b` |
+ | `join-conditions` | two `if` with one outcome -> `\|\|` or `&&` |
+ | `split-condition` | the other way round |
+ | `flip-if` | an `if` with its arms exchanged |
+diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
+index 85d8bc3..b2edc2a 100644
+--- a/internal/permute/rewrites_test.go
++++ b/internal/permute/rewrites_test.go
+@@ -38,6 +38,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
+ 		"reorder-decls":     {"int v0; char v1; v0 = 1; v1 = 2; return v0 + v1;", "char v1; int v0; v0 = 1; v1 = 2; return v0 + v1;"},
+ 		"copy-tail":         {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (a) { return 5; } fn_00402000(1); return 5;"},
+ 		"goto-to-if":        {"if (a) { goto L; } fn_00402000(1); L: return 5;", "if (!a) { fn_00402000(1); } return 5;"},
++		"arms-to-ternary":   {"if (a) { fn_00402000(a); return 5; } fn_00402000(0); return 5;", "fn_00402000(a ? a : 0); return 5;"},
+ 		"join-conditions":   {"if (a) { return 1; } if (p) { return 1; } return 0;", "if (a || p) { return 1; } return 0;"},
+ 		"split-condition":   {"if (a && p) { return 1; } return 0;", "if (a) { if (p) { return 1; } } return 0;"},
+ 		"flip-if":           {"if (a) { return 1; } return 0;", "if (!a) { return 0; } return 1;"},
+diff --git a/internal/permute/table.go b/internal/permute/table.go
+index 84c5d75..48d5b63 100644
+--- a/internal/permute/table.go
++++ b/internal/permute/table.go
+@@ -51,6 +51,7 @@ var table = []rewrite{
+ 	{name: "name-value", tree: nameValue, weight: 5},
+ 	{name: "copy-tail", tree: copyTail, weight: 4},
+ 	{name: "goto-to-if", tree: gotoToIf, weight: 5},
++	{name: "arms-to-ternary", tree: armsToTernary, weight: 4},
+ 	{name: "join-conditions", tree: joinConditions, weight: 3},
+ 	{name: "split-condition", tree: splitCondition, weight: 2},
+ 	{name: "flip-if", tree: flipIf, weight: 3},
+diff --git a/internal/permute/ternary.go b/internal/permute/ternary.go
+new file mode 100644
+index 0000000..1bfb1bd
+--- /dev/null
++++ b/internal/permute/ternary.go
+@@ -0,0 +1,86 @@
++package permute
++
++import "reddington/internal/csrc"
++
++// armsToTernary: the compiler gives both ways of a "?:" in the middle of the code their own copy of what follows it. Two
++// arms of an if that differ in one value only are that one statement written once: "if (c) { f(a); g(); return; } f(b);
++// g();" is "f(c ? a : b); g();".
++func armsToTernary(c *change) bool {
++	for _, p := range c.places() {
++		s := p.stmt()
++		if s.Kind != csrc.If {
++			continue
++		}
++		then, other, taken := s.Body, s.Else, 1
++		if len(other) == 0 {
++			other = (*p.list)[p.at+1:]
++			taken += len(other)
++			// A function that gives nothing back may leave its last "return" out.
++			if n := len(then); n == len(other)+1 && then[n-1].Kind == csrc.Return && then[n-1].E == nil {
++				then = then[:n-1]
++			} else if n == 0 || then[n-1].Kind != csrc.Return {
++				continue
++			}
++		}
++		if merged := oneList(s.E, then, other); merged != nil {
++			p.replace(taken, merged...)
++			return true
++		}
++	}
++	return false
++}
++
++// oneList is the two lists as one, when they are alike but for one value in one statement; nil when they are not.
++func oneList(cond *csrc.Expr, a, b []*csrc.Stmt) []*csrc.Stmt {
++	if len(a) != len(b) || len(a) == 0 {
++		return nil
++	}
++	out, differ := make([]*csrc.Stmt, len(a)), 0
++	for i, x := range a {
++		y := b[i]
++		if csrc.StmtText(a[i:i+1]) == csrc.StmtText(b[i:i+1]) {
++			out[i] = x
++			continue
++		}
++		if x.Kind != y.Kind || x.E == nil || y.E == nil || x.Kind != csrc.Simple && x.Kind != csrc.Return || differ > 0 {
++			return nil
++		}
++		m := *x
++		m.E = oneValue(cond, x.E, y.E)
++		out[i], differ = &m, differ+1
++	}
++	if differ != 1 {
++		return nil
++	}
++	return out
++}
++
++// oneValue is x and y as one expression with a "?:" at the smallest part in which they differ.
++func oneValue(cond, x, y *csrc.Expr) *csrc.Expr {
++	if x.Op == y.Op && x.Text == y.Text && len(x.Kids) == len(y.Kids) {
++		at, n := -1, 0
++		for i := range x.Kids {
++			if !x.Kids[i].Equal(y.Kids[i]) {
++				at, n = i, n+1
++			}
++		}
++		// What is assigned to and what is called stay as they are.
++		if n == 1 && !(at == 0 && (x.Op == csrc.Call || x.Assigns())) {
++			m := x.Clone()
++			m.Kids[at] = oneValue(cond, x.Kids[at], y.Kids[at])
++			return m
++		}
++	}
++	return &csrc.Expr{Op: csrc.Cond, Kids: []*csrc.Expr{cond.Clone(), x.Clone(), y.Clone()}}
++}
++
++// Ternaries returns a copy of a source with every such pair of ways written once, and whether there was one.
++func Ternaries(f *csrc.File) (*csrc.File, bool) {
++	out := f.Clone()
++	found := false
++	for round := 0; round < 50 && armsToTernary(&change{f: out}); round++ {
++		found = true
++	}
++	tidy(out)
++	return out, found
++}
+diff --git a/internal/permute/ternary_test.go b/internal/permute/ternary_test.go
+new file mode 100644
+index 0000000..5e2db4d
+--- /dev/null
++++ b/internal/permute/ternary_test.go
+@@ -0,0 +1,23 @@
++package permute
++
++import (
++	"strings"
++	"testing"
++
++	"reddington/internal/csrc"
++)
++
++func TestTwoWaysThatDifferInOneArgumentAreOneCall(t *testing.T) {
++	source := "void f(int a)\n{\n    if (a) {\n        g(a + 4);\n        h();\n        return;\n    }\n    g(0);\n    h();\n}\n"
++	f, err := csrc.Parse(source)
++	if err != nil {
++		t.Fatal(err)
++	}
++	c := &change{f: f}
++	if !armsToTernary(c) {
++		t.Fatal("no change")
++	}
++	if got := f.String(); !strings.Contains(got, "g(a ? a + 4 : 0);") || strings.Contains(got, "if") {
++		t.Errorf("%s", got)
++	}
++}
+-- 
+2.43.0
+

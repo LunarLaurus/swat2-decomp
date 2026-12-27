@@ -56,3 +56,9 @@ gate are marked. Every score in this repository comes from the kit's gate.
 - Gate line, on a kit-drafted open attempt: `DIFFERENT size differs: the object's function "?fn_0040e270@S1@@QAEHXZ" is 80 bytes, declared 84; DISTANCE order=3 size=4 slots=0 regs_local=0 regs_eval=0 bytes=50`
 - Cause: a switch's `default` comes out of `draft` as a `goto` to the statement behind the switch, and no rewrite makes it a `break`.
 - Patch: reddington/patches/0005-goto-to-break.patch adds the rewrite `goto-to-break` and runs it in the structuring passes.
+
+## Two arms that differ in one value are not joined into a ternary
+
+- Gate line, on the kit's draft: `DIFFERENT size differs: ... is 64 bytes, declared 54; ... DISTANCE order=14 size=10 slots=0 regs_local=0 regs_eval=0 bytes=12`
+- With the two arms written as one call with `c ? a : b`: `SAME 54 bytes at 0x00516550 (resolved 4, masked 0)` (kit gate).
+- Patch: reddington/patches/0006-arms-to-ternary.patch adds the rewrite `arms-to-ternary`.
