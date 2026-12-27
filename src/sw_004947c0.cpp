@@ -1,6 +1,6 @@
 // 0x004947c0 OPEN flags=/O2 size=221
-// OPEN: DIFFERENT size differs: the object's function "?fn_004947c0@S2@@QAEHXZ" is 224 bytes, declared 221 (if the 3 extra bytes are the file's own static init and exit code, declare behind=3 on the header line); DISTANCE order=37 size=3 slots=0 regs_local=0 regs_eval=0 bytes=151
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004947c0@S2@@QAEHXZ" is 224 bytes, declared 221 (if the 3 extra bytes are the file's own static init and exit code, declare behind=3 on the header line); DISTANCE order=36 size=3 slots=0 regs_local=0 regs_eval=12 bytes=147
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -26,7 +26,9 @@ int S2::fn_004947c0(void)
 
     this->fn_004a5ff0();
     v0 = SendMessageA(this->f107c, 0x147, 0, 0);
-    this->f11a8 = v2 = SendMessageA(this->f107c, 0x150, v1 = (v0 - 1) >= 0 ? v0 - 1 : SendMessageA(this->f107c, 0x146, 0, 0) - 1, 0);
+    v1 = ((v0 - 1) >= 0 ? v0 : SendMessageA(this->f107c, 0x146, 0, 0)) - 1;
+    v2 = SendMessageA(this->f107c, 0x150, v1, 0);
+    this->f11a8 = v2;
     v3 = g_005d2fa0->fn_00507310(v2);
     this->fn_00494af0(this->f11a8);
     SendMessageA(this->f107c, 0x14e, v1, 0);

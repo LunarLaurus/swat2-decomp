@@ -1,5 +1,5 @@
 // 0x00469020 OPEN flags=/O2 size=3504
-// OPEN: DIFFERENT size differs: the object's function "?fn_00469020@S1@@QAEXXZ" is 3200 bytes, declared 3504; DISTANCE order=1033 size=304 slots=2 regs_local=2 regs_eval=33 bytes=2394
+// OPEN: DIFFERENT size differs: the object's function "?fn_00469020@S1@@QAEXXZ" is 3184 bytes, declared 3504; DISTANCE order=1031 size=320 slots=2 regs_local=2 regs_eval=31 bytes=2390
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -110,17 +110,7 @@ L004699d5:
                     if (!v23) {
                         goto L00469a04;
                     }
-                    if (!v22->f3) {
-                        if (v23 <= 1) {
-                            this->fn_0045fe20(0x34d8);
-                        } else {
-                            this->fn_0045fe20(0x34d6);
-                        }
-                    } else if (v23 <= 1) {
-                        this->fn_0045fe20(0x34d7);
-                    } else {
-                        this->fn_0045fe20(0x34d6);
-                    }
+                    this->fn_0045fe20(v23 <= 1 ? !v22->f3 ? 0x34d8 : 0x34d7 : 0x34d6);
                 } else {
                     if ((int)((class CDataObject *)v0)->GetByteProperty(1, 0) != 0) {
                         goto L00469a17;

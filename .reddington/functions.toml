@@ -19807,6 +19807,14 @@ flags = "/O2"
 symbol = "fn_005164d0"
 
 [[function]]
+name = "sw_00516550"
+source = "src/sw_00516550.cpp"
+address = "0x00516550"
+size = 54
+flags = "/O2"
+symbol = "fn_00516550"
+
+[[function]]
 name = "sw_005179a0"
 source = "src/sw_005179a0.cpp"
 address = "0x005179a0"
