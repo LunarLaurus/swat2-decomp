@@ -26,3 +26,23 @@ other optimisation level before anything else.
   object); 6 (1668) 1, the resource converter 5.00.1668. SimAnt's `SIMANT.EXE` shows the same pattern and matches
   with `msvc-5.0-sp3`.
 - No function has been matched yet, so the switches are not known. `/O2` is the starting guess; SimAnt used `/O1`.
+
+## Running the gate with the kit
+
+The maintainer supplies the kit `cloud-sw-ms-vc-5.0-sp3-r`. It holds `SWAT.EXE`, `reddington-x86gate` (the gate for Linux x64)
+and `ms-vc-5.0-sp3-r`, Anachron-R's recompilation of this compiler, which runs natively on Linux x64 with its toolset
+beside it. Unpack it outside the repository, at `$KIT`, and copy the exe into `orig/`. Run the gate from the repository
+root, on a writable tree. `--strict-paths` wants the pinned lists outside the tree, so copy them out first:
+
+```sh
+L=$(mktemp -d)
+cp .reddington/functions.toml .reddington/symbols.toml "$L/"
+"$KIT/reddington-x86gate" regress --target orig/SWAT.EXE \
+  --functions "$L/functions.toml" --functions-sha256 "$(sha256sum "$L/functions.toml" | cut -d' ' -f1)" \
+  --symbols "$L/symbols.toml" --symbols-sha256 "$(sha256sum "$L/symbols.toml" | cut -d' ' -f1)" --symbols-from-names \
+  --compiler-dir "$KIT/ms-vc-5.0-sp3-r/toolset" --compiler-program "$KIT/ms-vc-5.0-sp3-r/bin/ms-vc-5.0-sp3-r" \
+  --compiler msvc-5.0-sp3 --runner native --strict-paths --max-masked 0 --include-dir include
+```
+
+For one function, put `--function sw_XXXXXXXX` in place of `regress`. `--symbols` is needed for the functions that use
+`___CxxFrameHandler`. The kit's `README.md` gives the setup and the measured result.
