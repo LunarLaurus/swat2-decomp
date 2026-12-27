@@ -1,0 +1,339 @@
+From 31e02946f412858885d4b2b330e338c1ec8704fb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:22:54 +0000
+Subject: [PATCH] feat: pick keeps the nearest source of each function
+
+Drafts, search results and hand work give many sources for one function.
+pick gates them all in one run and writes the nearest of each, never
+replacing a match or an attempt that is as near.
+---
+ cmd/reddington-x86gate/main.go                |   2 +
+ cmd/reddington-x86gate/pick.go                | 210 ++++++++++++++++++
+ cmd/reddington-x86gate/pick_test.go           |  29 +++
+ docs/X86-GATE.md                              |   6 +
+ docs/settings.md                              |   1 +
+ .../common/.claude/skills/reddington/SKILL.md |   1 +
+ internal/settings/catalog_x86gate.go          |   3 +
+ 7 files changed, 252 insertions(+)
+ create mode 100644 cmd/reddington-x86gate/pick.go
+ create mode 100644 cmd/reddington-x86gate/pick_test.go
+
+diff --git a/cmd/reddington-x86gate/main.go b/cmd/reddington-x86gate/main.go
+index 264073a..d040af1 100644
+--- a/cmd/reddington-x86gate/main.go
++++ b/cmd/reddington-x86gate/main.go
+@@ -62,6 +62,8 @@ func run(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
+ 			return runDraft(args[1:], stdout, stderr)
+ 		case "port":
+ 			return runPort(args[1:], stdout, stderr, runner)
++		case "pick":
++			return runPick(args[1:], stdout, stderr, runner)
+ 		case "search":
+ 			return runSearch(args[1:], stdout, stderr, runner)
+ 		case "open":
+diff --git a/cmd/reddington-x86gate/pick.go b/cmd/reddington-x86gate/pick.go
+new file mode 100644
+index 0000000..dda60a7
+--- /dev/null
++++ b/cmd/reddington-x86gate/pick.go
+@@ -0,0 +1,210 @@
++package main
++
++import (
++	"context"
++	"flag"
++	"fmt"
++	"io"
++	"os"
++	"path/filepath"
++	"regexp"
++	"sort"
++	"strconv"
++	"strings"
++
++	"reddington/internal/adapters/x86/gate"
++	"reddington/internal/settings"
++)
++
++// pick keeps, for every function, the nearest of all the sources written for it: drafts, search results and hand work
++// alike. It gates them all in one run.
++
++var (
++	pickHeader = regexp.MustCompile(`^// 0x([0-9a-fA-F]{8}) (OPEN|MATCH)(?: flags=(.*?))? size=(\d+)`)
++	compiledAt = regexp.MustCompile(`is (\d+) bytes, declared`)
++)
++
++// candidate is one source and what the gate said of it.
++type candidate struct {
++	path, flags string
++	address     uint32
++	size        int
++	same        bool
++	distance    gate.Distance
++	line        string
++}
++
++// nearer reports whether a is nearer to the target than b.
++func (a *candidate) nearer(b *candidate) bool {
++	if a.same != b.same {
++		return a.same
++	}
++	return !a.same && a.distance.Packed() < b.distance.Packed()
++}
++
++// worth reports whether a first attempt is worth keeping: a match, or at least a tenth of its compiled bytes right.
++func (a *candidate) worth() bool {
++	if a.same {
++		return true
++	}
++	compiled := a.size
++	if m := compiledAt.FindStringSubmatch(a.line); m != nil {
++		compiled, _ = strconv.Atoi(m[1])
++	}
++	return 10*(min(compiled, a.size)-a.distance.Bytes) >= compiled
++}
++
++// kept is what a source that is already there says of itself; ok is false when it must not be replaced.
++func kept(text string) (*candidate, bool) {
++	lines := strings.SplitN(text, "\n", 8)
++	h := pickHeader.FindStringSubmatch(lines[0])
++	if h == nil || h[2] == "MATCH" {
++		return nil, false
++	}
++	for _, l := range lines[1:] {
++		if i := strings.Index(l, "DISTANCE "); i >= 0 && strings.HasPrefix(l, "// OPEN:") {
++			if d, ok := gate.ParseDistance(strings.TrimSpace(l[i:])); ok {
++				return &candidate{distance: d}, true
++			}
++		}
++	}
++	return nil, false // an open source whose distance is not written down was not made by this command: leave it
++}
++
++// written is the source to keep for c.
++func written(c *candidate, text string) string {
++	_, body, _ := strings.Cut(text, "\n")
++	for strings.HasPrefix(body, "// OPEN:") {
++		_, body, _ = strings.Cut(body, "\n")
++	}
++	flags := ""
++	if c.flags != "" {
++		flags = " flags=" + c.flags
++	}
++	if c.same {
++		return fmt.Sprintf("// 0x%08x MATCH%s size=%d\n%s", c.address, flags, c.size, body)
++	}
++	return fmt.Sprintf("// 0x%08x OPEN%s size=%d\n// OPEN: %s\n%s", c.address, flags, c.size, c.line, body)
++}
++
++func runPick(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
++	fs := flag.NewFlagSet("reddington-x86gate pick", flag.ContinueOnError)
++	fs.SetOutput(io.Discard)
++	c := addCommon(fs)
++	jobs := c.set.Int(settings.X86Jobs)
++	from := c.set.List(settings.X86From)
++	out := c.set.String(settings.X86Out)
++	fail := func(err error) int { return usageError(stderr, "pick: "+err.Error()) }
++	if err := c.set.Parse(args); err != nil {
++		return fail(err)
++	}
++	if len(*from) == 0 || *out == "" || *c.target == "" || *c.compilerDir == "" || *c.functions != "" {
++		return fail(fmt.Errorf("needs --target, --compiler-dir, --from and --out, and takes no --functions"))
++	}
++	var all []*candidate
++	var list strings.Builder
++	for _, dir := range *from {
++		paths, err := filepath.Glob(filepath.Join(dir, "*.cpp"))
++		if err != nil {
++			return fail(err)
++		}
++		for _, path := range paths {
++			data, err := os.ReadFile(path) //nolint:gosec // G304: a source in a folder the user names
++			if err != nil {
++				return fail(err)
++			}
++			first, _, _ := strings.Cut(string(data), "\n")
++			h := pickHeader.FindStringSubmatch(first)
++			if h == nil {
++				continue
++			}
++			address, _ := strconv.ParseUint(h[1], 16, 32)
++			size, _ := strconv.Atoi(h[4])
++			flags := h[3]
++			if flags == "" {
++				flags = "/O2"
++			}
++			symbol := fmt.Sprintf("fn_%08x", address)
++			if !strings.Contains(string(data), symbol) {
++				symbol = ""
++			}
++			_, _ = fmt.Fprintf(&list, "[[function]]\nname = \"c%d\"\nsymbol = %q\nsource = %q\naddress = \"0x%08x\"\nsize = %d\nflags = %q\n",
++				len(all), symbol, filepath.ToSlash(path), address, size, flags)
++			all = append(all, &candidate{path: path, flags: flags, address: uint32(address), size: size})
++		}
++	}
++	if len(all) == 0 {
++		return fail(fmt.Errorf("no source with a header line in %s", strings.Join(*from, ", ")))
++	}
++	tmp, err := os.CreateTemp("", "pick-*.toml")
++	if err != nil {
++		return fail(err)
++	}
++	defer func() { _ = os.Remove(tmp.Name()) }()
++	if _, err := tmp.WriteString(list.String()); err != nil {
++		return fail(err)
++	}
++	if err := tmp.Close(); err != nil {
++		return fail(err)
++	}
++	*c.functions = tmp.Name()
++	cfg, functions, err := c.load(stderr)
++	if err != nil {
++		return fail(err)
++	}
++	best := map[uint32]*candidate{}
++	for i, r := range gate.RunAll(context.Background(), cfg, functions, *jobs, runner) {
++		a := all[i]
++		switch {
++		case classify(r) == classSame:
++			a.same, a.line = true, "SAME"
++		case rowDistance(r) != "":
++			a.distance, a.line = *r.Verdict.Distance, "DIFFERENT "+rowDetail(r)
++		default:
++			continue
++		}
++		if b := best[a.address]; b == nil || a.nearer(b) {
++			best[a.address] = a
++		}
++	}
++	var addresses []uint32
++	for a := range best {
++		addresses = append(addresses, a)
++	}
++	sort.Slice(addresses, func(i, j int) bool { return addresses[i] < addresses[j] })
++	matched, nearer, first := 0, 0, 0
++	for _, address := range addresses {
++		a := best[address]
++		path := filepath.Join(*out, fmt.Sprintf("sw_%08x.cpp", address))
++		old, err := os.ReadFile(path) //nolint:gosec // G304: the folder the user names
++		var was *candidate
++		if err == nil {
++			var ok bool
++			if was, ok = kept(string(old)); !ok || !a.nearer(was) {
++				continue
++			}
++		} else if !a.worth() {
++			continue
++		}
++		data, err := os.ReadFile(a.path)
++		if err != nil {
++			return fail(err)
++		}
++		if err := os.WriteFile(path, []byte(written(a, string(data))), 0o600); err != nil {
++			return fail(err)
++		}
++		switch {
++		case a.same:
++			matched++
++			_, _ = fmt.Fprintf(stdout, "0x%08x SAME %s\n", address, a.path)
++		case was != nil:
++			nearer++
++			_, _ = fmt.Fprintf(stdout, "0x%08x DISTANCE %s -> DISTANCE %s\n", address, was.distance, a.distance)
++		default:
++			first++
++		}
++	}
++	_, _ = fmt.Fprintf(stdout, "%d sources of %d functions: %d SAME, %d nearer, %d first attempts written\n",
++		len(all), len(best), matched, nearer, first)
++	return 0
++}
+diff --git a/cmd/reddington-x86gate/pick_test.go b/cmd/reddington-x86gate/pick_test.go
+new file mode 100644
+index 0000000..6a467cb
+--- /dev/null
++++ b/cmd/reddington-x86gate/pick_test.go
+@@ -0,0 +1,29 @@
++package main
++
++import (
++	"strings"
++	"testing"
++
++	"reddington/internal/adapters/x86/gate"
++)
++
++func TestPickKeepsTheNearerAndNeverReplacesAMatch(t *testing.T) {
++	far := &candidate{distance: gate.Distance{Order: 2}}
++	near := &candidate{distance: gate.Distance{Order: 1, Bytes: 9}}
++	same := &candidate{same: true}
++	if !near.nearer(far) || far.nearer(near) || !same.nearer(near) || near.nearer(same) {
++		t.Error("the order of candidates")
++	}
++	if _, ok := kept("// 0x00401000 MATCH size=4\nint f(void);\n"); ok {
++		t.Error("a match must not be replaced")
++	}
++	was, ok := kept("// 0x00401000 OPEN size=4\n// OPEN: DIFFERENT x; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0\nint f(void);\n")
++	if !ok || !near.nearer(was) {
++		t.Errorf("an open source: %v %v", was, ok)
++	}
++	near.address, near.size, near.line = 0x401000, 4, "DIFFERENT y"
++	got := written(near, "// 0x00401000 OPEN size=4\n// OPEN: old\nint g(void);\n")
++	if got != "// 0x00401000 OPEN size=4\n// OPEN: DIFFERENT y\nint g(void);\n" || strings.Contains(got, "old") {
++		t.Errorf("%q", got)
++	}
++}
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index 03031c5..b47e078 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -668,3 +668,9 @@ cd OUT && reddington-x86gate regress --target PROGRAM.EXE --functions functions.
+ a call, or the other encoding of a register instruction than the matched functions use) and writes a source for each.
+ `OUT/asm.csv` gives the reasons, and why a source could not be written. Count these matches apart from C matches.
+ The assembler cannot write 16-bit absolute addresses, so functions that use them are reported and left alone.
++
++## pick
++
++`pick` gates every source in the `--from` folders (repeatable; inside the current folder) in one run and writes the
++nearest one of each function to `--out/sw_<address>.cpp`. It never replaces a `MATCH`, replaces an `OPEN` source only
++with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right.
+diff --git a/docs/settings.md b/docs/settings.md
+index 965106f..7dd9b5f 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -319,6 +319,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.flags | --flags | flag only: a switch set holds characters (a colon in /Zc:x) that a variable list would split | empty | list | a switch set to try; repeat for several (default: the three the list uses most) |
+ | x86gate.flags_file | --flags-file | flag only: it selects the switch set the gate compares | .reddington/flags | string | switch override file, used when it exists |
+ | x86gate.flags_from_header | --flags-from-header | flag only: it selects what the gate compares | empty | boolean | take the switch set from the source header (flags=) instead of the function list |
++| x86gate.from | --from | flag only: a per-run argument | empty | list | pick: a folder of candidate sources; repeat for several |
+ | x86gate.from_zero | --from-zero | flag only: a per-run mode | empty | boolean | start from an image whose function ranges are zero-filled |
+ | x86gate.function | --function | flag only: a per-run argument | empty | string | name of the entry in the function list |
+ | x86gate.function_list | --functions | REDDINGTON_X86GATE_FUNCTION_LIST | empty | string | the function list of matched functions, .reddington/functions.toml |
+diff --git a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
+index d93c09e..7d0c84d 100644
+--- a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
++++ b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
+@@ -32,6 +32,7 @@ section the first time you use a command in a session.
+ | get a first source for any other function | `draft` |
+ | find handwritten functions and write their assembler sources | `asm` |
+ | turn a draft that is close into a match (the permuter) | `search` |
++| keep the nearest of many sources written for each function | `pick` |
+ | reuse the matches of another release or program | `port` |
+ | prove a whole list | `regress` |
+ | prove the image, with the compiled bytes in it | `stitch` |
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index 76c83d7..0fe324b 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -121,6 +121,9 @@ var (
+ 	// X86Out is the output path or folder of a subcommand.
+ 	X86Out = define(Spec{Key: "x86gate.out", Command: "reddington-x86gate", Flag: "out", FlagOnly: "a per-run output path",
+ 		Help: "where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md)"})
++	// X86From are the folders pick takes candidate sources from.
++	X86From = define(Spec{Key: "x86gate.from", Command: "reddington-x86gate", Flag: "from", Kind: KindList,
++		FlagOnly: "a per-run argument", Help: "pick: a folder of candidate sources; repeat for several"})
+ 	// X86Check writes nothing and reports whether files are current.
+ 	X86Check = define(Spec{Key: "x86gate.check", Command: "reddington-x86gate", Flag: "check", Kind: KindBool, FlagOnly: "a per-run mode",
+ 		Help: "write nothing; exit 1 when the files are not current"})
+-- 
+2.43.0
+
