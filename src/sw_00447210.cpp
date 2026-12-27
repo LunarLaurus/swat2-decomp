@@ -1,6 +1,6 @@
 // 0x00447210 OPEN flags=/O2 size=708
-// OPEN: DIFFERENT size differs: the object's function "?fn_00447210@S1@@QAEXXZ" is 736 bytes, declared 708 (if the 28 extra bytes are the file's own static init and exit code, declare behind=28 on the header line); DISTANCE order=215 size=28 slots=1 regs_local=22 regs_eval=16 bytes=586
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00447210@S1@@QAEXXZ" is 736 bytes, declared 708 (if the 28 extra bytes are the file's own static init and exit code, declare behind=28 on the header line); DISTANCE order=211 size=28 slots=1 regs_local=22 regs_eval=16 bytes=549
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -101,13 +101,12 @@ L004472e7:
 L0044732f:
     switch (v4->f14) {
     case 3:
-        goto L0044733f;
+        break;
     case 2:
         goto L0044734c;
     default:
         goto L00447359;
     }
-L0044733f:
     v7 = this->f7c;
     v9 = 1;
     v10 = 0;
@@ -162,9 +161,8 @@ L0044736b:
     case 0x54:
         goto L00447495;
     case 0x5a:
-        goto L0044738e;
+        break;
     }
-L0044738e:
     this->fn_00447050(this->f28->f38->f0, this->f28->f38->f4, 0);
     return;
 L004473a6:

@@ -1,5 +1,5 @@
 // 0x0048d580 OPEN flags=/O2 size=134
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048d580@S1@@QAEPAUS2@@HH@Z" is 128 bytes, declared 134; DISTANCE order=19 size=6 slots=0 regs_local=10 regs_eval=0 bytes=71
+// OPEN: DIFFERENT size differs: the object's function "?fn_0048d580@S1@@QAEPAUS2@@HH@Z" is 128 bytes, declared 134; DISTANCE order=18 size=6 slots=0 regs_local=10 regs_eval=0 bytes=72
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -27,11 +27,11 @@ S2 *S1::fn_0048d580(int p1, int p2)
         }
         v6 = v0->f44;
         if (v6 != 0) {
-            goto L0048d602;
+            return v6;
         }
         v6 = v0->f48;
         if (!v6) {
-            goto L0048d602;
+            return v6;
         }
         fn_005027a0();
         return fn_00502f70(v0, 2);
@@ -52,6 +52,5 @@ L0048d5cf:
             }
         }
     }
-L0048d602:
     return v6;
 }

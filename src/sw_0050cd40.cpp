@@ -1,5 +1,5 @@
 // 0x0050cd40 OPEN flags=/O2 size=520
-// OPEN: DIFFERENT size differs: the object's function "?fn_0050cd40@S4@@QAEDPAUS2@@00@Z" is 544 bytes, declared 520 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=149 size=24 slots=1 regs_local=24 regs_eval=12 bytes=438
+// OPEN: DIFFERENT size differs: the object's function "?fn_0050cd40@S4@@QAEDPAUS2@@00@Z" is 544 bytes, declared 520 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=147 size=24 slots=1 regs_local=24 regs_eval=12 bytes=442
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -53,9 +53,16 @@ char S4::fn_0050cd40(S2 *p1, S2 *p2, S2 *p3)
     v0 = g_00541d98;
     v1 = this;
     if ((int)p3 == 5) {
-        goto L0050cdcf;
-    }
-    if ((int)p3 != 0x33) {
+        v11 = ((char (__stdcall *)(S2 *, S2 *))v0)(0, 0);
+        if (v11 == 2) {
+            goto L0050cf30;
+        }
+        v11 = ((char (__stdcall *)(S2 *, S2 *))v0)(0, 0);
+        if (v11 == 1) {
+            goto L0050cf30;
+        }
+        v12 = 0;
+    } else if ((int)p3 != 0x33) {
         v12 = 0;
     } else {
         v2 = this->f16c;
@@ -69,7 +76,7 @@ char S4::fn_0050cd40(S2 *p1, S2 *p2, S2 *p3)
                 v6 = v5->f0;
                 if (v6->f4 == p2) {
                     if (v6->fc == p1) {
-                        goto L0050cd95;
+                        break;
                     }
                 }
                 v4 += 1;
@@ -78,37 +85,20 @@ char S4::fn_0050cd40(S2 *p1, S2 *p2, S2 *p3)
                 }
                 v5 = (S1 *)((int)v5 + 4);
             }
-L0050cd95:
             v7 = g_00541d98;
-            if (!((char (__stdcall *)(int, int))v7)(0x2c, 0)) {
-                goto L0050cdae;
+            if (((char (__stdcall *)(int, int))v7)(0x2c, 0)) {
+                v6->f18 = 1;
             }
-            v6->f18 = 1;
-L0050cdae:
             v8 = ((int (__stdcall *)(int, int))v7)(0x2b, 0);
-            if (!(char)v8) {
-                goto L0050cdbe;
+            if ((char)v8) {
+                v6->f11 = 0x2b;
             }
-            v6->f11 = 0x2b;
-L0050cdbe:
             v6->f14 = 0x33;
             return v8;
-L0050cdcf:
-            v11 = ((char (__stdcall *)(S2 *, S2 *))v0)(0, 0);
-            if (v11 == 2) {
-                goto L0050cf30;
-            }
-            v11 = ((char (__stdcall *)(S2 *, S2 *))v0)(0, 0);
-            if (v11 == 1) {
-                goto L0050cf30;
-            }
-            v12 = 0;
-            goto L0050cdef;
 L0050cded:
             v12 = 0;
         }
     }
-L0050cdef:
     v13 = fn_005272b0(0x20);
     if (v13 != v12) {
         v13->f4 = v12;
@@ -152,7 +142,22 @@ L0050ce88:
     switch ((int)p3) {
     case 4:
     case 5:
-        goto L0050cedc;
+        v15 = g_005d2fa0;
+        if (v15->f1c8 != v12) {
+            v15->fn_00508710(p2);
+            v16 = ((S3 * (__stdcall *)(int, int, S2 *))g_00541d18)((int)&loc8, 0xa, v12);
+            v17 = v16->f4;
+            v18 = v16->f0;
+            fn_005027a0();
+            if (!fn_00512920(v18, v17, v19, v20)) {
+                goto L0050cf26;
+            }
+            v13->f1c = (S2 *)1;
+        }
+L0050cf26:
+        v11 = (char)v1->fn_0050cfd0(v13);
+L0050cf30:
+        return v11;
     case 6:
     case 7:
     case 8:
@@ -201,34 +206,14 @@ L0050ce88:
         goto L0050cf26;
     case 0x33:
     case 0x34:
-        goto L0050cea7;
+        break;
     }
-L0050cea7:
-    if (!((char (__stdcall *)(int, S2 *))v0)(0x2c, v12)) {
-        goto L0050ceb9;
+    if (((char (__stdcall *)(int, S2 *))v0)(0x2c, v12)) {
+        v13->f18 = (S2 *)1;
     }
-    v13->f18 = (S2 *)1;
-L0050ceb9:
     if (!((char (__stdcall *)(int, S2 *))v0)(0x2b, v12)) {
         goto L0050cf26;
     }
     v13->f11 = 0x2b;
     return v1->fn_0050cfd0(v13);
-L0050cedc:
-    v15 = g_005d2fa0;
-    if (v15->f1c8 != v12) {
-        v15->fn_00508710(p2);
-        v16 = ((S3 * (__stdcall *)(int, int, S2 *))g_00541d18)((int)&loc8, 0xa, v12);
-        v17 = v16->f4;
-        v18 = v16->f0;
-        fn_005027a0();
-        if (!fn_00512920(v18, v17, v19, v20)) {
-            goto L0050cf26;
-        }
-        v13->f1c = (S2 *)1;
-    }
-L0050cf26:
-    v11 = (char)v1->fn_0050cfd0(v13);
-L0050cf30:
-    return v11;
 }

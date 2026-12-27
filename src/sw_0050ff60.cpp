@@ -1,5 +1,5 @@
 // 0x0050ff60 OPEN flags=/O2 size=512
-// OPEN: DIFFERENT size differs: the object's function "?fn_0050ff60@S1@@QAEXPAUS2@@@Z" is 544 bytes, declared 512 (if the 32 extra bytes are the file's own static init and exit code, declare behind=32 on the header line); DISTANCE order=247 size=32 slots=2 regs_local=14 regs_eval=4 bytes=279
+// OPEN: DIFFERENT size differs: the object's function "?fn_0050ff60@S1@@QAEXPAUS2@@@Z" is 528 bytes, declared 512 (if the 16 extra bytes are the file's own static init and exit code, declare behind=16 on the header line); DISTANCE order=219 size=16 slots=2 regs_local=12 regs_eval=4 bytes=311
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -22,7 +22,6 @@ void S1::fn_0050ff60(S2 *p1)
     int v3;
     int v4;
     int v5;
-    int v6;
     int v7;
     int v8;
     int v9;
@@ -38,199 +37,167 @@ void S1::fn_0050ff60(S2 *p1)
     S3 *v19;
     S3 *v20;
     S3 *v21;
-    int v22;
 
-L0050ff60:
     v0 = p1->f50;
     v1 = p1;
     p1 = v0;
     if (!g_005d2fa0->f1c8) {
-        goto L0050fff3;
+        if ((int)v0 <= 0) {
+            goto L005100ca;
+        }
+        v7 = g_00541d98;
+        v8 = 0;
+L00510003:
+        v9 = ((int (__stdcall *)(int, int))v7)(0, 0);
+        v10 = v9 & 0xff;
+        if ((unsigned int)(v10 - 1) > 35) {
+            goto L005100bd;
+        }
+        switch (v10) {
+        case 1:
+            v21 = g_005d2fa0;
+            v21->f268 += 1;
+            goto L005100bd;
+        case 2:
+        case 3:
+        case 4:
+        case 7:
+        case 9:
+        case 0xa:
+        case 0xc:
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1a:
+        case 0x1b:
+        case 0x1c:
+        case 0x1d:
+        case 0x1e:
+        case 0x1f:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+            goto L005100bd;
+        case 5:
+            v20 = g_005d2fa0;
+            v20->f270 += 1;
+            goto L005100bd;
+        case 6:
+            break;
+        case 8:
+            v18 = g_005d2fa0;
+            v18->f28c += 1;
+            goto L005100bd;
+        case 0xb:
+            v17 = g_005d2fa0;
+            v17->f280 += 1;
+            goto L005100bd;
+        case 0xd:
+            v16 = g_005d2fa0;
+            v16->f278 += 1;
+            goto L005100bd;
+        case 0xe:
+            v15 = g_005d2fa0;
+            v15->f27c += 1;
+            goto L005100bd;
+        case 0xf:
+            v14 = g_005d2fa0;
+            v14->f284 += 1;
+            goto L005100bd;
+        case 0x16:
+            v13 = g_005d2fa0;
+            v13->f288 += 1;
+            goto L005100bd;
+        case 0x23:
+            v12 = g_005d2fa0;
+            v12->f290 += 1;
+            goto L005100bd;
+        case 0x24:
+            goto L005100b2;
+        }
+        v19 = g_005d2fa0;
+        v19->f274 += 1;
+        goto L005100bd;
     }
-L0050ff84:
     if ((int)v0 <= 0) {
         goto L005100ca;
     }
-L0050ff8e:
     v2 = g_00541d98;
     v3 = 0;
-L0050ff94:
-    v4 = ((int (__stdcall *)(int, int))v2)(0, 0);
-    v5 = v4 & 0xff;
-    if ((unsigned int)v5 > 51) {
-        goto L0050ffd8;
-    }
-L0050ffac:
-    switch (v5) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 0xd:
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x17:
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1e:
-    case 0x1f:
-    case 0x25:
-    case 0x33:
-        goto L0050ffbb;
-    case 9:
-    case 0xa:
-    case 0xb:
-    case 0xc:
-    case 0xe:
-    case 0xf:
-    case 0x16:
-    case 0x1d:
-    case 0x20:
-    case 0x21:
-    case 0x22:
-    case 0x23:
-    case 0x24:
-    case 0x26:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-    case 0x2a:
-    case 0x2b:
-    case 0x2c:
-    case 0x2d:
-    case 0x2e:
-    case 0x2f:
-    case 0x30:
-    case 0x31:
-    case 0x32:
-        goto L0050ffd8;
-    }
-L0050ffbb:
-    g_005d2fa0->fn_005092b0(((int (__stdcall *)(int, int))g_00541d24)(6, 0) & 0xffff);
+    do {
+        v4 = ((int (__stdcall *)(int, int))v2)(0, 0);
+        v5 = v4 & 0xff;
+        if ((unsigned int)v5 > 51) {
+            goto L0050ffd8;
+        }
+        switch (v5) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 0xd:
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1a:
+        case 0x1b:
+        case 0x1c:
+        case 0x1e:
+        case 0x1f:
+        case 0x25:
+        case 0x33:
+            break;
+        case 9:
+        case 0xa:
+        case 0xb:
+        case 0xc:
+        case 0xe:
+        case 0xf:
+        case 0x16:
+        case 0x1d:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x23:
+        case 0x24:
+        case 0x26:
+        case 0x27:
+        case 0x28:
+        case 0x29:
+        case 0x2a:
+        case 0x2b:
+        case 0x2c:
+        case 0x2d:
+        case 0x2e:
+        case 0x2f:
+        case 0x30:
+        case 0x31:
+        case 0x32:
+            goto L0050ffd8;
+        }
+        g_005d2fa0->fn_005092b0(((int (__stdcall *)(int, int))g_00541d24)(6, 0) & 0xffff);
 L0050ffd8:
-    v3 += 1;
-    if (v3 < (int)p1) {
-        goto L0050ff94;
-    }
-L0050ffe1:
+        v3 += 1;
+    } while (v3 < (int)p1);
     fn_0050ff30(v1);
     return;
-L0050fff3:
-    if ((int)v0 <= 0) {
-        goto L005100ca;
-    }
-L0050fffd:
-    v7 = g_00541d98;
-    v8 = 0;
-L00510003:
-    v9 = ((int (__stdcall *)(int, int))v7)(0, 0);
-    v10 = v9 & 0xff;
-    if ((unsigned int)(v10 - 1) > 35) {
-        goto L005100bd;
-    }
-L0051001e:
-    switch (v10) {
-    case 1:
-        goto L0051003d;
-    case 2:
-    case 3:
-    case 4:
-    case 7:
-    case 9:
-    case 0xa:
-    case 0xc:
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x17:
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-    case 0x1f:
-    case 0x20:
-    case 0x21:
-    case 0x22:
-        goto L005100bd;
-    case 5:
-        goto L0051004a;
-    case 6:
-        goto L0051002d;
-    case 8:
-        goto L0051008b;
-    case 0xb:
-        goto L00510057;
-    case 0xd:
-        goto L00510098;
-    case 0xe:
-        goto L005100a5;
-    case 0xf:
-        goto L00510071;
-    case 0x16:
-        goto L0051007e;
-    case 0x23:
-        goto L00510064;
-    case 0x24:
-        goto L005100b2;
-    }
-L0051002d:
-    v19 = g_005d2fa0;
-    v19->f274 += 1;
-    goto L005100bd;
-L0051003d:
-    v21 = g_005d2fa0;
-    v21->f268 += 1;
-    goto L005100bd;
-L0051004a:
-    v20 = g_005d2fa0;
-    v20->f270 += 1;
-    goto L005100bd;
-L00510057:
-    v17 = g_005d2fa0;
-    v17->f280 += 1;
-    goto L005100bd;
-L00510064:
-    v12 = g_005d2fa0;
-    v12->f290 += 1;
-    goto L005100bd;
-L00510071:
-    v14 = g_005d2fa0;
-    v14->f284 += 1;
-    goto L005100bd;
-L0051007e:
-    v13 = g_005d2fa0;
-    v13->f288 += 1;
-    goto L005100bd;
-L0051008b:
-    v18 = g_005d2fa0;
-    v18->f28c += 1;
-    goto L005100bd;
-L00510098:
-    v16 = g_005d2fa0;
-    v16->f278 += 1;
-    goto L005100bd;
-L005100a5:
-    v15 = g_005d2fa0;
-    v15->f27c += 1;
-    goto L005100bd;
 L005100b2:
     v11 = g_005d2fa0;
     v11->f26c += 1;
@@ -241,5 +208,4 @@ L005100bd:
     }
 L005100ca:
     fn_0050ff30(v1);
-    return;
 }

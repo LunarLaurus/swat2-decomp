@@ -1,5 +1,5 @@
 // 0x00500d00 OPEN flags=/O2 size=116
-// OPEN: DIFFERENT size differs: the object's function "?fn_00500d00@S1@@QAEXPAUS2@@@Z" is 128 bytes, declared 116 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=44 size=12 slots=0 regs_local=11 regs_eval=1 bytes=102
+// OPEN: DIFFERENT size differs: the object's function "?fn_00500d00@S1@@QAEXPAUS2@@@Z" is 128 bytes, declared 116 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=34 size=12 slots=0 regs_local=19 regs_eval=0 bytes=99
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -30,20 +30,16 @@ void S1::fn_00500d00(S2 *p1)
         v1 = v0->f20;
     }
     v2 = fn_00500db0(v1);
-    if (v2 != p1) {
-        goto L00500d57;
+    if (v2 == p1) {
+        v3 = v2->fc;
+        if (!v3) {
+            fn_00527d0a(v1);
+            SetWindowLongA(v1, -4, v2->f8);
+            return;
+        }
+        fn_005278d8(v1)->f0 = v3;
+        return;
     }
-    v3 = v2->fc;
-    if (!v3) {
-        goto L00500d3e;
-    }
-    fn_005278d8(v1)->f0 = v3;
-    return;
-L00500d3e:
-    fn_00527d0a(v1);
-    SetWindowLongA(v1, -4, v2->f8);
-    return;
-L00500d57:
     v4 = v2->fc;
     if (v4 == p1) {
         v4 = v2;

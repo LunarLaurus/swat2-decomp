@@ -1,6 +1,6 @@
 // 0x00404b40 OPEN flags=/O2 size=184
-// OPEN: DIFFERENT size differs: the object's function "?fn_00404b40@@YAPAUS1@@PAU1@@Z" is 192 bytes, declared 184 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=28 size=8 slots=1 regs_local=2 regs_eval=8 bytes=117
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00404b40@@YAPAUS1@@PAU1@@Z" is 176 bytes, declared 184; DISTANCE order=27 size=8 slots=1 regs_local=2 regs_eval=1 bytes=140
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 struct S1 { int unk0[23]; S1 *f5c; };
 extern unsigned int g_00541d98;
@@ -20,12 +20,11 @@ S1 *fn_00404b40(S1 *p1)
         case 3:
         case 5:
         case 6:
-            goto L00404b68;
+            break;
         case 2:
         case 4:
             goto L00404b6d;
         }
-L00404b68:
         return p1->f5c;
     }
 L00404b6d:

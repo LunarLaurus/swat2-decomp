@@ -1,5 +1,5 @@
 // 0x004673d0 OPEN flags=/O2 size=384
-// OPEN: DIFFERENT size differs: the object's function "?fn_004673d0@S2@@QAEDXZ" is 320 bytes, declared 384; DISTANCE order=153 size=64 slots=9 regs_local=13 regs_eval=2 bytes=216
+// OPEN: DIFFERENT size differs: the object's function "?fn_004673d0@S2@@QAEDXZ" is 320 bytes, declared 384; DISTANCE order=152 size=64 slots=9 regs_local=15 regs_eval=2 bytes=210
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -34,13 +34,13 @@ char S2::fn_004673d0(void)
     v0 = g_005d2fa0;
     if (!v0->f1c8) {
         v3 = (char)(int)v0;
-        goto L00467519;
+        return v3;
     }
     v1 = g_005d25b0;
     v2 = v1 - 2;
     if ((unsigned int)v2 > 11) {
         v3 = (char)v2;
-        goto L00467519;
+        return v3;
     }
     switch (v2) {
     case 0:
@@ -48,7 +48,7 @@ char S2::fn_004673d0(void)
         v20 = ((S1 * (__stdcall *)(int, int))g_00541d98)(1, 0);
         if (!(char)(int)v20) {
             v3 = (char)(int)v20;
-            goto L00467519;
+            return v3;
         }
         this->f64->f1a = 1;
         return (char)(int)v20;
@@ -56,9 +56,9 @@ char S2::fn_004673d0(void)
     case 3:
     case 8:
         v3 = (char)v2;
-        goto L00467519;
+        return v3;
     case 2:
-        goto L00467411;
+        break;
     case 4:
         v7 = g_00541d98;
         if (((char (__stdcall *)(int, int))v7)(1, 0)) {
@@ -73,7 +73,7 @@ char S2::fn_004673d0(void)
         v6 = ((S1 * (__stdcall *)(int, int))g_00541d98)(1, 0);
         if (!(char)(int)v6) {
             v3 = (char)(int)v6;
-            goto L00467519;
+            return v3;
         }
         this->f64->f1a = 1;
         return (char)(int)v6;
@@ -88,7 +88,7 @@ char S2::fn_004673d0(void)
 L00467479:
         v3 = ((char (__stdcall *)(int, int))v7)(v10, v11);
         if (!v3) {
-            goto L00467519;
+            return v3;
         }
         v13 = this->f64;
         v13->f1a = (char)v8;
@@ -105,7 +105,7 @@ L004674ef:
         v19 = ((S1 * (__stdcall *)(int, int))v14)(v17, v18);
         if (!(char)(int)v19) {
             v3 = (char)(int)v19;
-            goto L00467519;
+            return v3;
         }
         this->f64->f1a = (char)v15;
         return (char)(int)v19;
@@ -115,10 +115,8 @@ L004674ef:
         } else {
             this->f64->f1a = 1;
         }
-L00467519:
         return v3;
     }
-L00467411:
     v14 = g_00541d98;
     if (((char (__stdcall *)(int, int))v14)(3, 0)) {
         this->f64->f1a = 1;

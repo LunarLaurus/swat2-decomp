@@ -1,6 +1,6 @@
 // 0x0047e230 OPEN flags=/O2 size=288
-// OPEN: DIFFERENT size differs: the object's function "?fn_0047e230@@YAHPAUS2@@H@Z" is 352 bytes, declared 288 (if the 64 extra bytes are the file's own static init and exit code, declare behind=64 on the header line); DISTANCE order=81 size=64 slots=0 regs_local=0 regs_eval=7 bytes=230
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047e230@@YAHPAUS2@@H@Z" is 352 bytes, declared 288 (if the 64 extra bytes are the file's own static init and exit code, declare behind=64 on the header line); DISTANCE order=79 size=64 slots=0 regs_local=0 regs_eval=7 bytes=193
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -100,7 +100,7 @@ L0047e30a:
             case 6:
             case 7:
             case 0x33:
-                goto L0047e2a2;
+                break;
             case 8:
             case 9:
             case 0xa:
@@ -146,7 +146,6 @@ L0047e30a:
             case 0x32:
                 goto L0047e2b4;
             }
-L0047e2a2:
             p1 = (S2 *)1;
             goto L0047e2b4;
         }

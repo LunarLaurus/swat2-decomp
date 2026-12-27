@@ -1,6 +1,6 @@
 // 0x00447780 OPEN flags=/O2 size=1024
-// OPEN: DIFFERENT size differs: the object's function "?fn_00447780@S1@@QAEHHH@Z" is 976 bytes, declared 1024; DISTANCE order=446 size=48 slots=0 regs_local=10 regs_eval=19 bytes=750
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00447780@S1@@QAEHHH@Z" is 960 bytes, declared 1024; DISTANCE order=441 size=64 slots=0 regs_local=14 regs_eval=22 bytes=793
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -33,11 +33,62 @@ int S1::fn_00447780(int p1, int p2)
     }
     switch (p2) {
     case 0xa9:
-        goto L004477b0;
+        break;
     case 0xaa:
-        goto L00447899;
+        this->f4c->vf24();
+        if ((unsigned int)(p1 - 2) > 3) {
+            goto L00447aa2;
+        }
+        switch (p1) {
+        case 2:
+            goto L00447926;
+        case 3:
+            this->fac = 1;
+            this->fn_00447b80(0x3699);
+            p1 = this->f28->f38->f18;
+            v0 = this->f28->f38->f1c;
+            v1 = 1;
+            goto L00447aa6;
+        case 4:
+            this->fac = 1;
+            this->fn_00447c30();
+L004478e6:
+            p1 = this->f28->f38->fc;
+            v0 = this->f28->f38->f10;
+            v1 = 0;
+            goto L00447aa6;
+        case 5:
+            break;
+        }
+        this->fac = 1;
+        this->fn_00447bf0();
+        p1 = this->f28->f38->f0;
+        v0 = this->f28->f38->f4;
+        v1 = 0;
+        goto L00447aa6;
     case 0xab:
-        goto L00447958;
+        this->f50->vf24();
+        if (p1 == 3) {
+            this->fac = 1;
+            this->fn_00447b80(0x3699);
+            p1 = this->f28->f38->fc;
+            v0 = this->f28->f38->f10;
+            v1 = 1;
+            goto L00447aa6;
+        }
+        if (p1 != 0x433) {
+            goto L00447aa2;
+        }
+        if (this->f28->f34 != 0x48) {
+            goto L004479a4;
+        }
+        this->fn_00446dc0(this->f74, 0x369a, 1, 1, 1);
+        this->fn_00446dc0(this->f70, 0x3668, 1, 1, 0);
+L004479a4:
+        p1 = this->f28->f38->f0;
+        v0 = this->f28->f38->f4;
+        v1 = 0;
+        goto L00447aa6;
     case 0xac:
     case 0xad:
     case 0xae:
@@ -112,9 +163,54 @@ int S1::fn_00447780(int p1, int p2)
     case 0xf3:
         goto L00447aa2;
     case 0xf4:
-        goto L004479e3;
+        this->f54->vf24();
+        if ((unsigned int)(p1 - 2) > 9) {
+            goto L00447aa2;
+        }
+        switch (p1) {
+        case 2:
+            p1 = this->f28->f38->f3c;
+            v0 = this->f28->f38->f40;
+            v1 = 0;
+            goto L00447aa6;
+        case 3:
+            this->fac = 1;
+            p1 = this->f28->f38->f30;
+            v0 = this->f28->f38->f34;
+            v1 = 1;
+            goto L00447aa6;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            goto L00447aa2;
+        case 8:
+            break;
+        case 9:
+            this->fac = 1;
+            p1 = this->f28->f38->f18;
+            v0 = this->f28->f38->f1c;
+            v1 = 1;
+            goto L00447aa6;
+        case 0xa:
+            this->fac = 1;
+            p1 = this->f28->f38->fc;
+            v0 = this->f28->f38->f10;
+            v1 = 1;
+            goto L00447aa6;
+        case 0xb:
+            this->fac = 1;
+            p1 = this->f28->f38->f24;
+            v0 = this->f28->f38->f28;
+            v1 = 1;
+            goto L00447aa6;
+        }
+        this->fac = 1;
+        p1 = this->f28->f38->f0;
+        v0 = this->f28->f38->f4;
+        v1 = 1;
+        goto L00447aa6;
     }
-L004477b0:
     this->f48->vf24();
     if ((unsigned int)(p1 - 2) > 3) {
         goto L00447aa2;
@@ -123,175 +219,45 @@ L004477b0:
     case 2:
         goto L00447926;
     case 3:
-        goto L0044786e;
+        this->fac = 1;
+        this->fn_00447b80(0x3699);
+        p1 = this->f28->f38->f24;
+        v0 = this->f28->f38->f28;
+        v1 = 1;
+        goto L00447aa6;
     case 4:
-        goto L0044784c;
+        this->fac = 1;
+        this->fn_00447ba0();
+        p1 = this->f28->f38->f30;
+        v0 = this->f28->f38->f34;
+        v1 = 0;
+        goto L00447aa6;
     case 5:
-        goto L004477cf;
+        break;
     }
-L004477cf:
     this->fac = 1;
     if (!this->f48->f1b0) {
-        goto L00447802;
+        if (!this->f48->f1b4) {
+            if (!this->f48->f1b8) {
+                goto L00447aa2;
+            }
+            this->fn_00447b80(0x368f);
+            p1 = this->f28->f38->f18;
+            v0 = this->f28->f38->f1c;
+            v1 = 0;
+            goto L00447aa6;
+        }
+        this->fn_00447b80(0x368d);
+        goto L004478e6;
     }
     this->fn_00447b80(0x3691);
     p1 = this->f28->f38->f0;
     v0 = this->f28->f38->f4;
     v1 = 0;
     goto L00447aa6;
-L00447802:
-    if (!this->f48->f1b4) {
-        goto L0044781d;
-    }
-    this->fn_00447b80(0x368d);
-    goto L004478e6;
-L0044781d:
-    if (!this->f48->f1b8) {
-        goto L00447aa2;
-    }
-    this->fn_00447b80(0x368f);
-    p1 = this->f28->f38->f18;
-    v0 = this->f28->f38->f1c;
-    v1 = 0;
-    goto L00447aa6;
-L0044784c:
-    this->fac = 1;
-    this->fn_00447ba0();
-    p1 = this->f28->f38->f30;
-    v0 = this->f28->f38->f34;
-    v1 = 0;
-    goto L00447aa6;
-L0044786e:
-    this->fac = 1;
-    this->fn_00447b80(0x3699);
-    p1 = this->f28->f38->f24;
-    v0 = this->f28->f38->f28;
-    v1 = 1;
-    goto L00447aa6;
-L00447899:
-    this->f4c->vf24();
-    if ((unsigned int)(p1 - 2) > 3) {
-        goto L00447aa2;
-    }
-    switch (p1) {
-    case 2:
-        goto L00447926;
-    case 3:
-        goto L004478fb;
-    case 4:
-        goto L004478d9;
-    case 5:
-        goto L004478b8;
-    }
-L004478b8:
-    this->fac = 1;
-    this->fn_00447bf0();
-    p1 = this->f28->f38->f0;
-    v0 = this->f28->f38->f4;
-    v1 = 0;
-    goto L00447aa6;
-L004478d9:
-    this->fac = 1;
-    this->fn_00447c30();
-L004478e6:
-    p1 = this->f28->f38->fc;
-    v0 = this->f28->f38->f10;
-    v1 = 0;
-    goto L00447aa6;
-L004478fb:
-    this->fac = 1;
-    this->fn_00447b80(0x3699);
-    p1 = this->f28->f38->f18;
-    v0 = this->f28->f38->f1c;
-    v1 = 1;
-    goto L00447aa6;
 L00447926:
     this->fn_00446dc0(this->f74, 0x369a, 1, 1, 1);
     return this->fn_00446dc0(this->f70, 0x3668, 1, 1, 0);
-L00447958:
-    this->f50->vf24();
-    if (p1 == 3) {
-        goto L004479b8;
-    }
-    if (p1 != 0x433) {
-        goto L00447aa2;
-    }
-    if (this->f28->f34 != 0x48) {
-        goto L004479a4;
-    }
-    this->fn_00446dc0(this->f74, 0x369a, 1, 1, 1);
-    this->fn_00446dc0(this->f70, 0x3668, 1, 1, 0);
-L004479a4:
-    p1 = this->f28->f38->f0;
-    v0 = this->f28->f38->f4;
-    v1 = 0;
-    goto L00447aa6;
-L004479b8:
-    this->fac = 1;
-    this->fn_00447b80(0x3699);
-    p1 = this->f28->f38->fc;
-    v0 = this->f28->f38->f10;
-    v1 = 1;
-    goto L00447aa6;
-L004479e3:
-    this->f54->vf24();
-    if ((unsigned int)(p1 - 2) > 9) {
-        goto L00447aa2;
-    }
-    switch (p1) {
-    case 2:
-        goto L00447a90;
-    case 3:
-        goto L00447a74;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-        goto L00447aa2;
-    case 8:
-        goto L00447a02;
-    case 9:
-        goto L00447a3c;
-    case 0xa:
-        goto L00447a20;
-    case 0xb:
-        goto L00447a58;
-    }
-L00447a02:
-    this->fac = 1;
-    p1 = this->f28->f38->f0;
-    v0 = this->f28->f38->f4;
-    v1 = 1;
-    goto L00447aa6;
-L00447a20:
-    this->fac = 1;
-    p1 = this->f28->f38->fc;
-    v0 = this->f28->f38->f10;
-    v1 = 1;
-    goto L00447aa6;
-L00447a3c:
-    this->fac = 1;
-    p1 = this->f28->f38->f18;
-    v0 = this->f28->f38->f1c;
-    v1 = 1;
-    goto L00447aa6;
-L00447a58:
-    this->fac = 1;
-    p1 = this->f28->f38->f24;
-    v0 = this->f28->f38->f28;
-    v1 = 1;
-    goto L00447aa6;
-L00447a74:
-    this->fac = 1;
-    p1 = this->f28->f38->f30;
-    v0 = this->f28->f38->f34;
-    v1 = 1;
-    goto L00447aa6;
-L00447a90:
-    p1 = this->f28->f38->f3c;
-    v0 = this->f28->f38->f40;
-    v1 = 0;
-    goto L00447aa6;
 L00447aa2:
     v0 = p1;
     v1 = 0;

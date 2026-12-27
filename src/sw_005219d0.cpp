@@ -1,6 +1,6 @@
 // 0x005219d0 OPEN flags=/O2 size=244
-// OPEN: DIFFERENT size differs: the object's function "?fn_005219d0@S3@@QAEPAUS2@@PAUS1@@H@Z" is 288 bytes, declared 244 (if the 44 extra bytes are the file's own static init and exit code, declare behind=44 on the header line); DISTANCE order=104 size=44 slots=0 regs_local=12 regs_eval=3 bytes=155
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_005219d0@S3@@QAEPAUS2@@PAUS1@@H@Z" is 288 bytes, declared 244 (if the 44 extra bytes are the file's own static init and exit code, declare behind=44 on the header line); DISTANCE order=102 size=44 slots=0 regs_local=12 regs_eval=3 bytes=170
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -42,7 +42,7 @@ S2 *S3::fn_005219d0(S1 *p1, int p2)
     case 6:
     case 7:
     case 0x33:
-        goto L00521a01;
+        break;
     case 8:
     case 9:
     case 0xa:
@@ -88,7 +88,6 @@ S2 *S3::fn_005219d0(S1 *p1, int p2)
     case 0x32:
         goto L00521a0e;
     }
-L00521a01:
     v2 = 2;
     goto L00521a07;
 L00521a05:
