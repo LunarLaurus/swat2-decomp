@@ -1,5 +1,5 @@
-// 0x004867c0 OPEN flags=/O2 size=356
-// OPEN: DIFFERENT size differs: the object's function "?fn_004867c0@S5@@QAEXXZ" is 304 bytes, declared 356; DISTANCE order=33 size=52 slots=0 regs_local=10 regs_eval=14 bytes=198
+// 0x004867c0 OPEN flags=/O2 /GX size=356
+// OPEN: DIFFERENT size differs: the object's function "?fn_004867c0@S5@@QAEHXZ" is 352 bytes, declared 356; DISTANCE order=30 size=4 slots=0 regs_local=9 regs_eval=3 bytes=222
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -14,8 +14,8 @@ struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int un
 struct S2 { int f0; };
 struct S3 { int fn_0050a800(void); };
 struct S4 { int fn_00406d10(int); };
-struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[53]; int ff8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; S9 *f118; int unk11c[53]; S7 *f1f0; int fn_00483640(int); void fn_004867c0(void); };
-struct S6 { S7 *fn_00407530(int, int, int, int, int, int, int, int); };
+struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[53]; int ff8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; S9 *f118; int unk11c[53]; S7 *f1f0; int fn_00483640(int); int fn_004867c0(void); };
+struct S6 { };
 struct S7 { int fn_00407c00(int, int, int); int fn_00407c40(int); };
 struct S8 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual int vf7(int); int fn_00506770(int); int fn_00506d80(int); int fn_0050b520(void); };
 struct S9 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(int); };
@@ -28,23 +28,25 @@ extern int g_005d2090;
 extern int g_005d25b0;
 extern int g_005d25c4;
 extern S8 *g_005d2fa0;
-S6 *fn_005272b0(int);
 int __stdcall fn_005277d6(int);
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
 extern "C" __declspec(dllimport) int __stdcall UpdateWindow(int);
+struct fn_005272b0 { void *operator new(unsigned int); };
+struct fn_00404670 : fn_005272b0 { void __stdcall operator delete(void *); };
+// STAND-IN: fn_00407530, 0x80 bytes, members and their offsets unknown
+struct fn_00407530 : fn_00404670 { fn_00407530(int, int, int, int, int, int, int, int); char pad[0x80]; };
 
-void S5::fn_004867c0(void)
+int S5::fn_004867c0(void)
 {
     S1 *v0;
-    S6 *v1;
-    S7 *v2;
-    int v3;
+    S7 *v3;
+    int v4;
 
     g_005d2fa0->fn_0050b520();
-    if (!(S1 *)((int)this + 0xd8)) {
-        v0 = (S1 *)((int)this + 0xd8);
+    v0 = (S1 *)((int)this + 0xd8);
+    if (!v0) {
     } else {
-        v0 = ((S1 *)((int)this + 0xd8))->f20;
+        v0 = v0->f20;
     }
     if (v0) {
         fn_005277d6((int)&g_0057acc8);
@@ -60,19 +62,14 @@ void S5::fn_004867c0(void)
     g_005d2fa0->vf7(g_005d25c4);
     ((S3 * (*)(void))g_00541cfc)()->fn_0050a800();
     ((S4 *)&g_005d2090)->fn_00406d10(1);
-    v1 = fn_005272b0(0x80);
-    if (v1) {
-        v2 = v1->fn_00407530((int)&g_00577a20, 1, 1, 0, 1, 0, 0, 1);
-    } else {
-        v2 = 0;
-    }
-    this->f1f0 = v2;
-    v2->fn_00407c40(1);
+    v3 = (S7 *)new fn_00407530((int)&g_00577a20, 1, 1, 0, 1, 0, 0, 1);
+    this->f1f0 = v3;
+    v3->fn_00407c40(1);
     if (this == 0) {
-        v3 = 0;
+        v4 = 0;
     } else {
-        v3 = this->f20;
+        v4 = this->f20;
     }
-    this->f1f0->fn_00407c00(v3, 0, 0);
-    this->fn_00483640(1);
+    this->f1f0->fn_00407c00(v4, 0, 0);
+    return this->fn_00483640(1);
 }
