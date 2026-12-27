@@ -41,3 +41,12 @@ gate are marked. Every score in this repository comes from the kit's gate.
 - `return new T;` where `T`'s inline constructor stores a virtual table (274 functions matched by hand-run templates),
   and destructors that store a table, free or delete members, destroy members and call the base destructor.
 - Patch: none yet.
+
+## 0x0040fe50: draft loses the object of an imported C++ member call
+
+- Gate line, on the kit's own draft: `sw_0040fe50 0x0040fe50 96 DIFFERENT byte 35 (address 0x0040fe73) differs`
+- Cause: `draft` reads a call through the import table to a decorated member as a free function, so the object in
+  `ecx` is not in the source. About 1,000 open functions make such a call.
+- Patch: reddington/patches/0004-draft-imported-member-calls.patch declares the class as imported and calls the member
+  on the object. It reads public non-virtual members with basic, pointer and reference parameters only.
+- With the patched draft, 9 of 389 first drafts were `SAME` through the kit's gate.
