@@ -1,0 +1,25 @@
+// 0x0047e0f0 OPEN flags=/O2 size=146
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047e0f0@S1@@QAEHHHHHHHH@Z" is 96 bytes, declared 146; DISTANCE order=38 size=50 slots=0 regs_local=2 regs_eval=0 bytes=78
+// OPEN: tried: Reddington draft or search.
+typedef struct S1 S1;
+typedef struct S2 S2;
+struct S1 { int unk0; int unk4; int unk8; int fc; int fn_0047e0f0(int, int, int, int, int, int, int); };
+struct S2 { int fn_0047d3f0(int, int, int, int, int, int, int); };
+extern int g_00541a94;
+S2 *fn_005272b0(int);
+int __stdcall fn_00527614(int, int);
+
+int S1::fn_0047e0f0(int p1, int p2, int p3, int p4, int p5, int p6, int p7)
+{
+    S2 *v0;
+    int v1;
+
+    v0 = fn_005272b0(0x44);
+    if (!v0) {
+        v1 = 0;
+    } else {
+        v1 = v0->fn_0047d3f0(p1, p2, p3, p4, p5, p6, p7);
+    }
+    ((int (__stdcall *)(int, int))g_00541a94)(0xc, 1);
+    return fn_00527614(this->fc, v1);
+}
