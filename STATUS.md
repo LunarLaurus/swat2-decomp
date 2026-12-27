@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 950, 27,582 bytes of at most 1,306,456 (2.11 percent).
+Matched functions: 1241, 52,713 bytes of at most 1,306,456 (4.03 percent)
 
-| part | functions | bytes | MATCH in a header line | of these `check.py` passes | figures |
+| part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 950, 27,582 bytes (2.11 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 950, 27,582 bytes (2.90 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 1,241, 52,713 bytes (4.03 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 1,526, 55,563 bytes (5.84 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -27,6 +27,10 @@ finds only two tiny functions that fit by shape alone, so no static MFC is linke
 is written; the two `mfcs42.lib` functions stay under the run-time library. Only `SWAT.EXE` is counted. The game has five more
 modules of its own (`TileEngine.dll`, `AUDIOMGR.DLL`, `MOVIEMGR.DLL`, `MPLAYMGR.DLL`, `BPATHING.DLL`), and `SHW32.DLL`
 is MicroQuill's SmartHeap; `docs/MODULES.md` sorts all 25 files.
+
+`tables/inline.csv` (written by `reddington-x86gate regress --inline-csv`) lists the exception handlers and unwind
+funclets the gate compared as part of a matched parent function, with no byte masked. The program's own code counts
+them; the main line counts header lines only.
 
 Count a function only when the Reddington x86 gate printed `SAME` for it, every call and global resolved
 against the original and no byte masked.
