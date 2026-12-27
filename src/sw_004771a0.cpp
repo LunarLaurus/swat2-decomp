@@ -1,23 +1,46 @@
-// 0x004771a0 OPEN flags=/O2 size=63
-// OPEN: DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x004771ce to "__imp_?ChangeRes@CGraphicalObject@@QAEXPAD@Z", which the symbol map does not hold; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-typedef struct S5 S5;
-class CGraphicalObject;
-class __declspec(dllimport) CGraphicalObject { public: void ChangeRes(char *); };
-struct S1 { int unk0[88]; S5 *f160; int unk164; int unk168; int f16c; int f170; S2 *fn_004771a0(S3 *, S4 *, int); };
-struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual int vf13(void); };
-struct S3 { int f0; };
-struct S4 { int f0; };
-struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; S2 *f1c; };
-
-S2 *S1::fn_004771a0(S3 *p1, S4 *p2, int p3)
+// 0x004771a0 MATCH flags=/O2 size=63
+struct V13_0
 {
-    p1->f0 = this->f170;
-    p2->f0 = this->f16c;
-    ((class CGraphicalObject *)this)->ChangeRes((char *)this->f160->f1c->vf13());
-    return this->f160->f1c;
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual int v13();
+};
+
+struct __declspec(dllimport) CGraphicalObject
+{
+    void ChangeRes(const char *);
+};
+
+
+struct Self004771a0
+{
+    int fn_004771a0(int a0, int a1, int a2);
+};
+
+int Self004771a0::fn_004771a0(int a0, int a1, int a2)
+{
+    // STAND-IN: unknown type, value read or written at +0x0, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x170, the structure is unknown
+    *(int*)(a0 + 0) = *(int*)((int)this + 368);
+    // STAND-IN: unknown type, value read or written at +0x0, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x16c, the structure is unknown
+    *(int*)(a1 + 0) = *(int*)((int)this + 364);
+    // STAND-IN: unknown type, value read or written at +0x160, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x1c, the structure is unknown
+    int t1 = ((V13_0*)*(int*)(*(int*)((int)this + 352) + 28))->v13();
+    ((class CGraphicalObject*)(int)this)->ChangeRes((const char *)t1);
+    // STAND-IN: unknown type, value read or written at +0x160, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x1c, the structure is unknown
+    return *(int*)(*(int*)((int)this + 352) + 28);
 }

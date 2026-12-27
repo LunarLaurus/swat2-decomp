@@ -1,17 +1,40 @@
-// 0x00504370 OPEN flags=/O2 size=39
-// OPEN: DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x00504386 to "__imp_?ChangeRes@CGraphicalObject@@QAEXPAD@Z", which the symbol map does not hold; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-class CGraphicalObject;
-class __declspec(dllimport) CGraphicalObject { public: void ChangeRes(char *); };
-struct S1 { int unk0[88]; S3 *f160; S2 *fn_00504370(int); };
-struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual int vf13(void); };
-struct S3 { int unk0[9]; S2 *f24; };
-
-S2 *S1::fn_00504370(int p1)
+// 0x00504370 MATCH flags=/O2 size=39
+struct V13_0
 {
-    ((class CGraphicalObject *)this)->ChangeRes((char *)this->f160->f24->vf13());
-    return this->f160->f24;
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual int v13();
+};
+
+struct __declspec(dllimport) CGraphicalObject
+{
+    void ChangeRes(const char *);
+};
+
+
+struct Self00504370
+{
+    int fn_00504370(int a0);
+};
+
+int Self00504370::fn_00504370(int a0)
+{
+    // STAND-IN: unknown type, value read or written at +0x160, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x24, the structure is unknown
+    int t1 = ((V13_0*)*(int*)(*(int*)((int)this + 352) + 36))->v13();
+    ((class CGraphicalObject*)(int)this)->ChangeRes((const char *)t1);
+    // STAND-IN: unknown type, value read or written at +0x160, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x24, the structure is unknown
+    return *(int*)(*(int*)((int)this + 352) + 36);
 }

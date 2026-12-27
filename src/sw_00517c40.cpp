@@ -1,6 +1,6 @@
 // 0x00517c40 OPEN flags=/O2 size=66
-// OPEN: DIFFERENT byte 51 (address 0x00517c73) differs; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=4 bytes=4
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT byte 14 (address 0x00517c4e) differs; DISTANCE order=0 size=0 slots=0 regs_local=0 regs_eval=2 bytes=2
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -14,17 +14,15 @@ struct S4 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(voi
 
 S2 *S1::fn_00517c40(S3 *p1)
 {
+    S2 *v3;
     S2 *v0;
-    S4 *v1;
+    S4 *v2;
 
-    ((class CGraphicalObject *)this)->ChangeRes((char *)this->f140->f4->vf13());
-    v0 = this->f140;
-    v1 = v0->f4;
-    this->f124 = v1;
-    if (!p1) {
-        return v0;
+    ((class CGraphicalObject *)this)->ChangeRes((char *)(v3 = this->f140)->f4->vf13());
+    v2 = (v0 = this->f140)->f4;
+    this->f124 = v0->f4;
+    if (p1) {
+        p1->f0 = v0 = v2->vf17(this->f70);
     }
-    v0 = v1->vf17(this->f70);
-    p1->f0 = v0;
     return v0;
 }

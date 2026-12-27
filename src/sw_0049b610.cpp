@@ -1,25 +1,38 @@
-// 0x0049b610 OPEN flags=/O2 size=74
-// OPEN: DIFFERENT size differs: the object's function "?fn_0049b610@S1@@QAEXHHH@Z" is 80 bytes, declared 74 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=9 size=6 slots=0 regs_local=0 regs_eval=0 bytes=7
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int unk0[171]; S2 *f2ac; S3 *f2b0; void fn_0049b610(int, int, int); };
-struct S2 { virtual void vf0(void); virtual int vf1(int); };
-struct S3 { virtual void vf0(void); virtual int vf1(int); };
-int fn_00527830(void);
-extern "C" __declspec(dllimport) int ReleaseCapture(void);
-
-void S1::fn_0049b610(int p1, int p2, int p3)
+// 0x0049b610 MATCH flags=/O2 size=74
+struct V1_1
 {
-    if (this->f2ac) {
-        this->f2ac->vf1(1);
-        this->f2ac = 0;
+    virtual void v0();
+    virtual int v1(int);
+};
+
+struct C00527830
+{
+    int fn_00527830();
+};
+
+extern "C" __declspec(dllimport) int __stdcall ReleaseCapture();
+
+struct Self0049b610
+{
+    void fn_0049b610(int a0, int a1, int a2);
+};
+
+void Self0049b610::fn_0049b610(int a0, int a1, int a2)
+{
+    // STAND-IN: unknown type, value read or written at +0x2ac, the structure is unknown
+    if (*(int*)((int)this + 684)) {
+    // STAND-IN: unknown type, value read or written at +0x2ac, the structure is unknown
+    ((V1_1*)*(int*)((int)this + 684))->v1(1);
+    // STAND-IN: unknown type, value read or written at +0x2ac, the structure is unknown
+    *(int*)((int)this + 684) = 0;
     }
-    if (this->f2b0) {
-        this->f2b0->vf1(1);
-        this->f2b0 = 0;
+    // STAND-IN: unknown type, value read or written at +0x2b0, the structure is unknown
+    if (*(int*)((int)this + 688)) {
+    // STAND-IN: unknown type, value read or written at +0x2b0, the structure is unknown
+    ((V1_1*)*(int*)((int)this + 688))->v1(1);
+    // STAND-IN: unknown type, value read or written at +0x2b0, the structure is unknown
+    *(int*)((int)this + 688) = 0;
     }
     ReleaseCapture();
-    fn_00527830();
+    ((C00527830*)(int)this)->fn_00527830();
 }
