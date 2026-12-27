@@ -1,15 +1,14 @@
-// 0x00479e50 OPEN flags=/O2 size=33
-// OPEN: DIFFERENT size differs: the object's function "?fn_00479e50@S1@@QAEHH@Z" is 32 bytes, declared 33; DISTANCE order=9 size=1 slots=0 regs_local=4 regs_eval=0 bytes=22
-// OPEN: tried: Reddington search over spellings.
+// 0x00479e50 MATCH flags=/O2 size=33
 typedef struct S1 S1;
-struct S1 { int unk0[103]; int f19c; int fn_00479e50(int); };
+class CGraphicalObject;
+class __declspec(dllimport) CGraphicalObject { public: void ChangeCel(int); };
+struct S1 { int unk0[103]; S1 *f19c; void fn_00479e50(int); };
 extern int g_00541c30;
 
-int S1::fn_00479e50(int p1)
+void S1::fn_00479e50(int p1)
 {
-    int v0 = g_00541c30;
-    int v1 = ((int (__stdcall *)(int))v0)(p1);
-
-    ((int (__stdcall *)(int))v0)(p1);
-    return v1;
+L00479e50:
+    ((class CGraphicalObject *)this)->ChangeCel(p1);
+    ((class CGraphicalObject *)this->f19c)->ChangeCel(p1);
+    return;
 }

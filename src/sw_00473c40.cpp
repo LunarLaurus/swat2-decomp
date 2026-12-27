@@ -1,6 +1,6 @@
 // 0x00473c40 OPEN flags=/O2 size=308
-// OPEN: DIFFERENT size differs: the object's function "?fn_00473c40@S3@@QAEHPAUS4@@HH@Z" is 304 bytes, declared 308; DISTANCE order=69 size=4 slots=0 regs_local=0 regs_eval=9 bytes=238
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_00473c40@S3@@QAEHPAUS4@@HH@Z" is 320 bytes, declared 308 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=65 size=12 slots=0 regs_local=0 regs_eval=9 bytes=247
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -36,7 +36,7 @@ int S3::fn_00473c40(S4 *p1, int p2, int p3)
     v0 = this;
     if (!p3) {
         if (p1->f8 <= 0) {
-            return 0;
+            goto L00473d68;
         }
         v6 = 0;
         do {
@@ -44,7 +44,7 @@ int S3::fn_00473c40(S4 *p1, int p2, int p3)
             v8 = ((int *)v7)[v6];
             if (((int)((class CDataObject *)(int)((class CGraphicalObject *)v8)->GetProperties())->GetByteProperty(0, 0) & 0xff) == p2) {
                 if (g_005d2fa0->vf20(v0->f4, v8, 0) != 0) {
-                    return v8;
+                    goto L00473d5c;
                 }
             }
             v6 = v6 + 1;
@@ -52,6 +52,9 @@ int S3::fn_00473c40(S4 *p1, int p2, int p3)
         return 0;
     }
     ((int (__stdcall *)(S1 *))g_00541d18)(&loc16);
+    if (p1->f8 <= 0) {
+        goto L00473d68;
+    }
     for (v1 = 0; v1 < p1->f8; v1 = v1 + 1) {
         v2 = p1->f4;
         v8 = ((int *)v2)[v1];
@@ -61,11 +64,15 @@ int S3::fn_00473c40(S4 *p1, int p2, int p3)
             }
             v4 = ((S2 * (__stdcall *)(int))g_00541d18)((int)&loc8);
             if (((int (*)(int, int, int, int))g_00541d1c)(loc16.f0, loc16.f4, v4->f0, v4->f4) <= p3) {
-                return v8;
+                goto L00473d5c;
             }
         }
 L00473ce6:
         ;
     }
+    return 0;
+L00473d5c:
+    return v8;
+L00473d68:
     return 0;
 }

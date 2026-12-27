@@ -1,6 +1,6 @@
 // 0x004c3150 OPEN flags=/O2 size=220
-// OPEN: DIFFERENT size differs: the object's function "?fn_004c3150@S1@@QAEHXZ" is 224 bytes, declared 220 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=50 size=4 slots=0 regs_local=5 regs_eval=4 bytes=184
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004c3150@S1@@QAEHXZ" is 224 bytes, declared 220 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=40 size=4 slots=0 regs_local=2 regs_eval=4 bytes=184
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -42,40 +42,46 @@ int S1::fn_004c3150(void)
     v9 = v5 == v7;
     if ((unsigned int)v5 > 3) {
         v10 = -1;
-        goto L004c3200;
-    }
-    switch (v5) {
-    case 0:
-        goto L004c31a4;
-    case 1:
-        if (!v8) {
-            v10 = v9 != 0 ? 0x11 : 0xd;
-            goto L004c31fe;
+    } else {
+        switch (v5) {
+        case 0:
+            goto L004c31a4;
+        case 1:
+            goto L004c31bb;
+        case 2:
+            goto L004c31d2;
+        case 3:
+            goto L004c31e9;
         }
-        v10 = 0x15;
-        goto L004c3200;
-    case 2:
-        if (!v8) {
-            v10 = v9 != 0 ? 0x12 : 0xe;
-            goto L004c31fe;
-        }
-        v10 = 0x16;
-        goto L004c3200;
-    case 3:
-        if (!v8) {
-            v10 = v9 != 0 ? 0x13 : 0xf;
-L004c31fe:
-L004c3200:
-            return g_005d2fa0->f15c->f354->fn_00446c90(v10);
-        }
-        v10 = 0x17;
-        goto L004c3200;
-    }
 L004c31a4:
-    if (!v8) {
-        v10 = v9 != 0 ? 0x10 : 0xc;
-        goto L004c31fe;
+        if (v8) {
+            v10 = 0x14;
+        } else {
+            v10 = v9 != 0 ? 0x10 : 0xc;
+            goto L004c31fe;
+L004c31bb:
+            if (v8) {
+                v10 = 0x15;
+            } else {
+                v10 = v9 != 0 ? 0x11 : 0xd;
+                goto L004c31fe;
+L004c31d2:
+                if (v8) {
+                    v10 = 0x16;
+                } else {
+                    v10 = v9 != 0 ? 0x12 : 0xe;
+                    goto L004c31fe;
+L004c31e9:
+                    if (v8) {
+                        v10 = 0x17;
+                    } else {
+                        v10 = v9 != 0 ? 0x13 : 0xf;
+L004c31fe:
+                        ;
+                    }
+                }
+            }
+        }
     }
-    v10 = 0x14;
-    goto L004c3200;
+    return g_005d2fa0->f15c->f354->fn_00446c90(v10);
 }

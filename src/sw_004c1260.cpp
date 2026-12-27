@@ -1,6 +1,6 @@
 // 0x004c1260 OPEN flags=/O2 size=76
-// OPEN: DIFFERENT size differs: the object's function "?fn_004c1260@S1@@QAEHH@Z" is 80 bytes, declared 76 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=10 size=4 slots=0 regs_local=6 regs_eval=0 bytes=32
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004c1260@S1@@QAEHH@Z" is 80 bytes, declared 76 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=8 size=4 slots=0 regs_local=0 regs_eval=0 bytes=26
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
@@ -27,9 +27,10 @@ int S1::fn_004c1260(int p1)
         v2 = 1;
 L004c1296:
         ((class CDataObject *)v0)->SetProperty(v1, (unsigned char)v2);
+L004c129e:
         return this->fn_0047ca90(p1);
     default:
-        return this->fn_0047ca90(p1);
+        goto L004c129e;
     }
 L004c1282:
     fn_004048b0();

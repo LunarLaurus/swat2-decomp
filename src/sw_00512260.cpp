@@ -1,6 +1,6 @@
 // 0x00512260 OPEN flags=/O2 size=248
-// OPEN: DIFFERENT size differs: the object's function "?fn_00512260@S2@@QAEXHHH@Z" is 240 bytes, declared 248; DISTANCE order=16 size=8 slots=0 regs_local=0 regs_eval=9 bytes=152
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00512260@S2@@QAEXHHH@Z" is 240 bytes, declared 248; DISTANCE order=13 size=8 slots=0 regs_local=0 regs_eval=13 bytes=152
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -22,47 +22,53 @@ extern "C" __declspec(dllimport) int __stdcall GetParent(int);
 
 void S2::fn_00512260(int p1, int p2, int p3)
 {
+    S3 *v0;
+    S4 *v1;
     int v3;
-    int v5;
+    int v4;
     S3 *v6;
 
     if (fn_00527a34(GetParent(this->f20))->fd8 == 0) {
         ((int (__stdcall *)(int, int, int))g_00541d44)(p1, p2, p3);
     }
     ((S1 *)((int)this + 0x1c0))->fn_00489720();
-    if (!g_005d25d4 || (g_005d25d4->f44 != 0)) {
-        goto L00512329;
+    v0 = g_005d25d4;
+    if (v0) {
+        if (v0->f44 != 0) {
+            goto L00512329;
+        }
+        v1 = g_005d2fa0;
+        v4 = p3 - 0x25;
+        v3 = p2 - 0x19;
+        if (!v1->f1b8) {
+        } else if (v1->f1c8) {
+            v4 = v4 - 0xc;
+            this->f11c = v3;
+            this->f120 = v4;
+            this->f120 = v4 + 0x18;
+        } else {
+            this->f11c = v3;
+            this->f120 = v4;
+        }
+        if (this->f2f8) {
+            fn_00527cbc(v3, v4, 0x18, 0x18, 1);
+        }
+        if (!g_005d2fa0->f1b8) {
+            goto L00512329;
+        }
+        this->fn_00510bf0(0);
     }
-    v5 = p3 - 0x25;
-    v3 = p2 - 0x19;
-    if (!g_005d2fa0->f1b8) {
-        goto L005122f9;
-    }
-    if (!g_005d2fa0->f1c8) {
-        goto L005122ed;
-    }
-    v5 -= 0xc;
-    this->f120 = v5;
-    this->f11c = v3;
-    goto L005122f9;
-L005122ed:
-    this->f11c = v3;
-    this->f120 = v5;
-L005122f9:
-    if (this->f2f8) {
-        fn_00527cbc(v3, v5, 0x18, 0x18, 1);
-    }
-    if (!g_005d2fa0->f1b8) {
-        goto L00512329;
-    }
-    this->fn_00510bf0(0);
 L00512329:
     v6 = g_005d25d4;
-    if (!v6 || (v6->f44 != 0) || !this->f98) {
-        goto L00512352;
+    if (v6) {
+        if (v6->f44 == 0) {
+            if (!this->f98) {
+                goto L00512352;
+            }
+            fn_005027a0();
+            fn_00502f70(this, 1);
+        }
     }
-    fn_00502f70(this, 1);
-    fn_005027a0();
 L00512352:
     ;
 }

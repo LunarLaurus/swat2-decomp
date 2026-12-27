@@ -1,6 +1,6 @@
 // 0x0048d6e0 OPEN flags=/O2 size=81
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048d6e0@S2@@QAEHHH@Z" is 80 bytes, declared 81; DISTANCE order=6 size=1 slots=0 regs_local=1 regs_eval=0 bytes=51
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0048d6e0@S2@@QAEHHH@Z" is 80 bytes, declared 81; DISTANCE order=2 size=1 slots=0 regs_local=0 regs_eval=4 bytes=46
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -16,10 +16,17 @@ extern "C" __declspec(dllimport) int __stdcall OffsetRect(int, int, int);
 
 int S2::fn_0048d6e0(int p1, int p2)
 {
-    S4 *v0 = fn_00527a64()->f0;
+    S1 *v0;
+    int v1;
 
-    GetWindowRect((fn_00527a64() ? ((S1 * (*)(void))v0->f7c)() : 0)->f20, (int)this + 0xdc);
-    OffsetRect((int)this + 0xdc, 0, GetSystemMetrics(4));
+    if (fn_00527a64()) {
+        v0 = ((S1 * (*)(void))fn_00527a64()->f0->f7c)();
+    } else {
+        v0 = 0;
+    }
+    v1 = (int)this + 0xdc;
+    GetWindowRect(v0->f20, v1);
+    OffsetRect(v1, 0, GetSystemMetrics(4));
     this->fd8 = 1;
     return 0;
 }

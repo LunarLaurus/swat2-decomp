@@ -1,6 +1,6 @@
 // 0x0047b6b0 OPEN flags=/O2 size=440
-// OPEN: DIFFERENT size differs: the object's function "?fn_0047b6b0@S1@@QAEXPAUS2@@HPAUS3@@H@Z" is 464 bytes, declared 440 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=112 size=24 slots=4 regs_local=13 regs_eval=6 bytes=270
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047b6b0@S1@@QAEXPAUS2@@HPAUS3@@H@Z" is 464 bytes, declared 440 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=108 size=24 slots=4 regs_local=12 regs_eval=6 bytes=343
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -10,6 +10,8 @@ typedef struct S6 S6;
 typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: void SetProperty(int, unsigned char); };
 struct S1 { void fn_0047b6b0(S2 *, int, S3 *, int); S3 *fn_0050c920(int, int); };
 struct S2 { int unk0; int f4; int f8; };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24[99]; S8 *f1b0; S6 *f1b4; S6 *f1b8; S9 *f1bc; int fn_004e55b0(S5 *); };
@@ -19,7 +21,6 @@ struct S6 { int unk0; int unk4; int f8; };
 struct S7 { int fn_00507340(int); int fn_00507360(int); };
 struct S8 { int unk0; int unk4; int f8; };
 struct S9 { int unk0; int unk4; int f8; };
-extern int g_00541d9c;
 extern S7 *g_005d2fa0;
 S5 *fn_00503640(int, int, int, int, int);
 S5 *fn_005197f0(int, int, int, int, int);
@@ -74,7 +75,7 @@ L0047b71c:
                         v16 = g_005d2fa0->fn_00507340(v14);
                     } else {
                         v16 = g_005d2fa0->fn_00507360(v14);
-                        ((int (__stdcall *)(int, int))g_00541d9c)(0, 6);
+                        ((class CDataObject *)v16)->SetProperty(0, (unsigned char)6);
                     }
                     v17 = p3->f1c;
                     v18 = p3->f20;

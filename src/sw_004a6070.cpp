@@ -1,6 +1,6 @@
 // 0x004a6070 OPEN flags=/O2 size=320
-// OPEN: DIFFERENT size differs: the object's function "?fn_004a6070@S5@@QAEHHH@Z" is 288 bytes, declared 320; DISTANCE order=57 size=32 slots=0 regs_local=9 regs_eval=5 bytes=217
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004a6070@S5@@QAEHHH@Z" is 288 bytes, declared 320; DISTANCE order=55 size=32 slots=0 regs_local=10 regs_eval=10 bytes=225
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -44,53 +44,61 @@ int S5::fn_004a6070(int p1, int p2)
     ((int (*)(void))g_00541ac4)();
     v0 = ((int (*)(void))g_00541a4c)();
     v1 = 0;
+    v2 = 0;
     v3 = 1;
     v4 = (S1 *)((int)this + 0x1214);
-    for (v2 = 0; v2 < 4; v2 = v2 + 1, v4 = (S1 *)((int)v4 + 4)) {
-        if (p2 == (v0 + 1)) {
-        } else {
-            v3 = 0;
-        }
-        v6 = v4->f0;
-        if (!v6) {
-            v1 = 1;
-            ((int *)this)[v2 + 1157] = p1;
-            v3 = 0;
-L004a60d4:
-            if (v1) {
-                this->f11b8 += 1;
-            }
-            if (!v3) {
-                loc40.f0 = 0x3a;
-                loc40.f8 = this->f11b8;
-                loc40.f10 = 0;
-                return ((int (__stdcall *)(S3 *, int))((S4 * (*)(void))g_00541d80)()->f0->f4)(&loc40, 0x28);
-            }
-            v9 = this->f125c;
-            if (!v9) {
-                goto L004a6128;
-            }
-            KillTimer(v9->f20, 1);
-            fn_00527b3c(1);
-            v10 = this->f125c;
-            if (!v10) {
-                goto L004a611e;
-            }
-            v10->vf1(1);
-L004a611e:
-            this->f125c = 0;
-L004a6128:
-            fn_005278c0(1);
-            if (!fn_00527a64()) {
-                ((S2 *)0)->fn_00484320();
-                return fn_005278b4();
-            }
-            ((S2 * (*)(void))fn_00527a64()->f0->f7c)()->fn_00484320();
-            return fn_005278b4();
-        }
-        if (v6 == p1) {
-            goto L004a60d4;
-        }
+L004a60a5:
+    if (p2 == (v0 + 1)) {
+    } else {
+        v3 = 0;
     }
-    goto L004a60d4;
+    v6 = v4->f0;
+    if (v6) {
+        if (v6 == p1) {
+        } else {
+            v2 += 1;
+            if (v2 < 4) {
+                v4 = (S1 *)((int)v4 + 4);
+                goto L004a60a5;
+            }
+        }
+    } else {
+        v1 = 1;
+        ((int *)this)[v2 + 1157] = p1;
+        v3 = 0;
+    }
+    if (!v1) {
+        goto L004a60e2;
+    }
+    this->f11b8 += 1;
+L004a60e2:
+    if (!v3) {
+        goto L004a6178;
+    }
+    v9 = this->f125c;
+    if (!v9) {
+        goto L004a6128;
+    }
+    KillTimer(v9->f20, 1);
+    fn_00527b3c(1);
+    v10 = this->f125c;
+    if (!v10) {
+        goto L004a611e;
+    }
+    v10->vf1(1);
+L004a611e:
+    this->f125c = 0;
+L004a6128:
+    fn_005278c0(1);
+    if (fn_00527a64()) {
+        ((S2 * (*)(void))fn_00527a64()->f0->f7c)()->fn_00484320();
+        return fn_005278b4();
+    }
+    ((S2 *)0)->fn_00484320();
+    return fn_005278b4();
+L004a6178:
+    loc40.f0 = 0x3a;
+    loc40.f8 = this->f11b8;
+    loc40.f10 = 0;
+    return ((int (__stdcall *)(S3 *, int))((S4 * (*)(void))g_00541d80)()->f0->f4)(&loc40, 0x28);
 }

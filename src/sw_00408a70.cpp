@@ -1,6 +1,6 @@
 // 0x00408a70 OPEN flags=/O2 size=188
-// OPEN: DIFFERENT size differs: the object's function "?fn_00408a70@@YGDPAUS1@@PAUS2@@@Z" is 192 bytes, declared 188 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=32 size=4 slots=0 regs_local=0 regs_eval=0 bytes=68
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_00408a70@@YGXPAUS1@@PAUS2@@@Z" is 160 bytes, declared 188; DISTANCE order=19 size=28 slots=0 regs_local=0 regs_eval=0 bytes=131
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -17,7 +17,7 @@ struct S4 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(voi
 struct S5 { int f0; int f4; int f8; int fc; };
 extern int g_00541d94;
 
-char __stdcall fn_00408a70(S1 *p1, S2 *p2)
+void __stdcall fn_00408a70(S1 *p1, S2 *p2)
 {
     S3 *v0;
     S2 *v1;
@@ -32,7 +32,7 @@ char __stdcall fn_00408a70(S1 *p1, S2 *p2)
     v1 = v0->f8;
     p2 = v1;
     if ((int)v1 <= 0) {
-        return 0;
+        goto L00408b20;
     }
     v2 = 0;
     do {
@@ -49,25 +49,25 @@ char __stdcall fn_00408a70(S1 *p1, S2 *p2)
         if (p1->f4 > loc16.fc) {
             goto L00408af9;
         }
-        if (p1->fc < loc16.f4) {
-            goto L00408af9;
+        if (p1->fc >= loc16.f4) {
+            if (p1->f0 <= loc16.f8) {
+                if (p1->f8 < loc16.f0) {
+                    goto L00408af9;
+                }
+                v6 = 1;
+                goto L00408afb;
+            }
         }
-        if (p1->f0 > loc16.f8) {
-            goto L00408af9;
-        }
-        if (p1->f8 < loc16.f0) {
-            goto L00408af9;
-        }
-        v6 = 1;
-        goto L00408afb;
 L00408af9:
         v6 = 0;
 L00408afb:
         if ((char)v6 != 0) {
-            return 1;
+            return;
         }
 L00408aff:
-        v2 = v2 + 1;
+        v2 += 1;
     } while (v2 < (int)p2);
-    return 0;
+    return;
+L00408b20:
+    ;
 }

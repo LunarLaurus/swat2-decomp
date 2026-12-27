@@ -1,11 +1,11 @@
 // 0x004a1250 OPEN flags=/O2 size=1198
-// OPEN: DIFFERENT size differs: the object's function "?fn_004a1250@S1@@QAEHXZ" is 1056 bytes, declared 1198; DISTANCE order=93 size=142 slots=0 regs_local=15 regs_eval=98 bytes=857
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004a1250@S1@@QAEXXZ" is 1056 bytes, declared 1198; DISTANCE order=87 size=142 slots=0 regs_local=11 regs_eval=103 bytes=855
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
-struct S1 { int unk0[122]; int f1e8; int f1ec; int unk1f0[947]; int f10bc; int fn_00494de0(S3 *); int fn_004a1250(void); };
+struct S1 { int unk0[122]; int f1e8; int f1ec; int unk1f0[947]; int f10bc; int fn_00494de0(S3 *); void fn_004a1250(void); };
 struct S2 { int unk0; int unk4; int f8; };
 struct S3 { int f0; int f4; };
 struct S4 { int unk0[114]; int f1c8; };
@@ -15,7 +15,7 @@ int fn_0052784e(int, int);
 int __stdcall fn_0052784e(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) S2 *__stdcall SendMessageA(int, int, S2 *, int);
 
-int S1::fn_004a1250(void)
+void S1::fn_004a1250(void)
 {
     int v0;
     int v1;
@@ -85,5 +85,5 @@ int S1::fn_004a1250(void)
     fn_0052784e(0, this->f1e8 - loc8.f0 + 0xab, this->f1ec - loc8.f4 + 0xce, 0, 0, 5);
     fn_0052784e(0, this->f1e8 - loc8.f0 + 0xab, this->f1ec - loc8.f4 + 0xf3, 0, 0, 5);
     fn_0052784e(0, this->f1e8 - loc8.f0 + 0xb2, this->f1ec - loc8.f4 + 0xa3, 0, 0, 5);
-    return fn_0052784e(0, this->f1e8 - loc8.f0 + 0x145);
+    fn_0052784e(0, this->f1e8 - loc8.f0 + 0x145);
 }

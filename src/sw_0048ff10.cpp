@@ -1,43 +1,45 @@
 // 0x0048ff10 OPEN flags=/O2 size=105
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048ff10@S1@@QAEHXZ" is 96 bytes, declared 105; DISTANCE order=25 size=9 slots=0 regs_local=2 regs_eval=0 bytes=68
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0048ff10@S1@@QAEXXZ" is 112 bytes, declared 105 (if the 7 extra bytes are the file's own static init and exit code, declare behind=7 on the header line); DISTANCE order=17 size=7 slots=0 regs_local=0 regs_eval=0 bytes=61
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-struct S1 { int unk0; S3 *f4; int unk8; int unkc; int unk10; int unk14; S2 *f18; int f1c; int fn_0048ff10(void); };
-struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-struct S3 { int fn_0048f4b0(void); int fn_0048f4f0(void); };
-extern int g_00541d94;
-extern int g_00541d98;
-extern int g_00541d9c;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, unsigned char); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+struct S1 { int unk0; S2 *f4; int unk8; int unkc; int unk10; int unk14; S3 *f18; int f1c; void fn_0048ff10(void); };
+struct S2 { int fn_0048f4b0(void); int fn_0048f4f0(void); };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
 
-int S1::fn_0048ff10(void)
+void S1::fn_0048ff10(void)
 {
-    S2 *v0;
+    int v0;
     int v1;
     int v2;
     int v3;
     int v4;
-    int v5;
-    S3 *v6;
+    S2 *v5;
 
-    ((int (*)(void))g_00541d94)();
-    v0 = this->f18;
-    v1 = v0->f20;
-    this->f1c = v1;
-    if (!v1) {
-        return v1;
+    v0 = (int)((class CGraphicalObject *)this->f4)->GetProperties();
+    this->f1c = this->f18->f20;
+    if (!this->f1c) {
+        goto L0048ff76;
     }
-    v2 = ((int (__stdcall *)(int, int))g_00541d98)(1, 0);
-    v3 = this->f1c;
-    v4 = v2 & 0xff;
-    v5 = v4 - v3;
-    v6 = this->f4;
-    if (v5 <= 0x1e) {
-        v6->fn_0048f4b0();
-        v1 = ((int (__stdcall *)(int, int))g_00541d9c)(1, 1);
-        return v1;
+    v1 = (int)((class CDataObject *)v0)->GetByteProperty(1, 0);
+    v2 = this->f1c;
+    v3 = v1 & 0xff;
+    v4 = v3 - v2;
+    v5 = this->f4;
+    if (v4 <= 0x1e) {
+        goto L0048ff61;
     }
-    v6->fn_0048f4f0();
-    return ((int (__stdcall *)(int, int))g_00541d9c)(1, v5);
+    v5->fn_0048f4f0();
+    ((class CDataObject *)v0)->SetProperty(1, (unsigned char)v4);
+    return;
+L0048ff61:
+    v5->fn_0048f4b0();
+    ((class CDataObject *)v0)->SetProperty(1, (unsigned char)1);
+L0048ff76:
+    ;
 }

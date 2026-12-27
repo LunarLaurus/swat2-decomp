@@ -1,6 +1,6 @@
 // 0x004b9ef0 OPEN flags=/O2 size=157
-// OPEN: DIFFERENT size differs: the object's function "?fn_004b9ef0@S1@@QAEHXZ" is 160 bytes, declared 157 (if the 3 extra bytes are the file's own static init and exit code, declare behind=3 on the header line); DISTANCE order=15 size=3 slots=0 regs_local=0 regs_eval=0 bytes=103
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT byte 35 (address 0x004b9f13) differs; DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=0 bytes=13
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -24,24 +24,27 @@ int S1::fn_004b9ef0(void)
 
     v0 = this->fn_0050d180();
     if (!v0) {
-        return v0;
+        goto L004b9f86;
     }
     v1 = g_005d2fa0;
     if (!v1->f1b8) {
-        v2 = 1;
-L004b9f28:
-        if (v2) {
-            if (v1->f474 == 1) {
-                return v0;
-            }
-            v4 = v1->fn_00507390(0xa);
-            ((class CDataObject *)v4)->SetProperty(0, (unsigned char)this->f354->fn_00446f00());
-            ((class CDataObject *)v4)->SetProperty(1, (unsigned char)fn_004010e0(0x33, this->f404));
-            ((class CDataObject *)v4)->SetProperty(2, (unsigned char)fn_004010e0(0x26, this->f400));
-        }
-        return v0;
+        goto L004b9f23;
     }
     v2 = ((class CGame *)v1)->IsPlayerHost();
     v1 = g_005d2fa0;
     goto L004b9f28;
+L004b9f23:
+    v2 = 1;
+L004b9f28:
+    if (v2) {
+        if (v1->f474 == 1) {
+            goto L004b9f86;
+        }
+        v4 = v1->fn_00507390(0xa);
+        ((class CDataObject *)v4)->SetProperty(0, (unsigned char)this->f354->fn_00446f00());
+        ((class CDataObject *)v4)->SetProperty(1, (unsigned char)fn_004010e0(0x33, this->f404));
+        ((class CDataObject *)v4)->SetProperty(2, (unsigned char)fn_004010e0(0x26, this->f400));
+    }
+L004b9f86:
+    return v0;
 }

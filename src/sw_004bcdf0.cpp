@@ -1,6 +1,6 @@
 // 0x004bcdf0 OPEN flags=/O2 size=380
-// OPEN: DIFFERENT size differs: the object's function "?fn_004bcdf0@S1@@QAEHPAUS2@@HPAUS3@@@Z" is 400 bytes, declared 380 (if the 20 extra bytes are the file's own static init and exit code, declare behind=20 on the header line); DISTANCE order=110 size=20 slots=0 regs_local=5 regs_eval=14 bytes=291
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004bcdf0@S1@@QAEXPAUS2@@HPAUS3@@@Z" is 400 bytes, declared 380 (if the 20 extra bytes are the file's own static init and exit code, declare behind=20 on the header line); DISTANCE order=106 size=20 slots=0 regs_local=5 regs_eval=8 bytes=254
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -12,7 +12,7 @@ typedef struct S8 S8;
 typedef struct S9 S9;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: void ChangeDirection(int); };
-struct S1 { int fn_004bcdf0(S2 *, int, S3 *); S4 *fn_0050c920(int, int); };
+struct S1 { void fn_004bcdf0(S2 *, int, S3 *); S4 *fn_0050c920(int, int); };
 struct S2 { int unk0; int f4; int f8; };
 struct S3 { int unk0; int f4; int f8; int unkc[105]; S8 *f1b0; S6 *f1b4; S6 *f1b8; S9 *f1bc; int fn_004e55b0(S5 *); };
 struct S4 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; };
@@ -25,7 +25,7 @@ extern S7 *g_005d2fa0;
 S5 *fn_00503640(int, int, int, int, int);
 int __stdcall fn_00527614(int, S5 *);
 
-int S1::fn_004bcdf0(S2 *p1, int p2, S3 *p3)
+void S1::fn_004bcdf0(S2 *p1, int p2, S3 *p3)
 {
     S1 *v0;
     int v2;
@@ -52,8 +52,7 @@ int S1::fn_004bcdf0(S2 *p1, int p2, S3 *p3)
     v2 = p1->f8;
     v3 = 0;
     if (v2 <= 0) {
-        v24 = 0;
-        return v24;
+        goto L004bcf38;
     }
     v24 = 0;
 L004bce18:
@@ -147,5 +146,6 @@ L004bcf1f:
     if (v24 < v2) {
         goto L004bce18;
     }
-    return v24;
+L004bcf38:
+    ;
 }

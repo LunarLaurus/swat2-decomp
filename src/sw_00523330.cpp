@@ -1,6 +1,6 @@
 // 0x00523330 OPEN flags=/O2 size=211
-// OPEN: DIFFERENT size differs: the object's function "?fn_00523330@S2@@QAEPAUS3@@HHHH@Z" is 208 bytes, declared 211; DISTANCE order=31 size=3 slots=0 regs_local=9 regs_eval=2 bytes=163
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00523330@S2@@QAEPAUS3@@HHHH@Z" is 208 bytes, declared 211; DISTANCE order=25 size=3 slots=0 regs_local=9 regs_eval=2 bytes=163
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -47,23 +47,27 @@ L0052336c:
     }
     v9 = fn_005127b0(v3, v5);
     if (!v9) {
-        goto L005233f9;
-    }
-    if ((char)!_mbscmp(v9->f8, (int)&g_005d0afc) == 0) {
-        if (p1 != 0) {
-            goto L005233ae;
+    } else {
+        if ((char)!_mbscmp(v9->f8, (int)&g_005d0afc) == 0) {
+            if (p1 != 0) {
+                goto L005233ae;
+            }
+            if (p2 != 0) {
+                goto L005233ae;
+            }
         }
-        if (p2 != 0) {
-            goto L005233ae;
-        }
-    }
-    v5 = v9->f50;
-    v3 = v9->f4c;
+        v5 = v9->f50;
+        v3 = v9->f4c;
 L005233ae:
-    v7 = fn_005272b0(0x28);
-    if (!v7) {
-        v7 = 0;
-L005233d1:
+        v7 = fn_005272b0(0x28);
+        if (v7) {
+            v7->f4 = 0;
+            v7->f1c = 0;
+            v7->f20 = 0;
+            v7->f0 = (int)&g_00542428;
+        } else {
+            v7 = 0;
+        }
         v7->f24 = 0;
         v7->fc = v3;
         v7->f20 = p4;
@@ -71,12 +75,6 @@ L005233d1:
         v7->f8 = p3;
         v7->f10 = v5;
         v9 = v0->fn_00442980(v7);
-L005233f9:
-        return v9;
     }
-    v7->f4 = 0;
-    v7->f1c = 0;
-    v7->f20 = 0;
-    v7->f0 = (int)&g_00542428;
-    goto L005233d1;
+    return v9;
 }

@@ -1,6 +1,6 @@
 // 0x0047ab90 OPEN flags=/O2 size=274
-// OPEN: DIFFERENT size differs: the object's function "?fn_0047ab90@S1@@QAEDXZ" is 288 bytes, declared 274 (if the 14 extra bytes are the file's own static init and exit code, declare behind=14 on the header line); DISTANCE order=28 size=14 slots=0 regs_local=1 regs_eval=7 bytes=151
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047ab90@S1@@QAEDXZ" is 288 bytes, declared 274 (if the 14 extra bytes are the file's own static init and exit code, declare behind=14 on the header line); DISTANCE order=16 size=14 slots=0 regs_local=0 regs_eval=2 bytes=151
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -46,37 +46,37 @@ char S1::fn_0047ab90(void)
     }
     v9 = (int)((class CDataObject *)v0)->GetByteProperty(0x18, 0);
     if (v9 != 0) {
-        return v9;
-    }
-    v2 = (int)((class CDataObject *)v0)->GetByteProperty(1, 0);
-    v3 = this->f1c;
-    v4 = v2 & 0xff;
-    v5 = v3 >> 2;
-    v6 = v4 - v5;
-    if (v6 > 0) {
-        if ((unsigned int)g_00541c28->f0 <= (unsigned int)this->f4->f154) {
-            goto L0047ac55;
-        }
-        g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
-        g_005d2fa0->f258->fn_0047cfa0(0xc);
-        this->f4->f154 = g_00541c28->f0 + 0x7530;
-    }
-L0047ac55:
-    if (v6 >= 1) {
-        if (v6 >= 0x64) {
-            if (!this->f4->f150) {
-                goto L0047ac8c;
+    } else {
+        v2 = (int)((class CDataObject *)v0)->GetByteProperty(1, 0);
+        v3 = this->f1c;
+        v4 = v2 & 0xff;
+        v5 = v3 >> 2;
+        v6 = v4 - v5;
+        if (v6 > 0) {
+            if ((unsigned int)g_00541c28->f0 <= (unsigned int)this->f4->f154) {
+                goto L0047ac55;
             }
+            g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
+            g_005d2fa0->f258->fn_0047cfa0(0xc);
+            this->f4->f154 = g_00541c28->f0 + 0x7530;
         }
-        this->f4->fn_00479d10(0xff);
+L0047ac55:
+        if (v6 < 1) {
+            v7 = this->f4;
+            v7->fn_00525520(v7->f8c);
+            v6 = 0;
+        } else {
+            if (v6 >= 0x64) {
+                if (!this->f4->f150) {
+                    goto L0047ac8c;
+                }
+            }
+            this->f4->fn_00479d10(0xff);
+        }
 L0047ac8c:
         ((class CDataObject *)v0)->SetProperty(1, (unsigned char)v6);
 L0047ac97:
         v9 = (char)this->vf9();
-        return v9;
     }
-    v7 = this->f4;
-    v7->fn_00525520(v7->f8c);
-    v6 = 0;
-    goto L0047ac8c;
+    return v9;
 }

@@ -1,6 +1,6 @@
 // 0x00470a60 OPEN flags=/O2 size=262
-// OPEN: DIFFERENT size differs: the object's function "?fn_00470a60@S4@@QAEHXZ" is 240 bytes, declared 262; DISTANCE order=77 size=22 slots=13 regs_local=13 regs_eval=3 bytes=212
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00470a60@S4@@QAEHXZ" is 240 bytes, declared 262; DISTANCE order=77 size=22 slots=5 regs_local=21 regs_eval=6 bytes=209
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -21,83 +21,98 @@ int S4::fn_00470a60(void)
 {
     int v0;
     S1 *v3;
-    int v8;
+    int v7;
     int v9;
     unsigned short v10;
     int v11;
     S6 *v12;
-    S5 *v14;
     int v15;
     int v16;
     S2 *v17;
+    S5 *v19;
     int v20;
+    int v21;
     S3 *v22;
-    int v25;
 
     v0 = this->f20;
     if (!this->f1c) {
-        v14 = g_005d2fa0;
-        if ((unsigned int)v0 <= 0) {
-            v3 = (S1 *)((int)v14 + 0x32c);
-L00470aab:
-L00470aaf:
-            v8 = this->f8;
-            if (v8 <= 0) {
-                goto L00470af0;
-            }
-            do {
-                v9 = this->f4;
-                // STAND-IN: unknown type, value read or written at +0x0, the structure is unknown
-                v10 = *(short *)(v9 + 0);
-                v11 = v3->f4;
-                v12 = (S6 *)((int *)v11)[v10];
-                v12->f3c = -1;
-                v12->f44 = 0;
-                fn_00527644(0, 1);
-                v8 = v8 - 1;
-            } while (0 < v8);
-            v14 = g_005d2fa0;
-L00470af0:
-            v15 = v14->f3d4;
-            if (v15 <= 0) {
-                goto L00470b24;
-            }
-            v17 = v14->f3d0;
-            for (v16 = 0; v16 < v15; v16 = v16 + 1, v17 = (S2 *)((int)v17 + 4)) {
-                if (v17->f0 == this) {
-                    fn_00527620(v16, 1);
-                    v14 = g_005d2fa0;
-L00470b24:
-                    v20 = v14->f3e8;
-                    if (v20 <= 0) {
-                        v25 = 0;
-                        goto L00470b52;
-                    }
-                    v22 = v14->f3e4;
-                    for (v25 = 0; v25 < v20; v25 = v25 + 1, v22 = (S3 *)((int)v22 + 4)) {
-                        if (v22->f0 == this) {
-                            v25 = fn_00527620(v25, 1);
-L00470b52:
-                            if (!this) {
-                                return v25;
-                            }
-                            v25 = this->vf1(1);
-                            return v25;
-                        }
-                    }
-                    goto L00470b52;
-                }
-            }
-            goto L00470b24;
-        }
-        v3 = (S1 *)((int)v14 + 0x30c);
-        goto L00470aaf;
+        goto L00470a8f;
     }
-    v14 = g_005d2fa0;
+    v19 = g_005d2fa0;
     if ((unsigned int)v0 <= 0) {
-        v3 = (S1 *)((int)v14 + 0x34c);
-        goto L00470aaf;
+        goto L00470a83;
     }
-    v3 = (S1 *)((int)v14 + 0x2cc);
+    v3 = (S1 *)((int)v19 + 0x2cc);
     goto L00470aab;
+L00470a83:
+    v3 = (S1 *)((int)v19 + 0x34c);
+    goto L00470aaf;
+L00470a8f:
+    v19 = g_005d2fa0;
+    if ((unsigned int)v0 > 0) {
+        v3 = (S1 *)((int)v19 + 0x30c);
+    } else {
+        v3 = (S1 *)((int)v19 + 0x32c);
+L00470aab:
+        ;
+    }
+L00470aaf:
+    v7 = this->f8;
+    if (v7 <= 0) {
+    } else {
+        do {
+            v9 = this->f4;
+            // STAND-IN: unknown type, value read or written at +0x0, the structure is unknown
+            v10 = *(short *)(v9 + 0);
+            v11 = v3->f4;
+            v12 = (S6 *)((int *)v11)[v10];
+            v12->f3c = -1;
+            v12->f44 = 0;
+            fn_00527644(0, 1);
+            v7 -= 1;
+        } while (0 < v7);
+        v19 = g_005d2fa0;
+    }
+    v15 = v19->f3d4;
+    if (v15 <= 0) {
+    } else {
+        v16 = 0;
+        v17 = v19->f3d0;
+L00470b02:
+        if (v17->f0 == this) {
+            goto L00470b10;
+        }
+        v16 += 1;
+        if (v16 < v15) {
+            v17 = (S2 *)((int)v17 + 4);
+            goto L00470b02;
+        }
+        goto L00470b24;
+L00470b10:
+        fn_00527620(v16, 1);
+        v19 = g_005d2fa0;
+    }
+L00470b24:
+    v20 = v19->f3e8;
+    if (v20 <= 0) {
+        v21 = 0;
+    } else {
+        v21 = 0;
+        v22 = v19->f3e4;
+L00470b36:
+        if (v22->f0 != this) {
+            v21 += 1;
+            if (v21 < v20) {
+                v22 = (S3 *)((int)v22 + 4);
+                goto L00470b36;
+            }
+        } else {
+            v21 = fn_00527620(v21, 1);
+        }
+    }
+    if (!this) {
+    } else {
+        v21 = this->vf1(1);
+    }
+    return v21;
 }

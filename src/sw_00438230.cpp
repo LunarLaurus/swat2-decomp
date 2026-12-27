@@ -1,6 +1,6 @@
 // 0x00438230 OPEN flags=/O2 size=94
-// OPEN: DIFFERENT size differs: the object's function "?fn_00438230@S1@@QAEXXZ" is 96 bytes, declared 94 (if the 2 extra bytes are the file's own static init and exit code, declare behind=2 on the header line); DISTANCE order=19 size=2 slots=0 regs_local=0 regs_eval=4 bytes=66
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00438230@S1@@QAEXXZ" is 96 bytes, declared 94 (if the 2 extra bytes are the file's own static init and exit code, declare behind=2 on the header line); DISTANCE order=17 size=2 slots=0 regs_local=0 regs_eval=6 bytes=55
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int unk0; int unk4; S2 *f8; int unkc; int unk10; int f14; int unk18; int unk1c; int f20; void fn_00438230(void); };
@@ -9,29 +9,31 @@ struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(voi
 void S1::fn_00438230(void)
 {
     S2 *v0;
-    int v1;
+    int v2;
+    int v4;
 
     v0 = this->f8;
-    if (this->f20 == 0x64) {
-        if ((v0->f70 - 1) >= 0) {
-            v1 = v0->f70 - 1;
+    v4 = this->f20;
+    v2 = v0->f70;
+    if (v4 == 0x64) {
+        v4 = v2 - 1;
+        if (v4 >= 0) {
             goto L0043827c;
         }
         v0->vf33(7);
         this->f14 = 1;
         return;
     }
-    if (this->f20 == 0x65) {
-        if ((v0->f70 + 1) <= 7) {
-            v1 = v0->f70 + 1;
+    if (v4 == 0x65) {
+        v4 = v2 + 1;
+        if (v4 <= 7) {
             goto L0043827c;
         }
         v0->vf33(0);
         this->f14 = 1;
         return;
     }
-    v1 = this->f20;
 L0043827c:
-    v0->vf33(v1);
+    v0->vf33(v4);
     this->f14 = 1;
 }

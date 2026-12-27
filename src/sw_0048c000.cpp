@@ -1,6 +1,6 @@
 // 0x0048c000 OPEN flags=/O2 size=378
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048c000@S3@@QAEXXZ" is 384 bytes, declared 378 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=42 size=6 slots=0 regs_local=5 regs_eval=40 bytes=251
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0048c000@S3@@QAEPAUS4@@XZ" is 384 bytes, declared 378 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=38 size=6 slots=0 regs_local=5 regs_eval=40 bytes=247
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -13,10 +13,10 @@ typedef struct S9 S9;
 typedef struct S10 S10;
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
 struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int f24; void fn_0048c000(void); };
-struct S4 { int unk0[58]; S9 *fe8; };
-struct S5 { int f0; int f4; };
-struct S6 { int unk0[58]; int fe8; };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int f24; S4 *fn_0048c000(void); };
+struct S4 { int unk0[58]; int fe8; };
+struct S5 { int unk0[58]; S9 *fe8; };
+struct S6 { int f0; int f4; };
 struct S7 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
 struct S8 { S10 *f0; };
 struct S9 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int f24; };
@@ -24,30 +24,30 @@ struct S10 { int unk0[31]; int f7c; };
 extern int g_00541e48;
 extern int g_00541e50;
 extern int g_00541e64;
-extern S6 *g_005d23dc;
-S4 *fn_005027a0(void);
+extern S4 *g_005d23dc;
+S5 *fn_005027a0(void);
 S7 *__stdcall fn_00527a34(int);
 S8 *fn_00527a64(void);
 int __stdcall fn_00527cbc(int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall GetParent(int);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(int, S5 *);
-extern "C" __declspec(dllimport) int __stdcall OffsetRect(S5 *, int, int);
-extern "C" __declspec(dllimport) int __stdcall ScreenToClient(int, S5 *);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(int, S6 *);
+extern "C" __declspec(dllimport) int __stdcall OffsetRect(S6 *, int, int);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(int, S6 *);
 
-void S3::fn_0048c000(void)
+S4 *S3::fn_0048c000(void)
 {
     int v0;
-    S4 *v1;
+    S5 *v1;
     int v2;
     S1 *v3;
     int v4;
     S2 *v5;
-    S4 *v6;
+    S5 *v6;
     int v7;
-    S5 loc32;
-    S5 loc24;
-    S5 loc16;
-    S5 loc8;
+    S6 loc32;
+    S6 loc24;
+    S6 loc16;
+    S6 loc8;
 
     if (this->f24 != 0) {
         v0 = this->f24;
@@ -94,4 +94,5 @@ void S3::fn_0048c000(void)
     fn_00527a34(v7);
     fn_00527cbc(loc16.f0, loc16.f4, loc8.f0 - loc16.f0, loc8.f4 - loc16.f4, 1);
     g_005d23dc->fe8 = 1;
+    return g_005d23dc;
 }

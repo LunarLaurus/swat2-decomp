@@ -1,13 +1,14 @@
 // 0x00490440 OPEN flags=/O2 size=60
-// OPEN: DIFFERENT size differs: the object's function "?fn_00490440@S1@@QAEXXZ" is 64 bytes, declared 60 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=15 size=4 slots=0 regs_local=0 regs_eval=0 bytes=23
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT byte 27 (address 0x0049045b) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=6
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: void Dispose(void); class CDataObject * GetProperties(void); };
 struct S1 { int unk0; int f4; int unk8; S2 *fc; void fn_00490440(void); };
 struct S2 { virtual void vf0(void); virtual int vf1(int); };
-extern int g_00541d90;
-extern int g_00541d94;
-extern int g_00541d98;
 
 void S1::fn_00490440(void)
 {
@@ -15,8 +16,7 @@ void S1::fn_00490440(void)
         this->fc->vf1(1);
         this->fc = 0;
     }
-    ((int (*)(void))g_00541d94)();
-    if (((char (__stdcall *)(int, int))g_00541d98)(2, 0) == 0) {
-        ((int (*)(void))g_00541d90)();
+    if ((int)((class CDataObject *)(int)((class CGraphicalObject *)this->f4)->GetProperties())->GetByteProperty(2, 0) == 0) {
+        ((class CGraphicalObject *)this->f4)->Dispose();
     }
 }

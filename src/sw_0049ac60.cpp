@@ -1,19 +1,20 @@
 // 0x0049ac60 OPEN flags=/O2 size=2471
-// OPEN: DIFFERENT size differs: the object's function "?fn_0049ac60@S3@@QAEXXZ" is 2400 bytes, declared 2471; DISTANCE order=297 size=71 slots=0 regs_local=43 regs_eval=64 bytes=1919
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0049ac60@S3@@QAEHXZ" is 2400 bytes, declared 2471; DISTANCE order=292 size=71 slots=0 regs_local=2 regs_eval=59 bytes=1920
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
+class CGame;
+class __declspec(dllimport) CGame { public: unsigned long GetPlayerID(void); };
 struct S1 { int unk0; S1 *f4; };
 struct S2 { int fn_00448120(int, int, S6 *, S3 *, int); };
-struct S3 { int unk0[122]; int f1e8; int f1ec; int unk1f0[222]; int f568; int unk56c[19]; int f5b8; int unk5bc[19]; int f608; int unk60c[19]; int f658; int unk65c[19]; int f6a8; int unk6ac[189]; int f9a0; int unk9a4[33]; int fa28; int unka2c[151]; int fc88; int unkc8c[19]; int fcd8; int unkcdc[59]; int fdc8; int unkdcc[188]; int f10bc; void fn_0049ac60(void); };
+struct S3 { int unk0[122]; int f1e8; int f1ec; int unk1f0[222]; int f568; int unk56c[19]; int f5b8; int unk5bc[19]; int f608; int unk60c[19]; int f658; int unk65c[19]; int f6a8; int unk6ac[189]; int f9a0; int unk9a4[33]; int fa28; int unka2c[151]; int fc88; int unkc8c[19]; int fcd8; int unkcdc[59]; int fdc8; int unkdcc[188]; int f10bc; int fn_0049ac60(void); };
 struct S4 { int unk0[114]; int f1c8; int unk1cc[129]; int f3d0; int f3d4; };
 struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; S5 *f14; int unk18; int unk1c; int f20; };
 struct S6 { int f0; int f4; int f8; int fc; };
-extern int g_00541ac4;
 extern int g_00541e20;
 extern int g_0058674c;
 extern int g_00586758;
@@ -53,7 +54,7 @@ int __stdcall fn_00527a3a(int);
 int __stdcall fn_00527f38(int, S6 *, S3 *, int);
 extern "C" __declspec(dllimport) S1 *__stdcall SendMessageA(int, int, S1 *, S5 *);
 
-void S3::fn_0049ac60(void)
+int S3::fn_0049ac60(void)
 {
     int v0;
     int v1;
@@ -126,6 +127,7 @@ void S3::fn_0049ac60(void)
     int v71;
     int v72;
     S5 *v73;
+    int v75;
     S6 loc16;
 
     v0 = this->f1e8;
@@ -409,7 +411,9 @@ void S3::fn_0049ac60(void)
     fn_00527a3a(0);
     v67 = g_005d2fa0;
     v68 = v67->f3d4;
-    if (v68 > 0) {
+    if (v68 <= 0) {
+        v75 = v68;
+    } else {
         v71 = 0;
         goto L0049b5be;
         do {
@@ -417,10 +421,11 @@ void S3::fn_0049ac60(void)
 L0049b5be:
             v72 = v67->f3d0;
             v73 = (S5 *)((int *)v72)[v71];
-            if (v73->f20 == ((int (*)(void))g_00541ac4)()) {
+            if (v73->f20 == (int)((class CGame *)v67)->GetPlayerID()) {
                 SendMessageA(this->f10bc, 0x151, SendMessageA(this->f10bc, 0x143, 0, v73->f14), v73);
             }
             v71 += 1;
         } while (v71 < v68);
     }
+    return v75;
 }

@@ -1,6 +1,6 @@
 // 0x004ce970 OPEN flags=/O2 size=91
-// OPEN: DIFFERENT size differs: the object's function "?fn_004ce970@@YAHHH@Z" is 96 bytes, declared 91 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=7 size=5 slots=0 regs_local=0 regs_eval=0 bytes=55
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004ce970@@YAHHH@Z" is 96 bytes, declared 91 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=3 size=5 slots=0 regs_local=0 regs_eval=0 bytes=4
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
@@ -18,15 +18,15 @@ int fn_004ce970(int p1, int p2)
 
     v0 = (int)((class CGraphicalObject *)p2)->GetProperties();
     if (!v0) {
-        return v0;
-    }
-    if ((int)((class CDataObject *)v0)->GetByteProperty(0, 0) == 2) {
-        if (!(int)((class CDataObject *)v0)->GetByteProperty(0x2b, 0)) {
-            goto L004ce9b5;
+    } else {
+        if ((int)((class CDataObject *)v0)->GetByteProperty(0, 0) == 2) {
+            if (!(int)((class CDataObject *)v0)->GetByteProperty(0x2b, 0)) {
+                goto L004ce9b5;
+            }
+            return g_005d2fa0->f258->fn_0047cfa0(4);
         }
-        return g_005d2fa0->f258->fn_0047cfa0(4);
-    }
 L004ce9b5:
-    v0 = g_005d2fa0->f258->fn_0047cfa0(5);
+        v0 = g_005d2fa0->f258->fn_0047cfa0(5);
+    }
     return v0;
 }

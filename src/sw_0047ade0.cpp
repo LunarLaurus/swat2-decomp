@@ -1,6 +1,6 @@
 // 0x0047ade0 OPEN flags=/O2 size=178
-// OPEN: DIFFERENT size differs: the object's function "?fn_0047ade0@S1@@QAEDXZ" is 192 bytes, declared 178 (if the 14 extra bytes are the file's own static init and exit code, declare behind=14 on the header line); DISTANCE order=34 size=14 slots=0 regs_local=1 regs_eval=0 bytes=89
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047ade0@S1@@QAEDXZ" is 192 bytes, declared 178 (if the 14 extra bytes are the file's own static init and exit code, declare behind=14 on the header line); DISTANCE order=12 size=14 slots=0 regs_local=0 regs_eval=0 bytes=93
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -30,27 +30,24 @@ char S1::fn_0047ade0(void)
     v0 = (int)((class CGraphicalObject *)this->f4)->GetProperties();
     v9 = (int)((class CDataObject *)v0)->GetByteProperty(0x18, 0);
     if (v9 != 0) {
-        return v9;
-    }
-    v2 = this->f18;
-    v3 = (int)((class CDataObject *)v0)->GetByteProperty(1, 0);
-    v4 = v2->f24;
-    v5 = v3 & 0xff;
-    v6 = v4 >> 2;
-    v7 = v5 - v6;
-    if (v7 <= 0x64) {
-        if (v7 <= 0) {
+    } else {
+        v2 = this->f18;
+        v3 = (int)((class CDataObject *)v0)->GetByteProperty(1, 0);
+        v4 = v2->f24;
+        v5 = v3 & 0xff;
+        v6 = v4 >> 2;
+        v7 = v5 - v6;
+        if (v7 > 0x64) {
+            g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
+        } else if (v7 > 0) {
+            g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
+            this->f4->fn_00479d10(0xff);
+        } else {
             this->f4->fn_00525520(v2->f1c);
             v7 = 0;
-L0047ae7b:
-            ((class CDataObject *)v0)->SetProperty(1, (unsigned char)v7);
-            v9 = (char)this->vf9();
-            return v9;
         }
-        g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
-        this->f4->fn_00479d10(0xff);
-        goto L0047ae7b;
+        ((class CDataObject *)v0)->SetProperty(1, (unsigned char)v7);
+        v9 = (char)this->vf9();
     }
-    g_005d2fe0->fn_00512a40(v0, 0x2b0d, 1, 0, 1, 0);
-    goto L0047ae7b;
+    return v9;
 }

@@ -1,6 +1,6 @@
 // 0x004b8a90 OPEN flags=/O2 size=151
-// OPEN: DIFFERENT size differs: the object's function "?fn_004b8a90@S1@@QAEHXZ" is 160 bytes, declared 151 (if the 9 extra bytes are the file's own static init and exit code, declare behind=9 on the header line); DISTANCE order=17 size=9 slots=0 regs_local=0 regs_eval=0 bytes=102
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT byte 31 (address 0x004b8aaf) differs; DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=0 bytes=13
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -24,25 +24,28 @@ int S1::fn_004b8a90(void)
 
     v0 = this->fn_0050d180();
     if (!v0) {
-        return v0;
+        goto L004b8b20;
     }
     v1 = g_005d2fa0;
     if (!v1->f1b8) {
-        v2 = 1;
-L004b8ac4:
-        if (v2) {
-            if (v1->f474 == 1) {
-                return v0;
-            }
-            v4 = v1->fn_00507390(0xa);
-            ((class CDataObject *)v4)->SetProperty(1, (unsigned char)0);
-            ((class CDataObject *)v4)->SetProperty(2, (unsigned char)this->f354->fn_00446f00());
-            ((class CDataObject *)v4)->SetProperty(3, (unsigned char)fn_004010e0(0x21, 0));
-            ((class CDataObject *)v4)->SetProperty(4, (unsigned char)fn_004010e0(0x22, 0));
-        }
-        return v0;
+        goto L004b8abf;
     }
     v2 = ((class CGame *)v1)->IsPlayerHost();
     v1 = g_005d2fa0;
     goto L004b8ac4;
+L004b8abf:
+    v2 = 1;
+L004b8ac4:
+    if (v2) {
+        if (v1->f474 == 1) {
+            goto L004b8b20;
+        }
+        v4 = v1->fn_00507390(0xa);
+        ((class CDataObject *)v4)->SetProperty(1, (unsigned char)0);
+        ((class CDataObject *)v4)->SetProperty(2, (unsigned char)this->f354->fn_00446f00());
+        ((class CDataObject *)v4)->SetProperty(3, (unsigned char)fn_004010e0(0x21, 0));
+        ((class CDataObject *)v4)->SetProperty(4, (unsigned char)fn_004010e0(0x22, 0));
+    }
+L004b8b20:
+    return v0;
 }

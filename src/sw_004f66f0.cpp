@@ -1,6 +1,6 @@
 // 0x004f66f0 OPEN flags=/O2 size=197
-// OPEN: DIFFERENT size differs: the object's function "?fn_004f66f0@S1@@QAEHXZ" is 208 bytes, declared 197 (if the 11 extra bytes are the file's own static init and exit code, declare behind=11 on the header line); DISTANCE order=20 size=11 slots=0 regs_local=0 regs_eval=5 bytes=102
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004f66f0@S1@@QAEXXZ" is 208 bytes, declared 197 (if the 11 extra bytes are the file's own static init and exit code, declare behind=11 on the header line); DISTANCE order=12 size=11 slots=0 regs_local=0 regs_eval=5 bytes=99
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -12,7 +12,7 @@ class CActor;
 class CGraphicalObject;
 class __declspec(dllimport) CActor { public: int CelCount(void); };
 class __declspec(dllimport) CGraphicalObject { public: void ChangeDirection(int); };
-struct S1 { int unk0; int f4; int unk8[12]; int f38; int fn_004f66f0(void); };
+struct S1 { int unk0; int f4; int unk8[12]; int f38; void fn_004f66f0(void); };
 struct S2 { int unk0[87]; S3 *f15c; };
 struct S3 { int unk0[253]; S5 *f3f4; S4 *f3f8; };
 struct S4 { int fn_005249f0(int, int); };
@@ -25,7 +25,7 @@ extern S7 *g_005d2fe0;
 int fn_004a9350(S4 *, int, int);
 int fn_00512220(int);
 
-int S1::fn_004f66f0(void)
+void S1::fn_004f66f0(void)
 {
     S2 *v0;
     S3 *v1;
@@ -48,14 +48,14 @@ int S1::fn_004f66f0(void)
     v5->vf23();
     v5->fn_0048e8d0(-1, ((class CActor *)v5)->CelCount() - 1, 1, 0, 0xd1, 0);
     v2->fn_005249f0(0x36ee80, 0xd1);
-    if (!this) {
-        v6 = 0;
-L004f6780:
-        v7 = g_005d23e8->fn_0045a830(v6, 1);
-        this->f38 = v7;
-        this->f4 = 1;
-        return g_005d2fe0->fn_00512a40(0, 0x2b2b, 1, v7, 0, 0);
+    if (this) {
+        v6 = (int)this + 0x34;
+        goto L004f6780;
     }
-    v6 = (int)this + 0x34;
-    goto L004f6780;
+    v6 = 0;
+L004f6780:
+    v7 = g_005d23e8->fn_0045a830(v6, 1);
+    this->f38 = v7;
+    g_005d2fe0->fn_00512a40(0, 0x2b2b, 1, v7, 0, 0);
+    this->f4 = 1;
 }

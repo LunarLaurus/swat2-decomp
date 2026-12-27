@@ -1,6 +1,6 @@
 // 0x00486340 OPEN flags=/O2 size=245
-// OPEN: DIFFERENT size differs: the object's function "?fn_00486340@S3@@QAEHXZ" is 240 bytes, declared 245; DISTANCE order=16 size=5 slots=0 regs_local=8 regs_eval=0 bytes=132
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00486340@S3@@QAEHXZ" is 240 bytes, declared 245; DISTANCE order=15 size=5 slots=0 regs_local=7 regs_eval=0 bytes=153
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -30,36 +30,34 @@ extern "C" __declspec(dllimport) int __stdcall LoadCursorA(int, int, int, int, i
 
 int S3::fn_00486340(void)
 {
-    S1 *v0;
+    int v0;
     int v1;
     int v2;
-    int v3;
     S4 loc16;
     S5 loc8;
 
-    v0 = (S1 *)((int)this + 0xd8);
-    if (v0 == 0) {
-        v1 = 0;
+    if (!(S1 *)((int)this + 0xd8)) {
+        v0 = 0;
     } else {
-        v1 = v0->f20;
+        v0 = ((S1 *)((int)this + 0xd8))->f20;
     }
-    if (v1) {
+    if (v0) {
         if (g_005d2fa0->f1c8 != 0) {
-            v2 = (int)&g_00585b44;
+            v1 = (int)&g_00585b44;
         } else {
-            v2 = (int)&g_00585b38;
+            v1 = (int)&g_00585b38;
         }
-        fn_005277d6(v2);
+        fn_005277d6(v1);
         return this->f118->vf5(((S2 *)((int)this + 0x11c))->f0);
     }
     GetClientRect(this->f20, &loc16);
     if (g_005d2fa0->f1c8 != 0) {
-        v3 = (int)&g_00585b44;
+        v2 = (int)&g_00585b44;
     } else {
-        v3 = (int)&g_00585b38;
+        v2 = (int)&g_00585b38;
     }
-    fn_005277d6(v3);
-    v0->vf23(fn_00527b2a(3, LoadCursorA(0, 0x7f00, 0, 0, (int)&g_00585b2c, 0x54000000, &loc8, fn_00527a34(this->fc0, 2, 0))));
+    fn_005277d6(v2);
+    ((S1 *)((int)this + 0xd8))->vf23(fn_00527b2a(3, LoadCursorA(0, 0x7f00, 0, 0, (int)&g_00585b2c, 0x54000000, &loc8, fn_00527a34(this->fc0, 2, 0))));
     fn_0052784e(g_005415d8, 0, 0, 0, 0, 0x43);
     return fn_005278c0(0);
 }

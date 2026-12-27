@@ -1,20 +1,27 @@
-// 0x00442ed0 OPEN flags=/O2 size=55
-// OPEN: DIFFERENT size differs: the object's function "?fn_00442ed0@S1@@QAEHXZ" is 48 bytes, declared 55; DISTANCE order=17 size=7 slots=0 regs_local=1 regs_eval=0 bytes=27
-// OPEN: tried: first Reddington draft.
+// 0x00442ed0 MATCH flags=/O2 size=55
 typedef struct S1 S1;
-struct S1 { int fn_00442ed0(void); };
-extern int g_00541af4;
-extern int g_00541d94;
-extern int g_00541d98;
-extern int g_00541d9c;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, unsigned char); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); void ShowIt(void); };
+struct S1 { void fn_00442ed0(void); };
 
-int S1::fn_00442ed0(void)
+void S1::fn_00442ed0(void)
 {
-    if (((int (*)(void))g_00541d94)()) {
-        if (((char (__stdcall *)(int, int))g_00541d98)(0, 0) != 0) {
-            return ((int (*)(void))g_00541af4)();
-        }
-        ((int (__stdcall *)(int, int))g_00541d9c)(0x45, 1);
+    int v0;
+
+L00442ed0:
+    v0 = (int)((class CGraphicalObject *)this)->GetProperties();
+    if (!v0) {
+        goto L00442efc;
     }
-    return ((int (*)(void))g_00541af4)();
+L00442ee0:
+    if ((int)((class CDataObject *)v0)->GetByteProperty(0, 0) != 0) {
+        goto L00442efc;
+    }
+L00442ef0:
+    ((class CDataObject *)v0)->SetProperty(0x45, (unsigned char)1);
+L00442efc:
+    ((class CGraphicalObject *)this)->ShowIt();
+    return;
 }

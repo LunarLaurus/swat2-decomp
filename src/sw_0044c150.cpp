@@ -1,6 +1,6 @@
 // 0x0044c150 OPEN flags=/O2 size=106
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044c150@S1@@QAEHXZ" is 96 bytes, declared 106; DISTANCE order=24 size=10 slots=0 regs_local=9 regs_eval=0 bytes=68
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_0044c150@S1@@QAEXXZ" is 96 bytes, declared 106; DISTANCE order=19 size=10 slots=0 regs_local=11 regs_eval=2 bytes=67
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -10,7 +10,7 @@ class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int unk0[30]; S5 *f78; int fn_0044c150(void); };
+struct S1 { int unk0[30]; S5 *f78; void fn_0044c150(void); };
 struct S2 { int unk0[130]; S3 *f208; };
 struct S3 { S3 *f0; int unk4; S4 *f8; };
 struct S4 { int fn_005226c0(int, int); };
@@ -20,7 +20,7 @@ extern int g_00541d98;
 extern S2 *g_005d2fa0;
 int fn_005278b4(void);
 
-int S1::fn_0044c150(void)
+void S1::fn_0044c150(void)
 {
     S2 *v0;
     S3 *v1;
@@ -30,13 +30,18 @@ int S1::fn_0044c150(void)
     this->f78->fn_00407b70(0);
     v0 = g_005d2fa0;
     v1 = v0->f208;
-    while (v1 != 0) {
-        v3 = v1->f0;
-        v4 = v1->f8;
-        if ((unsigned char)(int)((class CDataObject *)(int)((class CGraphicalObject *)v4)->GetProperties())->GetByteProperty(1, 0) > 60) {
-            v4->fn_005226c0(0, 0xd1);
+    if (v1) {
+        for (;;) {
+            v3 = v1->f0;
+            v4 = v1->f8;
+            if ((unsigned char)(int)((class CDataObject *)(int)((class CGraphicalObject *)v4)->GetProperties())->GetByteProperty(1, 0) > 60) {
+                v4->fn_005226c0(0, 0xd1);
+            }
+            if (v3 == 0) {
+                break;
+            }
+            v1 = v3;
         }
-        v1 = v3;
     }
-    return fn_005278b4();
+    fn_005278b4();
 }

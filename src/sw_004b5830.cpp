@@ -1,6 +1,6 @@
 // 0x004b5830 OPEN flags=/O2 size=146
-// OPEN: DIFFERENT size differs: the object's function "?fn_004b5830@S1@@QAEHHH@Z" is 112 bytes, declared 146; DISTANCE order=19 size=34 slots=0 regs_local=5 regs_eval=0 bytes=85
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004b5830@S1@@QAEHHH@Z" is 112 bytes, declared 146; DISTANCE order=15 size=34 slots=0 regs_local=5 regs_eval=0 bytes=84
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int unk0[97]; int f184; int f188; int fn_004b5830(int, int); };
@@ -24,34 +24,32 @@ int S1::fn_004b5830(int p1, int p2)
     v11 = this->f188;
     if (v11 <= 0) {
         v8 = 0;
-        return v11;
-    }
-    v1 = 0;
-    for (v2 = 0; v2 < v11; v2 = v2 + 1) {
-        v3 = this->f184;
-        v4 = (S2 *)((int *)v3)[v2];
-        if (!v4->fc) {
-            v8 = 0;
-            goto L004b5899;
-        }
-        if (0 != 0) {
-            v8 = 0;
-            goto L004b5892;
-        }
-        fn_005279b0((int)v4 + 8);
-        v8 = 1;
-L004b5892:
-        if (v4->fc != 0) {
-            goto L004b58af;
-        }
-L004b5899:
-        if (v1 != 0) {
-            goto L004b58af;
-        }
-        fn_005279b0((int)v4 + 8);
-        v1 = 1;
+    } else {
+        v1 = 0;
+        for (v2 = 0; v2 < v11; v2 = v2 + 1) {
+            v3 = this->f184;
+            v4 = (S2 *)((int *)v3)[v2];
+            if (!v4->fc) {
+                v8 = 0;
+            } else {
+                if (0 != 0) {
+                    v8 = 0;
+                } else {
+                    fn_005279b0((int)v4 + 8);
+                    v8 = 1;
+                }
+                if (v4->fc != 0) {
+                    goto L004b58af;
+                }
+            }
+            if (v1 != 0) {
+            } else {
+                fn_005279b0((int)v4 + 8);
+                v1 = 1;
+            }
 L004b58af:
-        v11 = this->f188;
+            v11 = this->f188;
+        }
     }
     return v11;
 }

@@ -1,15 +1,16 @@
 // 0x004906a0 OPEN flags=/O2 size=107
-// OPEN: DIFFERENT size differs: the object's function "?fn_004906a0@S1@@QAEHXZ" is 96 bytes, declared 107; DISTANCE order=25 size=11 slots=0 regs_local=2 regs_eval=0 bytes=69
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT byte 42 (address 0x004906ca) differs; DISTANCE order=11 size=0 slots=0 regs_local=1 regs_eval=0 bytes=40
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
-struct S1 { int unk0; int unk4; S2 *f8; int unkc; int unk10; int f14; int unk18; int unk1c; int unk20; int f24; int fn_004906a0(void); };
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, unsigned char); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+struct S1 { int unk0; int unk4; S2 *f8; int unkc; int unk10; int f14; int unk18; int unk1c; int unk20; int f24; void fn_004906a0(void); };
 struct S2 { int fn_0048f4b0(void); int fn_0048f4f0(void); };
-extern int g_00541d94;
-extern int g_00541d98;
-extern int g_00541d9c;
 
-int S1::fn_004906a0(void)
+void S1::fn_004906a0(void)
 {
     S2 *v0;
     int v1;
@@ -17,24 +18,31 @@ int S1::fn_004906a0(void)
     int v3;
     int v4;
     int v5;
+    int v6;
 
+L004906a0:
     v0 = this->f8;
     this->f14 = 1;
-    ((int (*)(void))g_00541d94)();
-    v1 = ((int (__stdcall *)(int, int))g_00541d98)(1, 0);
-    v2 = v1 & 0xff;
-    if (!v2) {
+    v1 = (int)((class CGraphicalObject *)v0)->GetProperties();
+    v2 = (int)((class CDataObject *)v1)->GetByteProperty(1, 0);
+    v3 = v2 & 0xff;
+    if (!v3) {
         goto L00490707;
     }
-    v3 = this->f24;
-    v4 = v3 >> 2;
-    v5 = v2 - v4;
-    if (v5 <= 0x1e) {
-        v0->fn_0048f4b0();
-        v2 = ((int (__stdcall *)(int, int))g_00541d9c)(1, 1);
-L00490707:
-        return v2;
+L004906cc:
+    v4 = this->f24;
+    v5 = v4 >> 2;
+    v6 = v3 - v5;
+    if (v6 <= 0x1e) {
+        goto L004906f1;
     }
+L004906db:
     v0->fn_0048f4f0();
-    return ((int (__stdcall *)(int, int))g_00541d9c)(1, v5);
+    ((class CDataObject *)v1)->SetProperty(1, (unsigned char)v6);
+    return;
+L004906f1:
+    v0->fn_0048f4b0();
+    ((class CDataObject *)v1)->SetProperty(1, (unsigned char)1);
+L00490707:
+    return;
 }

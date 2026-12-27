@@ -1,6 +1,6 @@
 // 0x004194e0 OPEN flags=/O2 size=140
-// OPEN: DIFFERENT size differs: the object's function "?fn_004194e0@S1@@QAEHXZ" is 144 bytes, declared 140 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=7 size=4 slots=0 regs_local=0 regs_eval=11 bytes=44
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004194e0@S1@@QAEHXZ" is 144 bytes, declared 140 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=5 size=4 slots=0 regs_local=0 regs_eval=14 bytes=83
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -20,14 +20,12 @@ extern "C" __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
 int S1::fn_004194e0(void)
 {
     S2 *v0;
-    int v1;
     S3 loc4;
 
     v0 = (S2 *)(int)((class CGraphicalObject *)this->f4)->GetProperties();
-    v1 = v0->f5c;
-    loc4.f0 = v1;
-    if (v1) {
-        if ((int)((class CDataObject *)v1)->GetByteProperty(0, 0) != 0x11) {
+    loc4.f0 = v0->f5c;
+    if (loc4.f0) {
+        if ((int)((class CDataObject *)v0->f5c)->GetByteProperty(0, 0) != 0x11) {
             goto L00419549;
         }
         v0->f5c = 0;

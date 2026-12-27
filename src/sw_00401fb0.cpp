@@ -1,6 +1,6 @@
 // 0x00401fb0 OPEN flags=/O2 size=212
-// OPEN: DIFFERENT size differs: the object's function "?fn_00401fb0@@YAHPAUS2@@H@Z" is 176 bytes, declared 212; DISTANCE order=57 size=36 slots=0 regs_local=8 regs_eval=2 bytes=158
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00401fb0@@YAHPAUS2@@H@Z" is 176 bytes, declared 212; DISTANCE order=57 size=36 slots=0 regs_local=7 regs_eval=2 bytes=158
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -17,48 +17,51 @@ extern int g_00541d98;
 
 int fn_00401fb0(S2 *p1, int p2)
 {
+    int v0;
     int v1;
-    int v2;
-    int v5;
-    S4 *v6;
-    S1 *v7;
-    int v8;
-    S3 *v10;
+    S3 *v2;
+    int v3;
+    int v4;
+    S4 *v5;
+    S1 *v6;
     S5 loc8;
 
-    v10 = p1->f194;
-    v1 = 0;
-    if (v10->f8 <= 0) {
+    v0 = 0;
+    if (p1->f194->f8 <= 0) {
         return 0;
     }
-    v2 = g_00541d98;
-    v8 = 0;
-    do {
-        v5 = v10->f4;
-        v6 = (S4 *)((int *)v5)[v8];
-        if (v6->vf5() != 0x10) {
+    v1 = g_00541d98;
+    v2 = p1->f194;
+    v3 = 0;
+    for (;;) {
+        v4 = v2->f4;
+        v5 = (S4 *)((int *)v4)[v3];
+        if (v5->vf5() != 0x10) {
             goto L0040204b;
         }
-        v7 = ((S1 * (__stdcall *)(int))g_00541d18)((int)&loc8);
-        if (v6->vf6(v7->f0, v7->f4)) {
+        v6 = ((S1 * (__stdcall *)(int))g_00541d18)((int)&loc8);
+        if (v5->vf6(v6->f0, v6->f4)) {
             if (!((int (*)(void))g_00541d94)()) {
                 goto L00402047;
             }
-            if (((char (__stdcall *)(int, int))v2)(0x16, 0) == 0) {
-                if (((char (__stdcall *)(int, int))v2)(0x18, 0) != 0) {
+            if (((char (__stdcall *)(int, int))v1)(0x16, 0) == 0) {
+                if (((char (__stdcall *)(int, int))v1)(0x18, 0) != 0) {
                     goto L00402047;
                 }
-                if (!((char (__stdcall *)(int, int))v2)(0x40, 0)) {
+                if (!((char (__stdcall *)(int, int))v1)(0x40, 0)) {
                     return 1;
                 }
             }
         }
 L00402047:
-        v8 = v1;
+        v3 = v0;
 L0040204b:
-        v8 = v8 + 1;
-        v1 = v8;
-        v10 = p1->f194;
-    } while (v8 < v10->f8);
+        v0 = v3 + 1;
+        if ((v3 + 1) >= p1->f194->f8) {
+            break;
+        }
+        v2 = p1->f194;
+        v3 = v3 + 1;
+    }
     return 0;
 }

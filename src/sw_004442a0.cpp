@@ -1,6 +1,6 @@
 // 0x004442a0 OPEN flags=/O2 size=90
-// OPEN: DIFFERENT size differs: the object's function "?fn_004442a0@S1@@QAEXHH@Z" is 96 bytes, declared 90 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=13 size=6 slots=0 regs_local=0 regs_eval=2 bytes=48
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004442a0@S1@@QAEXHH@Z" is 80 bytes, declared 90; DISTANCE order=5 size=10 slots=0 regs_local=5 regs_eval=2 bytes=39
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -16,16 +16,27 @@ S2 *fn_00527998(void);
 
 void S1::fn_004442a0(int p1, int p2)
 {
+    S2 *v0;
+    S3 *v1;
+
     fn_00527830();
     this->vf50();
-    if (!g_005d2fe0 || (fn_00527998() != g_005d2fe0) || !g_005d25d4) {
-        return;
+    if (g_005d2fe0) {
+        v0 = g_005d2fe0;
+        if (fn_00527998() != v0) {
+            goto L004442f6;
+        }
+        v1 = g_005d25d4;
+        if (v1) {
+            if (v1->f44 != 0) {
+                goto L004442f6;
+            }
+            if (v0->f98) {
+                fn_005027a0();
+                fn_00502f70(v0, 1);
+            }
+        }
     }
-    if (g_005d25d4->f44 != 0) {
-        return;
-    }
-    if ((unsigned int)g_005d2fe0->f98) {
-        fn_00502f70(g_005d2fe0, 1);
-        fn_005027a0();
-    }
+L004442f6:
+    ;
 }

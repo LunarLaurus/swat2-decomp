@@ -1,14 +1,14 @@
 // 0x004e5520 OPEN flags=/O2 size=90
-// OPEN: DIFFERENT size differs: the object's function "?fn_004e5520@S2@@QAEHPAUS3@@@Z" is 80 bytes, declared 90; DISTANCE order=23 size=10 slots=0 regs_local=5 regs_eval=0 bytes=66
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_004e5520@S2@@QAEXPAUS3@@@Z" is 64 bytes, declared 90; DISTANCE order=22 size=26 slots=0 regs_local=3 regs_eval=0 bytes=50
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; };
-struct S2 { int fn_004e5360(int); int fn_004e5520(S3 *); };
+struct S2 { int fn_004e5360(int); void fn_004e5520(S3 *); };
 struct S3 { int unk0[9]; int f24; };
 
-int S2::fn_004e5520(S3 *p1)
+void S2::fn_004e5520(S3 *p1)
 {
     S1 *v0;
     int v1;
@@ -23,13 +23,15 @@ int S2::fn_004e5520(S3 *p1)
                     goto L004e555d;
                 }
                 if (!this->fn_004e5360(v2)) {
-                    return 0;
+                    goto L004e556f;
                 }
             }
 L004e555d:
             ;
         }
-        return 1;
+        return;
     }
-    return 0;
+    return;
+L004e556f:
+    ;
 }

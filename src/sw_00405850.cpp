@@ -1,6 +1,6 @@
 // 0x00405850 OPEN flags=/O2 size=193
-// OPEN: DIFFERENT size differs: the object's function "?fn_00405850@@YAHH@Z" is 192 bytes, declared 193; DISTANCE order=44 size=1 slots=0 regs_local=1 regs_eval=6 bytes=160
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_00405850@@YAHH@Z" is 192 bytes, declared 193; DISTANCE order=34 size=1 slots=0 regs_local=1 regs_eval=6 bytes=160
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -52,12 +52,11 @@ int fn_00405850(int p1)
     loc36.f12 = loc44.f0;
     loc36.f14 = loc44.f4;
     v4 = v3->f14c;
-    if (!v4) {
+    if (v4) {
+        loc36.f18 = v4->vf6();
+    } else {
         loc36.f18 = 0;
-L004058e5:
-        ((class CGraphicalObject *)v1)->GetID((unsigned long *)&loc8, (unsigned long *)&loc4);
-        return ((int (*)(S3 *, int))((S4 * (*)(void))g_00541d80)()->f0->f4)(&loc36, 0x24);
     }
-    loc36.f18 = v4->vf6();
-    goto L004058e5;
+    ((class CGraphicalObject *)v1)->GetID((unsigned long *)&loc8, (unsigned long *)&loc4);
+    return ((int (*)(S3 *, int))((S4 * (*)(void))g_00541d80)()->f0->f4)(&loc36, 0x24);
 }

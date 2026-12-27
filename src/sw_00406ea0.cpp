@@ -1,6 +1,6 @@
 // 0x00406ea0 OPEN flags=/O2 size=169
-// OPEN: DIFFERENT size differs: the object's function "?fn_00406ea0@S1@@QAEXXZ" is 176 bytes, declared 169 (if the 7 extra bytes are the file's own static init and exit code, declare behind=7 on the header line); DISTANCE order=44 size=7 slots=1 regs_local=10 regs_eval=1 bytes=137
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00406ea0@S1@@QAEXXZ" is 160 bytes, declared 169; DISTANCE order=31 size=9 slots=1 regs_local=14 regs_eval=0 bytes=133
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -15,52 +15,67 @@ extern "C" __declspec(dllimport) int GetTickCount(void);
 
 void S1::fn_00406ea0(void)
 {
-    S2 *v8;
     S2 *v0;
-    unsigned int v6;
-    S2 *v3;
-    S3 *v5;
     int v1;
+    S2 *v2;
+    S2 *v4;
+    S3 *v5;
+    int v6;
     int v7;
+    int v8;
 
     v0 = this->f8;
     v1 = GetTickCount();
     if (!v0) {
         goto L00406f44;
     }
-    v3 = v0;
+    v2 = v0;
 L00406ebe:
-    v8 = v3->f4;
-    if (!v3->f8->f24) {
+    v4 = v0->f4;
+    v5 = v0->f8;
+    if (!v5->f24) {
         goto L00406f39;
     }
-    if (v5->f34) {
-        v5->fn_00408200(v1);
+    if (!v5->f34) {
+        goto L00406ee0;
     }
-    if (v5->f10 >= 0) {
+    v5->fn_00408200(v1);
+L00406ee0:
+    v6 = v5->f10;
+    if (v6 >= 0) {
         goto L00406ef1;
     }
-    fn_00527656(v0);
+    fn_00527656(v2);
     goto L00406f39;
 L00406ef1:
-    v6 = !v5->f4 ? g_005d20e0->vf29(v5->f10) : 1;
-    if (!v6) {
+    if (v5->f4) {
+        v7 = 1;
+    } else {
+        v7 = g_005d20e0->vf29(v6);
+    }
+    if (!v7) {
         goto L00406f39;
     }
-    if (!((v5->f64 != 0) || (v5->f60 != 0))) {
-        if (!v5->f4c) {
-            goto L00406f39;
-        }
+    if (v5->f64 != 0) {
+        goto L00406f24;
     }
-    v7 = v5->f4c;
+    if (v5->f60 != 0) {
+        goto L00406f24;
+    }
+    if (!v5->f4c) {
+        goto L00406f39;
+    }
+L00406f24:
+    v8 = v5->f4c;
     v5->fn_00408130();
-    if (v7) {
-        v5->fn_00407a90();
+    if (!v8) {
+        goto L00406f39;
     }
+    v5->fn_00407a90();
 L00406f39:
-    if (v8 != 0) {
-        v3 = v8;
-        v0 = v8;
+    if (v4 != 0) {
+        v2 = v4;
+        v0 = v4;
         goto L00406ebe;
     }
 L00406f44:

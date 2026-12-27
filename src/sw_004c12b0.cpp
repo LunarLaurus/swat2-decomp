@@ -1,6 +1,4 @@
-// 0x004c12b0 OPEN flags=/O2 size=151
-// OPEN: DIFFERENT size differs: the object's function "?fn_004c12b0@S1@@QAEHXZ" is 160 bytes, declared 151 (if the 9 extra bytes are the file's own static init and exit code, declare behind=9 on the header line); DISTANCE order=11 size=9 slots=0 regs_local=0 regs_eval=0 bytes=120
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// 0x004c12b0 MATCH flags=/O2 size=151
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
@@ -15,32 +13,42 @@ int S1::fn_004c12b0(void)
     int v0;
     int v1;
 
+L004c12b0:
     v0 = this->fn_0050d180();
     if (!v0) {
-        return v0;
+        goto L004c1340;
     }
+L004c12c1:
     if (!this->f3ec) {
-        return v0;
+        goto L004c1340;
     }
+L004c12cb:
     if (!this->f3f8) {
-        return v0;
+        goto L004c1340;
     }
+L004c12d5:
     if (!this->f3fc) {
-        return v0;
+        goto L004c1340;
     }
+L004c12df:
     v1 = g_005d2fa0->fn_00507390(0xa);
-    if ((int)((class CDataObject *)this->f3f8)->GetByteProperty(0x41, 0)) {
-        if (!(int)((class CDataObject *)this->f3f8)->GetByteProperty(0x18, 0)) {
-            goto L004c1334;
-        }
+    if (!(int)((class CDataObject *)this->f3f8)->GetByteProperty(0x41, 0)) {
+        goto L004c1314;
     }
+L004c1304:
+    if (!(int)((class CDataObject *)this->f3f8)->GetByteProperty(0x18, 0)) {
+        goto L004c1334;
+    }
+L004c1314:
     if (!(int)((class CDataObject *)this->f3fc)->GetByteProperty(0x41, 0)) {
-        return v0;
+        goto L004c1340;
     }
+L004c1324:
     if ((int)((class CDataObject *)this->f3fc)->GetByteProperty(0x18, 0) != 0) {
-        return v0;
+        goto L004c1340;
     }
 L004c1334:
     ((class CDataObject *)v1)->SetProperty(2, (unsigned char)1);
+L004c1340:
     return v0;
 }
