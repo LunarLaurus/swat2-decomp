@@ -1,0 +1,383 @@
+From 38ef9eb5d22ba46e92e01dbbb9af039cd60d840f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:13:00 +0000
+Subject: [PATCH] feat: draft writes a new expression in an exception frame
+ back
+
+Operator new, the test, the constructor call and the unwind funclet that
+deletes the memory are one "new" in the source. draft writes it, declares
+the classes that make the compiler write the funclet, and csrc reads and
+writes new expressions.
+---
+ internal/adapters/x86/draft/newexpr.go      | 203 ++++++++++++++++++++
+ internal/adapters/x86/draft/newexpr_test.go |  39 ++++
+ internal/adapters/x86/draft/text.go         |  12 +-
+ internal/csrc/csrc.go                       |  12 +-
+ internal/csrc/csrc_test.go                  |  11 ++
+ internal/csrc/parse.go                      |  15 ++
+ 6 files changed, 288 insertions(+), 4 deletions(-)
+ create mode 100644 internal/adapters/x86/draft/newexpr.go
+ create mode 100644 internal/adapters/x86/draft/newexpr_test.go
+
+diff --git a/internal/adapters/x86/draft/newexpr.go b/internal/adapters/x86/draft/newexpr.go
+new file mode 100644
+index 0000000..59380a2
+--- /dev/null
++++ b/internal/adapters/x86/draft/newexpr.go
+@@ -0,0 +1,203 @@
++package draft
++
++import (
++	"encoding/binary"
++	"fmt"
++	"strings"
++
++	"golang.org/x/arch/x86/x86asm"
++
++	"reddington/internal/csrc"
++)
++
++// A "new" of a class whose constructor can throw comes out of Visual C++ as a call of operator new, a test, the call of
++// the constructor, and an unwind funclet that gives the memory to operator delete. A source that writes those calls one by
++// one gets no exception frame, so the draft writes the "new" back.
++
++// deleter is the operator delete that the exception frame of the function at entry gives memory to, and whether it
++// removes its argument itself.
++func (p *Program) deleter(entry uint32) (address uint32, stdcall, ok bool) {
++	handler, at := uint32(0), entry
++	for i := 0; i < 6 && handler == 0; i++ {
++		x := p.inst(at)
++		if x == nil {
++			return 0, false, false
++		}
++		if k, is := x.Args[0].(x86asm.Imm); is && x.Op == x86asm.PUSH && p.code(uint32(k)) { //nolint:gosec // G115: an address
++			handler = uint32(k) //nolint:gosec // G115: an address
++		}
++		at = x.next
++	}
++	if handler == 0 {
++		return 0, false, false
++	}
++	x := p.inst(handler)
++	if x == nil || x.Op != x86asm.MOV {
++		return 0, false, false
++	}
++	info, is := x.Args[1].(x86asm.Imm)
++	if !is {
++		return 0, false, false
++	}
++	word := func(a uint32) uint32 {
++		b, err := p.img.ReadAt(a, 4)
++		if err != nil {
++			return 0
++		}
++		return binary.LittleEndian.Uint32(b)
++	}
++	table := uint32(info) //nolint:gosec // G115: an address
++	states, unwind := word(table+4), word(table+8)
++	for i := uint32(0); i < states && i < 64; i++ {
++		action := word(unwind + 8*i + 4)
++		if action == 0 {
++			continue
++		}
++		load := p.inst(action)
++		if load == nil || load.Op != x86asm.MOV {
++			continue
++		}
++		push := p.inst(load.next)
++		if push == nil || push.Op != x86asm.PUSH {
++			continue
++		}
++		call := p.inst(push.next)
++		if call == nil || call.Op != x86asm.CALL || !call.rel {
++			continue
++		}
++		after := p.inst(call.next)
++		return call.to, after == nil || after.Op != x86asm.POP, true
++	}
++	return 0, false, false
++}
++
++// newExpressions returns a copy of a first draft with each such set of calls written as "new", and whether there was one.
++func (p *Program) newExpressions(entry uint32, f *csrc.File) (*csrc.File, bool) {
++	del, stdcall, ok := p.deleter(entry)
++	if !ok {
++		return nil, false
++	}
++	out := f.Clone()
++	deleter := fmt.Sprintf("fn_%08x", del)
++	found := false
++	for i := 0; i < len(out.Func.Body); i++ {
++		if oneNew(out, i, deleter, stdcall) {
++			found = true
++		}
++	}
++	return out, found
++}
++
++func assigned(s *csrc.Stmt) (string, *csrc.Expr) {
++	if s.Kind != csrc.Simple || s.E == nil || s.E.Op != csrc.Binary || s.E.Text != "=" || s.E.Kids[0].Op != csrc.Name {
++		return "", nil
++	}
++	return s.E.Kids[0].Text, s.E.Kids[1]
++}
++
++// oneNew rewrites the set that starts at statement i: "o = operator_new(n); if (!o) goto Z; r = o->ctor(a); goto E;
++// Z: r = 0; E:" is "r = new T(a);".
++func oneNew(f *csrc.File, i int, deleter string, stdcall bool) bool {
++	body := f.Func.Body
++	object, alloc := assigned(body[i])
++	if alloc == nil || alloc.Op != csrc.Call || len(alloc.Kids) != 2 || alloc.Kids[0].Op != csrc.Name || alloc.Kids[1].Op != csrc.Number {
++		return false
++	}
++	at := i + 1
++	next := func() *csrc.Stmt { // the next statement that is no label
++		for at < len(body) && body[at].Kind == csrc.Label {
++			at++
++		}
++		if at >= len(body) {
++			return &csrc.Stmt{Kind: csrc.Label}
++		}
++		at++
++		return body[at-1]
++	}
++	test := next()
++	if test.Kind != csrc.If || len(test.Else) > 0 || len(test.Body) != 1 || test.Body[0].Kind != csrc.Goto ||
++		test.E.Op != csrc.Unary || test.E.Text != "!" || test.E.Kids[0].Text != object {
++		return false
++	}
++	result, made := assigned(next())
++	if made == nil || made.Op != csrc.Call || made.Kids[0].Op != csrc.Arrow || made.Kids[0].Kids[0].Text != object {
++		return false
++	}
++	leave := next()
++	if leave.Kind != csrc.Goto || at >= len(body) || body[at].Kind != csrc.Label || body[at].Label != test.Body[0].Label {
++		return false
++	}
++	to, zero := assigned(next())
++	if to != result || zero == nil || zero.Op != csrc.Number || zero.Text != "0" || at >= len(body) ||
++		body[at].Kind != csrc.Label || body[at].Label != leave.Label {
++		return false
++	}
++	newName, class := alloc.Kids[0].Text, made.Kids[0].Text
++	params, ok := takeMember(f, class)
++	if !ok {
++		return false
++	}
++	value := &csrc.Expr{Op: csrc.New, Text: class, Kids: made.Kids[1:]}
++	for _, s := range body {
++		if s.Kind == csrc.Decl && s.Label == result {
++			value = &csrc.Expr{Op: csrc.Cast, Text: s.Type, Kids: []*csrc.Expr{value}}
++		}
++	}
++	out := append(append([]*csrc.Stmt(nil), body[:i]...), &csrc.Stmt{Kind: csrc.Simple, E: csrc.Bin("=", csrc.N(result), value)})
++	out = append(out, body[at:]...)
++	if !strings.Contains(csrc.StmtText(out), object+"-") && !strings.Contains(csrc.StmtText(out), object+")") {
++		for k, s := range out {
++			if s.Kind == csrc.Decl && s.Label == object {
++				out = append(out[:k], out[k+1:]...)
++				break
++			}
++		}
++	}
++	f.Func.Body = out
++	declare(f, newName, deleter, class, params, alloc.Kids[1].Text, stdcall)
++	return true
++}
++
++// takeMember removes the member function from the structure that declares it and returns its parameters.
++func takeMember(f *csrc.File, name string) (string, bool) {
++	for _, it := range f.Items {
++		for i, m := range it.Members {
++			head, params, ok := strings.Cut(m.Raw, "(")
++			if ok && strings.HasSuffix(head, name) {
++				it.Members = append(it.Members[:i:i], it.Members[i+1:]...)
++				params = strings.TrimSuffix(params, ")")
++				if params == "void" {
++					params = ""
++				}
++				return params, true
++			}
++		}
++	}
++	return "", false
++}
++
++// declare writes the classes: operator new on a first base, operator delete on a second, and the constructed class.
++func declare(f *csrc.File, newName, deleter, class, params, size string, stdcall bool) {
++	items := f.Items[:0:0]
++	have := false
++	for _, it := range f.Items {
++		if it.Kind == csrc.Proto && it.V.Name == newName {
++			continue
++		}
++		have = have || it.Kind == csrc.Raw && strings.HasPrefix(it.Text, "struct "+deleter+" ")
++		items = append(items, it)
++	}
++	if !have {
++		conv := ""
++		if stdcall {
++			conv = "__stdcall "
++		}
++		items = append(items,
++			&csrc.Item{Kind: csrc.Raw, Text: "struct " + newName + " { void *operator new(unsigned int); };"},
++			&csrc.Item{Kind: csrc.Raw, Text: "struct " + deleter + " : " + newName + " { void " + conv + "operator delete(void *); };"})
++	}
++	items = append(items,
++		&csrc.Item{Kind: csrc.Raw, Text: "// STAND-IN: " + class + ", " + size + " bytes, members and their offsets unknown"},
++		&csrc.Item{Kind: csrc.Raw, Text: "struct " + class + " : " + deleter + " { " + class + "(" + params + "); char pad[" + size + "]; };"})
++	f.Items = items
++}
+diff --git a/internal/adapters/x86/draft/newexpr_test.go b/internal/adapters/x86/draft/newexpr_test.go
+new file mode 100644
+index 0000000..1edc9ed
+--- /dev/null
++++ b/internal/adapters/x86/draft/newexpr_test.go
+@@ -0,0 +1,39 @@
++package draft
++
++import (
++	"encoding/binary"
++	"strings"
++	"testing"
++)
++
++func word(v uint32) []byte { return binary.LittleEndian.AppendUint32(nil, v) }
++
++func TestANewInAnExceptionFrameIsWrittenAsNew(t *testing.T) {
++	code := join2(
++		[]byte{0x6a, 0xff, 0x68}, word(0x401100), // push -1; push handler
++		[]byte{0x64, 0xa1, 0, 0, 0, 0, 0x50, 0x64, 0x89, 0x25, 0, 0, 0, 0, 0x51}, // link the frame; push ecx
++		[]byte{0x6a, 0x18}, call(0x401018, 0x401200), []byte{0x83, 0xc4, 0x04}, // push 24; call operator new; add esp, 4
++		[]byte{0x89, 0x04, 0x24, 0x85, 0xc0},                                                     // mov [esp], eax; test eax, eax
++		[]byte{0xc7, 0x44, 0x24, 0x0c, 0, 0, 0, 0},                                               // the state
++		[]byte{0x74, 0x09, 0x8b, 0xc8}, call(0x401031, 0x401220), []byte{0xeb, 0x02, 0x33, 0xc0}, // je; mov ecx, eax; call ctor; jmp; xor eax, eax
++		[]byte{0x8b, 0x4c, 0x24, 0x04, 0x64, 0x89, 0x0d, 0, 0, 0, 0, 0x83, 0xc4, 0x10, 0xc3},
++	)
++	p := program(false, map[uint32][]byte{
++		0:     code,
++		0x100: join2([]byte{0xb8}, word(0x401120), []byte{0xc3}), // mov eax, FuncInfo
++		0x120: join2(word(0x19930520), word(1), word(0x401140)),  // one state
++		0x140: join2(word(0xffffffff), word(0x401160)),           // its unwind action
++		0x160: join2([]byte{0x8b, 0x45, 0xf0, 0x50}, call(0x401164, 0x401240), []byte{0x59, 0xc3}),
++		0x200: {0xc3},
++		0x220: {0x8b, 0xc1, 0xc3},
++		0x240: {0xc3},
++	})
++	_, body := drafted(t, p)
++	fs, err := p.Draft(0x401000)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if !strings.Contains(body, "new fn_00401220()") || !strings.Contains(fs[0].String(), "struct fn_00401240 : fn_00401200") {
++		t.Errorf("%s", fs[0])
++	}
++}
+diff --git a/internal/adapters/x86/draft/text.go b/internal/adapters/x86/draft/text.go
+index 452c368..1226779 100644
+--- a/internal/adapters/x86/draft/text.go
++++ b/internal/adapters/x86/draft/text.go
+@@ -1070,9 +1070,15 @@ func (p *Program) Draft(entry uint32) ([]*csrc.File, error) {
+ 			}
+ 			continue
+ 		}
+-		if t := f.String(); !seen[t] {
+-			seen[t] = true
+-			out = append(out, f)
++		ways := []*csrc.File{f}
++		if n, ok := p.newExpressions(entry, f); ok {
++			ways = []*csrc.File{n, f}
++		}
++		for _, f := range ways {
++			if t := f.String(); !seen[t] {
++				seen[t] = true
++				out = append(out, f)
++			}
+ 		}
+ 	}
+ 	if len(out) > 0 {
+diff --git a/internal/csrc/csrc.go b/internal/csrc/csrc.go
+index b2b0662..aebc398 100644
+--- a/internal/csrc/csrc.go
++++ b/internal/csrc/csrc.go
+@@ -25,6 +25,7 @@ const (
+ 	Binary           // Text is the operator, assignments and the comma included; Kids are both operands
+ 	Cond             // Kids are the condition and both values
+ 	Sizeof           // Text is what stands between the parentheses
++	New              // Text is the class, Kids the constructor's arguments
+ )
+ 
+ // Expr is one expression.
+@@ -225,7 +226,7 @@ func (e *Expr) prec() int {
+ 		return precedence[e.Text]
+ 	case Cond:
+ 		return precCond
+-	case Unary, Cast:
++	case Unary, Cast, New:
+ 		return precUnary
+ 	case Call, Index, Dot, Arrow, Post:
+ 		return precPostfix
+@@ -290,6 +291,15 @@ func (e *Expr) write(b *strings.Builder) {
+ 			k = "(" + k + ")"
+ 		}
+ 		b.WriteString(k)
++	case New:
++		b.WriteString("new " + e.Text + "(")
++		for i, k := range e.Kids {
++			if i > 0 {
++				b.WriteString(", ")
++			}
++			e.sub(b, k, precAssign)
++		}
++		b.WriteString(")")
+ 	case Post:
+ 		e.sub(b, e.Kids[0], precPostfix)
+ 		b.WriteString(e.Text)
+diff --git a/internal/csrc/csrc_test.go b/internal/csrc/csrc_test.go
+index f6052d0..4a63a59 100644
+--- a/internal/csrc/csrc_test.go
++++ b/internal/csrc/csrc_test.go
+@@ -219,3 +219,14 @@ func TestConvertTakesTheDeclarationWithAsManyParameters(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestANewExpressionIsReadAndWritten(t *testing.T) {
++	source := "void f(int a)\n{\n    g = (int)new T(a, 1);\n}\n"
++	file, err := Parse(source)
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got := file.String(); !strings.Contains(got, "g = (int)new T(a, 1);") {
++		t.Errorf("%s", got)
++	}
++}
+diff --git a/internal/csrc/parse.go b/internal/csrc/parse.go
+index 87e5714..b0f2750 100644
+--- a/internal/csrc/parse.go
++++ b/internal/csrc/parse.go
+@@ -708,6 +708,21 @@ func (p *parser) unary() *Expr {
+ 			}
+ 		}
+ 	}
++	if t.kind == 'n' && t.text == "new" && p.peek(2).text == "(" {
++		p.at++
++		e := &Expr{Op: New, Text: p.cur().text}
++		p.at++
++		p.want("(")
++		for p.cur().text != ")" {
++			e.Kids = append(e.Kids, p.expr(precAssign))
++			if p.cur().text != "," {
++				break
++			}
++			p.at++
++		}
++		p.want(")")
++		return e
++	}
+ 	return p.postfix()
+ }
+ 
+-- 
+2.43.0
+

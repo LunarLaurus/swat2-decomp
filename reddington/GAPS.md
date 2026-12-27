@@ -75,3 +75,10 @@ gate are marked. Every score in this repository comes from the kit's gate.
 
 The patches apply in order with `git am` on tag v0.95.0 (`go test ./internal/... ./cmd/...` passes). Upstream 0.95.0
 already leaves `fs:[0]` out of a draft; patch 0006 adds the stores of the state and the stack bookkeeping around it.
+
+## draft writes a new expression's calls one by one, so no exception frame comes out
+
+- Gate line, on the calls written out: `0x00419c50 DIFFERENT size differs ... is 64 bytes, declared 98`
+- With patch 0008 the kit gate prints `SAME 98 bytes at 0x00419c50 (resolved 6, masked 0)`.
+- Patch: reddington/patches/0008-draft-new-expressions.patch (draft writes `new`, declares operator new and delete from
+  the unwind funclet; csrc reads and writes `new`).
