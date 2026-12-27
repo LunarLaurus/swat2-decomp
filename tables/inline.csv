@@ -1,4 +1,4 @@
-# reddington-x86gate regress, 2026-12-27 20:19 UTC, 2428 functions: 2428 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 8677 resolved references, 0 masked; 1682 inline functions proved
+# reddington-x86gate regress, 2026-12-27 20:28 UTC, 2452 functions: 2452 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 8761 resolved references, 0 masked; 1686 inline functions proved
 address,size,masked,name,via
 0x005286f0,8,0,.text$x+0,sw_004046a0
 0x005286f8,11,0,.text$x+8,sw_004046a0
@@ -1643,8 +1643,12 @@ address,size,masked,name,via
 0x0053f34a,10,0,.text$x+10,sw_00518b90
 0x0053f360,8,0,.text$x+0,sw_00518c80
 0x0053f368,10,0,.text$x+8,sw_00518c80
+0x0053f660,10,0,.text$x+0,sw_0051b690
+0x0053f66a,10,0,.text$x+10,sw_0051b690
 0x0053f6a0,8,0,.text$x+0,sw_0051b7e0
 0x0053f6a8,10,0,.text$x+8,sw_0051b7e0
+0x0053f6c0,10,0,.text$x+0,sw_0051ba60
+0x0053f6ca,10,0,.text$x+10,sw_0051ba60
 0x0053f960,10,0,.text$x+0,sw_0051ecc0
 0x0053f96a,10,0,.text$x+10,sw_0051ecc0
 0x0053fb80,10,0,.text$x+0,sw_00520bc0

@@ -1,20 +1,31 @@
-// 0x004cbe00 OPEN flags=/O2 size=61
-// OPEN: DIFFERENT size differs: the object's function "?fn_004cbe00@S1@@QAEHXZ" is 48 bytes, declared 61; DISTANCE order=17 size=13 slots=0 regs_local=2 regs_eval=1 bytes=21
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-struct S1 { int fn_004cb060(void); int fn_004cbe00(void); };
-int fn_00527890(void);
-int fn_00527ba8(void);
-
-int S1::fn_004cbe00(void)
+// 0x004cbe00 MATCH flags=/O2 size=61
+struct C00527890
 {
-    int v0;
+    int fn_00527890();
+};
 
-    fn_00527890();
-    fn_00527ba8();
-    fn_00527ba8();
-    v0 = this->fn_004cb060();
-    fn_00527890();
-    fn_00527ba8();
-    return v0;
+struct C00527ba8
+{
+    int fn_00527ba8();
+};
+
+struct C004cb060
+{
+    int fn_004cb060();
+};
+
+
+struct Self004cbe00
+{
+    void fn_004cbe00();
+};
+
+void Self004cbe00::fn_004cbe00()
+{
+    ((C00527890*)((int)this + 184))->fn_00527890();
+    ((C00527ba8*)((int)this + 168))->fn_00527ba8();
+    ((C00527890*)((int)this + 84))->fn_00527890();
+    ((C00527ba8*)((int)this + 112))->fn_00527ba8();
+    ((C00527ba8*)((int)this + 168))->fn_00527ba8();
+    ((C004cb060*)(int)this)->fn_004cb060();
 }
