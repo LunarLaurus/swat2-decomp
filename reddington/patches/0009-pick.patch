@@ -1,4 +1,4 @@
-From 31e02946f412858885d4b2b330e338c1ec8704fb Mon Sep 17 00:00:00 2001
+From 363a7601659a47f8bb4da037782d7a15b43ff228 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 23:22:54 +0000
 Subject: [PATCH] feat: pick keeps the nearest source of each function
@@ -10,11 +10,11 @@ replacing a match or an attempt that is as near.
  cmd/reddington-x86gate/main.go                |   2 +
  cmd/reddington-x86gate/pick.go                | 210 ++++++++++++++++++
  cmd/reddington-x86gate/pick_test.go           |  29 +++
- docs/X86-GATE.md                              |   6 +
+ docs/X86-GATE.md                              |   7 +
  docs/settings.md                              |   1 +
  .../common/.claude/skills/reddington/SKILL.md |   1 +
  internal/settings/catalog_x86gate.go          |   3 +
- 7 files changed, 252 insertions(+)
+ 7 files changed, 253 insertions(+)
  create mode 100644 cmd/reddington-x86gate/pick.go
  create mode 100644 cmd/reddington-x86gate/pick_test.go
 
@@ -33,7 +33,7 @@ index 264073a..d040af1 100644
  		case "open":
 diff --git a/cmd/reddington-x86gate/pick.go b/cmd/reddington-x86gate/pick.go
 new file mode 100644
-index 0000000..dda60a7
+index 0000000..02bb1ad
 --- /dev/null
 +++ b/cmd/reddington-x86gate/pick.go
 @@ -0,0 +1,210 @@
@@ -137,8 +137,8 @@ index 0000000..dda60a7
 +	if err := c.set.Parse(args); err != nil {
 +		return fail(err)
 +	}
-+	if len(*from) == 0 || *out == "" || *c.target == "" || *c.compilerDir == "" || *c.functions != "" {
-+		return fail(fmt.Errorf("needs --target, --compiler-dir, --from and --out, and takes no --functions"))
++	if len(*from) == 0 || *out == "" || *c.target == "" || *c.compilerDir == "" {
++		return fail(fmt.Errorf("needs --target, --compiler-dir, --from and --out"))
 +	}
 +	var all []*candidate
 +	var list strings.Builder
@@ -283,10 +283,10 @@ index 0000000..6a467cb
 +	}
 +}
 diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
-index 03031c5..b47e078 100644
+index 03031c5..733d0b8 100644
 --- a/docs/X86-GATE.md
 +++ b/docs/X86-GATE.md
-@@ -668,3 +668,9 @@ cd OUT && reddington-x86gate regress --target PROGRAM.EXE --functions functions.
+@@ -668,3 +668,10 @@ cd OUT && reddington-x86gate regress --target PROGRAM.EXE --functions functions.
  a call, or the other encoding of a register instruction than the matched functions use) and writes a source for each.
  `OUT/asm.csv` gives the reasons, and why a source could not be written. Count these matches apart from C matches.
  The assembler cannot write 16-bit absolute addresses, so functions that use them are reported and left alone.
@@ -295,7 +295,8 @@ index 03031c5..b47e078 100644
 +
 +`pick` gates every source in the `--from` folders (repeatable; inside the current folder) in one run and writes the
 +nearest one of each function to `--out/sw_<address>.cpp`. It never replaces a `MATCH`, replaces an `OPEN` source only
-+with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right.
++with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right. Run it from a small
++folder that holds the candidates: the gate reads the whole tree under the current folder for every source.
 diff --git a/docs/settings.md b/docs/settings.md
 index 965106f..7dd9b5f 100644
 --- a/docs/settings.md
