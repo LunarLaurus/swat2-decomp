@@ -1,0 +1,43 @@
+# Reddington gaps
+
+Gate: Reddington 0.92.0, `reddington-x86gate` from the kit `cloud-sw-ms-vc-5.0-sp3-r.tar.xz`. Lines quoted from a patched
+gate are marked. Every score in this repository comes from the kit's gate.
+
+## 0x0043f5c0: a member call does not resolve when the class also carries an address
+
+- Gate line: `DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x0043f5ec to "?fn_00527890@fn_0043f5c0@@QAEXXZ", which the symbol map does not hold; DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+- Measured with the name's entry taken out of `.reddington/symbols.toml`.
+- Cause: `--symbols-from-names` leaves a name that spells two addresses unresolved, although in `?fn_A@fn_B@@` the
+  second is only the scope.
+- Patch: reddington/patches/0001-resolve-member-names.patch. Patched gate: `SAME 70 bytes at 0x0043f5c0 (resolved 6, masked 0); resolved 1 self-segment references; 58 data-table bytes checked`
+- Meanwhile: the name is in `.reddington/symbols.toml`.
+
+## 0x00408e80: a virtual table's address cannot come from a name
+
+- Gate line: `DIFFERENT 4 masked bytes exceed the limit of 0; the first masked is the fixup at address 0x00408eba to "??_7vt_00542028@@6B@", which the symbol map does not hold; DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=0 bytes=0`
+- Measured with the class renamed to `vt_00542028`.
+- Cause: the MSVC name rule strips `??_7` and then finds no `fn_` or `g_` token.
+- Patch: reddington/patches/0002-resolve-vtable-names.patch (a class `vt_XXXXXXXX` with one table). Patched gate: `SAME 80 bytes at 0x00408e80 (resolved 6, masked 0); resolved 1 self-segment references; 60 data-table bytes checked`
+- Meanwhile: the table is in `.reddington/symbols.toml`.
+
+## 0x005286f0: draft writes sources for unwind funclets
+
+- Gate line (from `search`): `sw_005286f0 0x005286f0 8 DIFFERENT no equal spelling found; distance 27.0 to 8.8, 645 spellings`
+- Cause: a funclet is emitted as part of its parent function, so no source of its own compiles to it. `draft` drafts
+  them anyway and `search` spends hundreds of spellings on each. About 5,000 of the open functions begin this way.
+- Patch: reddington/patches/0003-draft-skip-funclets.patch.
+- Meanwhile: they are filtered out of the drafts before `search`. They count when the gate proves them with a parent.
+
+## 0x004010e0: draft cannot read a function with an exception frame
+
+- Line from `draft`'s refused.csv: `0x004010e0,244,segment FS`
+- Cause: `draft` does not follow the Visual C++ exception frame. About 1,600 functions are refused this way, and each
+  one matched would also prove its funclets.
+- Patch: none yet.
+
+## `rounds` has no reader for some constructors and destructors
+
+- No gate line: these are shapes for which `rounds` wrote no candidate.
+- `return new T;` where `T`'s inline constructor stores a virtual table (274 functions matched by hand-run templates),
+  and destructors that store a table, free or delete members, destroy members and call the base destructor.
+- Patch: none yet.

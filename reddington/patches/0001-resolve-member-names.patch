@@ -1,0 +1,79 @@
+From 53e2397640fb55538e0d93041fa9c596740c6d8f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 17:08:40 +0000
+Subject: [PATCH 1/2] fix: Resolve a member name by its own address when its
+ class names another
+
+---
+ internal/adapters/x86/family/family.go      | 19 +++++++++++++++++++
+ internal/adapters/x86/family/family_test.go | 13 +++++++++++++
+ 2 files changed, 32 insertions(+)
+
+diff --git a/internal/adapters/x86/family/family.go b/internal/adapters/x86/family/family.go
+index fc4a9e9..0deb795 100644
+--- a/internal/adapters/x86/family/family.go
++++ b/internal/adapters/x86/family/family.go
+@@ -10,6 +10,7 @@ import (
+ 	"fmt"
+ 	"regexp"
+ 	"strconv"
++	"strings"
+ )
+ 
+ // CheckSwitches refuses every switch that allowed does not match, so a switch that names a file, an include path, a macro, an
+@@ -31,6 +32,9 @@ var nameTokenRe = regexp.MustCompile(`(?i)(?:fn|g)_([0-9a-z]*)`)
+ // such as "@fn_0043f799$qv" or "_g_00494af4" but not "xfn_0043f799" or "x__fn_0043f799". A name that spells two different
+ // addresses, or none, gives false.
+ func AddressFromName(name string) (uint32, bool) {
++	if a, ok := memberAddress(name); ok {
++		return a, true
++	}
+ 	var found uint32
+ 	var count int
+ 	for _, m := range nameTokenRe.FindAllStringSubmatchIndex(name, -1) {
+@@ -50,6 +54,21 @@ func AddressFromName(name string) (uint32, bool) {
+ 	return found, count > 0
+ }
+ 
++// memberRe matches a Microsoft C++ name whose own identifier spells an address: ?fn_00401000@Class@@... The names after the
++// first are scopes, so an address in them does not make the name ambiguous. A special name (??1, ??_G) starts with two
++// question marks and is not matched.
++var memberRe = regexp.MustCompile(`^\?(?:fn|g)_([0-9a-fA-F]{8})@`)
++
++func memberAddress(name string) (uint32, bool) {
++	m := memberRe.FindStringSubmatch(name)
++	_, signature, found := strings.Cut(name, "@@")
++	if m == nil || !found || nameTokenRe.MatchString(signature) {
++		return 0, false
++	}
++	a, err := strconv.ParseUint(m[1], 16, 32)
++	return uint32(a), err == nil
++}
++
+ // joinedOnLeft reports whether the token starting at at continues a longer identifier: a letter or digit right before it, or
+ // underscores that themselves follow a letter or digit ("x__fn_..."). Underscores at the start of the name or after a
+ // decoration character ("_g_...", "@S@_g_...") are the compiler's prefix and do not join.
+diff --git a/internal/adapters/x86/family/family_test.go b/internal/adapters/x86/family/family_test.go
+index 3136955..e7f47c7 100644
+--- a/internal/adapters/x86/family/family_test.go
++++ b/internal/adapters/x86/family/family_test.go
+@@ -29,3 +29,16 @@ func TestAddressFromName(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestAMemberNameResolvesToItsOwnAddressNotItsScopes(t *testing.T) {
++	a, ok := AddressFromName("?fn_00401000@fn_00402000@@QAEXXZ")
++	if !ok || a != 0x00401000 {
++		t.Fatalf("got %#x %v", a, ok)
++	}
++}
++
++func TestAnAddressInTheSignatureStillMakesAMemberNameAmbiguous(t *testing.T) {
++	if _, ok := AddressFromName("?fn_00401000@fn_00402000@@QAEXPAUfn_00403000@@@Z"); ok {
++		t.Fatal("a name with another address among its parameters resolved")
++	}
++}
+-- 
+2.43.0
+

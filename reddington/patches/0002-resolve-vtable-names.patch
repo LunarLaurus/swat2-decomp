@@ -1,0 +1,64 @@
+From ecf109fdebcf320324a8aa51d6977430f1bb0809 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 17:09:04 +0000
+Subject: [PATCH 2/2] feat: Resolve a virtual table from a class named after
+ the table
+
+---
+ internal/adapters/x86/family/msvc/msvc.go           |  9 +++++++++
+ internal/adapters/x86/family/msvc/tablename_test.go | 13 +++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 internal/adapters/x86/family/msvc/tablename_test.go
+
+diff --git a/internal/adapters/x86/family/msvc/msvc.go b/internal/adapters/x86/family/msvc/msvc.go
+index f553af7..986343e 100644
+--- a/internal/adapters/x86/family/msvc/msvc.go
++++ b/internal/adapters/x86/family/msvc/msvc.go
+@@ -4,6 +4,7 @@ package msvc
+ 
+ import (
+ 	"regexp"
++	"strconv"
+ 	"strings"
+ 
+ 	"reddington/internal/adapters/x86/coff"
+@@ -47,9 +48,17 @@ func (Family) Parse(raw []byte) (*object.Object, error) { return coff.Parse(raw)
+ // reduced to the single ? an ordinary name starts with: a constructor, destructor, operator new or delete of a class named
+ // after an address is ??0, ??1, ??2 or ??3 (and ??_G, ??_E and the like) followed by the class name.
+ func (Family) AddressFromName(name string) (uint32, bool) {
++	if m := tableRe.FindStringSubmatch(name); m != nil {
++		a, err := strconv.ParseUint(m[1], 16, 32)
++		return uint32(a), err == nil
++	}
+ 	return family.AddressFromName(withoutSpecialPrefix(name))
+ }
+ 
++// tableRe matches the only virtual table of a class named after that table's address: ??_7vt_00403000@@6B@. A class with
++// several bases has one table per base at different addresses, so those names are left to the symbol map.
++var tableRe = regexp.MustCompile(`^\?\?_7vt_([0-9a-fA-F]{8})@@6B@$`)
++
+ // withoutSpecialPrefix turns "??0Name@@..." into "?Name@@...": the two question marks and the one-character code (a digit or
+ // a capital letter, or an underscore and one such character) become one question mark. Any other name is returned as it is.
+ func withoutSpecialPrefix(name string) string {
+diff --git a/internal/adapters/x86/family/msvc/tablename_test.go b/internal/adapters/x86/family/msvc/tablename_test.go
+new file mode 100644
+index 0000000..53ee777
+--- /dev/null
++++ b/internal/adapters/x86/family/msvc/tablename_test.go
+@@ -0,0 +1,13 @@
++package msvc
++
++import "testing"
++
++func TestAVirtualTableNameResolvesByTheClassNamedAfterIt(t *testing.T) {
++	a, ok := Family{}.AddressFromName("??_7vt_00403000@@6B@")
++	if !ok || a != 0x00403000 {
++		t.Fatalf("got %#x %v", a, ok)
++	}
++	if _, ok := (Family{}).AddressFromName("??_7vt_00403000@@6BBase@@@"); ok {
++		t.Fatal("a table of one of several bases resolved to the class's address")
++	}
++}
+-- 
+2.43.0
+

@@ -1,0 +1,77 @@
+From 6ddbcca7c9ebc7eac82bffcaa61efeaa78f76881 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 17:09:26 +0000
+Subject: [PATCH] fix: Do not draft an unwind funclet
+
+---
+ cmd/reddington-x86gate/draft.go        | 18 ++++++++++++++++++
+ cmd/reddington-x86gate/funclet_test.go | 24 ++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 cmd/reddington-x86gate/funclet_test.go
+
+diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
+index 8bd1e8a..1e79260 100644
+--- a/cmd/reddington-x86gate/draft.go
++++ b/cmd/reddington-x86gate/draft.go
+@@ -114,6 +114,10 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+ 			fmt.Fprintf(&refused, "0x%08x,%d,a block of another function\n", r.Address, r.Size)
+ 			continue
+ 		}
++		if code, err := img.ReadAt(r.Address, int(r.Size)); err == nil && readsCallersFrame(code) {
++			fmt.Fprintf(&refused, "0x%08x,%d,an unwind funclet of another function\n", r.Address, r.Size)
++			continue
++		}
+ 		asked++
+ 		files, err := prog.Draft(r.Address)
+ 		if err != nil {
+@@ -262,3 +266,17 @@ func withStructure(files []*csrc.File) []string {
+ 	}
+ 	return out
+ }
++
++// readsCallersFrame reports whether code begins by loading eax or ecx from, or taking the address of, a slot of ebp. Such a
++// function has set up no frame of its own: it is an unwind funclet, which a compiler writes as part of the function it cleans
++// up after, so no source of its own can compile to it.
++func readsCallersFrame(code []byte) bool {
++	if len(code) < 3 || (code[0] != 0x8b && code[0] != 0x8d) {
++		return false
++	}
++	switch code[1] {
++	case 0x45, 0x4d, 0x85, 0x8d: // [ebp+disp8] or [ebp+disp32], into eax or ecx
++		return true
++	}
++	return false
++}
+diff --git a/cmd/reddington-x86gate/funclet_test.go b/cmd/reddington-x86gate/funclet_test.go
+new file mode 100644
+index 0000000..220f0db
+--- /dev/null
++++ b/cmd/reddington-x86gate/funclet_test.go
+@@ -0,0 +1,24 @@
++package main
++
++import "testing"
++
++func TestACleanupFuncletReadsItsCallersFrame(t *testing.T) {
++	for name, code := range map[string][]byte{
++		"mov ecx, [ebp-16]": {0x8b, 0x4d, 0xf0, 0xe9, 0, 0, 0, 0},
++		"lea ecx, [ebp-32]": {0x8d, 0x4d, 0xe0, 0xe9, 0, 0, 0, 0},
++		"mov eax, [ebp-16]": {0x8b, 0x45, 0xf0, 0x50, 0xc3},
++	} {
++		if !readsCallersFrame(code) {
++			t.Errorf("%s is not seen as a funclet", name)
++		}
++	}
++	for name, code := range map[string][]byte{
++		"push ebp":         {0x55, 0x8b, 0xec, 0xc3},
++		"mov eax, [ecx+4]": {0x8b, 0x41, 0x04, 0xc3},
++		"mov eax, [esp+4]": {0x8b, 0x44, 0x24, 0x04, 0xc3},
++	} {
++		if readsCallersFrame(code) {
++			t.Errorf("%s is taken for a funclet", name)
++		}
++	}
++}
+-- 
+2.43.0
+
