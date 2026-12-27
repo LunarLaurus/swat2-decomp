@@ -1,14 +1,14 @@
 // 0x00424a90 OPEN flags=/O2 size=75
-// OPEN: DIFFERENT size differs: the object's function "?fn_00424a90@S2@@QAEXH@Z" is 80 bytes, declared 75 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=14 size=5 slots=0 regs_local=0 regs_eval=1 bytes=39
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// OPEN: DIFFERENT size differs: the object's function "?fn_00424a90@S2@@QAEPAU1@H@Z" is 80 bytes, declared 75 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=13 size=5 slots=0 regs_local=0 regs_eval=1 bytes=39
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int f0; int f4; };
-struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; int f14; void fn_00424a90(int); };
+struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; int f14; S2 *fn_00424a90(int); };
 extern int g_00541bf0;
 extern int g_00541ce4;
 
-void S2::fn_00424a90(int p1)
+S2 *S2::fn_00424a90(int p1)
 {
     int v0;
     int v1;
@@ -32,4 +32,5 @@ void S2::fn_00424a90(int p1)
     }
 L00424ad4:
     ;
+    return this;
 }

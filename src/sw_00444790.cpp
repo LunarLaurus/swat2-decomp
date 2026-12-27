@@ -1,13 +1,13 @@
 // 0x00444790 OPEN flags=/O2 size=88
-// OPEN: DIFFERENT size differs: the object's function "?fn_00444790@S1@@QAEXXZ" is 96 bytes, declared 88 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=11 size=8 slots=0 regs_local=0 regs_eval=0 bytes=46
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT byte 32 (address 0x004447b0) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=41
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
-struct S1 { int unk0[88]; int f160; void fn_00444790(void); };
+struct S1 { int unk0[88]; int f160; S1 *fn_00444790(void); };
 extern int g_00541bc8;
 extern int g_00541be4;
 int fn_005273d0(int);
 
-void S1::fn_00444790(void)
+S1 *S1::fn_00444790(void)
 {
     int v3;
     int v0;
@@ -23,4 +23,5 @@ void S1::fn_00444790(void)
     } while (v3 < 0x1c);
     fn_005273d0(this->f160);
     this->f160 = 0;
+    return this;
 }

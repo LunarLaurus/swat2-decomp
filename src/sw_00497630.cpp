@@ -1,10 +1,10 @@
 // 0x00497630 OPEN flags=/O2 size=504
-// OPEN: DIFFERENT size differs: the object's function "?fn_00497630@S1@@QAEXXZ" is 432 bytes, declared 504; DISTANCE order=23 size=72 slots=0 regs_local=0 regs_eval=0 bytes=282
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00497630@S1@@QAEPAU1@XZ" is 432 bytes, declared 504; DISTANCE order=22 size=72 slots=0 regs_local=0 regs_eval=0 bytes=282
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[113]; int f1e8; int f1ec; int unk1f0[322]; int f6f8; int unk6fc[33]; int f780; int unk784[33]; int f808; int unk80c[33]; int f890; int unk894[33]; int f918; int unk91c[549]; int f11b0; int f11b4; int unk11b8; int f11bc; int unk11c0; int unk11c4; int unk11c8; int f11cc; int fn_00494a70(void); int fn_00494de0(S2 *); void fn_00497630(void); };
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[113]; int f1e8; int f1ec; int unk1f0[322]; int f6f8; int unk6fc[33]; int f780; int unk784[33]; int f808; int unk80c[33]; int f890; int unk894[33]; int f918; int unk91c[549]; int f11b0; int f11b4; int unk11b8; int f11bc; int unk11c0; int unk11c4; int unk11c8; int f11cc; int fn_00494a70(void); int fn_00494de0(S2 *); S1 *fn_00497630(void); };
 struct S2 { int f0; int unk4; };
 struct S3 { int unk0[114]; int f1c8; };
 extern int g_00541dc0;
@@ -19,7 +19,7 @@ int __stdcall fn_00527a3a(int);
 extern "C" __declspec(dllimport) int __stdcall LockWindowUpdate(int);
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void S1::fn_00497630(void)
+S1 *S1::fn_00497630(void)
 {
     S2 loc8;
 
@@ -58,4 +58,5 @@ void S1::fn_00497630(void)
     this->f11b0 = -1;
     this->f11b4 = -1;
     LockWindowUpdate(0);
+    return this;
 }

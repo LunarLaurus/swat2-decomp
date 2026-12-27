@@ -1,15 +1,15 @@
 // 0x005078e0 OPEN flags=/O2 size=1144
-// OPEN: DIFFERENT size differs: the object's function "?fn_005078e0@S2@@QAEXPAUS3@@@Z" is 1152 bytes, declared 1144 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=105 size=8 slots=0 regs_local=3 regs_eval=0 bytes=690
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_005078e0@S2@@QAEPAU1@PAUS3@@@Z" is 1152 bytes, declared 1144 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=103 size=8 slots=0 regs_local=1 regs_eval=0 bytes=703
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; };
-struct S2 { int unk0[154]; int f268; int f26c; int f270; int f274; int f278; int f27c; int f280; int f284; int f288; int f28c; int f290; int f294; int unk298; int f29c; int f2a0; int f2a4; int f2a8; int f2ac; int f2b0; int f2b4; int f2b8; int f2bc; int f2c0; int f2c4; void fn_005078e0(S3 *); };
+struct S2 { int unk0[154]; int f268; int f26c; int f270; int f274; int f278; int f27c; int f280; int f284; int f288; int f28c; int f290; int f294; int unk298; int f29c; int f2a0; int f2a4; int f2a8; int f2ac; int f2b0; int f2b4; int f2b8; int f2bc; int f2c0; int f2c4; S2 *fn_005078e0(S3 *); };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; int unk18; int unk1c; int unk20; S1 *f24; int f28; int fn_004b7320(int); int fn_004b7350(int); };
 int __stdcall fn_00527854(int);
 
-void S2::fn_005078e0(S3 *p1)
+S2 *S2::fn_005078e0(S3 *p1)
 {
     S1 *v0;
     int v1;
@@ -86,7 +86,7 @@ void S2::fn_005078e0(S3 *p1)
         p1->fn_004b7320(this->f2bc);
         p1->fn_004b7320(this->f2c0);
         p1->fn_004b7320(this->f2c4);
-        return;
+        return this;
     }
     p1->fn_004b7350((int)this + 0x268);
     p1->fn_004b7350((int)this + 0x26c);
@@ -229,4 +229,5 @@ void S2::fn_005078e0(S3 *p1)
     }
     this->f2c4 = p1->f24->f0;
     p1->f24 = (S1 *)((int)p1->f24 + 4);
+    return this;
 }

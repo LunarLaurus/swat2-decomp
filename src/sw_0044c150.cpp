@@ -1,5 +1,5 @@
 // 0x0044c150 OPEN flags=/O2 size=106
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044c150@S1@@QAEXXZ" is 96 bytes, declared 106; DISTANCE order=19 size=10 slots=0 regs_local=11 regs_eval=2 bytes=67
+// OPEN: DIFFERENT size differs: the object's function "?fn_0044c150@S1@@QAEPAU1@XZ" is 112 bytes, declared 106 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=19 size=6 slots=0 regs_local=13 regs_eval=0 bytes=70
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -10,7 +10,7 @@ class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int unk0[30]; S5 *f78; void fn_0044c150(void); };
+struct S1 { int unk0[30]; S5 *f78; S1 *fn_0044c150(void); };
 struct S2 { int unk0[130]; S3 *f208; };
 struct S3 { S3 *f0; int unk4; S4 *f8; };
 struct S4 { int fn_005226c0(int, int); };
@@ -20,7 +20,7 @@ extern int g_00541d98;
 extern S2 *g_005d2fa0;
 int fn_005278b4(void);
 
-void S1::fn_0044c150(void)
+S1 *S1::fn_0044c150(void)
 {
     S2 *v0;
     S3 *v1;
@@ -44,4 +44,5 @@ void S1::fn_0044c150(void)
         }
     }
     fn_005278b4();
+    return this;
 }

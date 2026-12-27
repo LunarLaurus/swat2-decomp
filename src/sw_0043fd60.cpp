@@ -1,5 +1,5 @@
 // 0x0043fd60 OPEN flags=/O2 size=159
-// OPEN: DIFFERENT size differs: the object's function "?fn_0043fd60@S4@@QAEXH@Z" is 144 bytes, declared 159; DISTANCE order=25 size=15 slots=0 regs_local=0 regs_eval=7 bytes=92
+// OPEN: DIFFERENT size differs: the object's function "?fn_0043fd60@S4@@QAEPAU1@H@Z" is 144 bytes, declared 159; DISTANCE order=24 size=15 slots=0 regs_local=0 regs_eval=7 bytes=94
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -12,7 +12,7 @@ class __declspec(dllimport) CGraphicalObject { public: void ChangeDirection(int)
 struct S1 { int f0; int f4; };
 struct S2 { int f0; int f4; };
 struct S3 { int f0; int f4; };
-struct S4 { int unk0[87]; int f15c; int unk160[28]; int f1d0; void fn_0043fd60(int); };
+struct S4 { int unk0[87]; int f15c; int unk160[28]; int f1d0; S4 *fn_0043fd60(int); };
 struct S5 { int f0; int unk4; };
 struct S6 { int f0; int unk4; };
 extern int g_00541b48;
@@ -20,7 +20,7 @@ extern int g_00541bf0;
 extern int g_00541c14;
 extern int g_00541c18;
 
-void S4::fn_0043fd60(int p1)
+S4 *S4::fn_0043fd60(int p1)
 {
     int v0;
     S1 *v1;
@@ -40,4 +40,5 @@ void S4::fn_0043fd60(int p1)
     v4 = ((int (*)(int))g_00541c18)(((int (*)(int, int))g_00541c14)(v3->f0, v3->f4));
     ((class CGraphicalObject *)this)->ChangeDirection(v4);
     ((class CGraphicalObject *)this)->ChangeLoop(v4);
+    return this;
 }

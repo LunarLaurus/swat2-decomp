@@ -1,5 +1,5 @@
 // 0x0050ac50 OPEN flags=/O2 size=311
-// OPEN: DIFFERENT size differs: the object's function "?fn_0050ac50@S1@@QAEXH@Z" is 304 bytes, declared 311; DISTANCE order=43 size=7 slots=0 regs_local=28 regs_eval=1 bytes=222
+// OPEN: DIFFERENT size differs: the object's function "?fn_0050ac50@S1@@QAEPAU1@H@Z" is 304 bytes, declared 311; DISTANCE order=42 size=7 slots=0 regs_local=28 regs_eval=1 bytes=221
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -16,7 +16,7 @@ class __declspec(dllimport) CAtomServer { public: class CPtrList * GetGraphObjLi
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 class __declspec(dllimport) CSprite { public: int IsVisible(void); };
-struct S1 { int unk0[270]; int f438; int unk43c[33]; int f4c0; int unk4c4; int f4c8; int fn_005084e0(void); int fn_00508670(void); void fn_0050ac50(int); };
+struct S1 { int unk0[270]; int f438; int unk43c[33]; int f4c0; int unk4c4; int f4c8; int fn_005084e0(void); int fn_00508670(void); S1 *fn_0050ac50(int); };
 struct S2 { int unk0[249]; int f3e4; int f3e8; int fn_00507310(short); };
 struct S3 { int unk0; int f4; int f8; };
 struct S4 { int unk0; S5 *f4; };
@@ -26,7 +26,7 @@ extern int g_00541d98;
 extern S2 *g_005d2fa0;
 int __stdcall fn_00527638(S6 *);
 
-void S1::fn_0050ac50(int p1)
+S1 *S1::fn_0050ac50(int p1)
 {
     S2 *v1;
     int v2;
@@ -110,4 +110,5 @@ L0050ad70:
     v17->f438 = p1;
 L0050ad7e:
     ;
+    return this;
 }

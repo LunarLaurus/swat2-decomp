@@ -1,6 +1,6 @@
 // 0x004e2dd0 OPEN flags=/O2 size=847
-// OPEN: DIFFERENT size differs: the object's function "?fn_004e2dd0@S3@@QAEXH@Z" is 736 bytes, declared 847; DISTANCE order=131 size=111 slots=0 regs_local=0 regs_eval=31 bytes=482
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_004e2dd0@S3@@QAEPAU1@H@Z" is 736 bytes, declared 847; DISTANCE order=130 size=111 slots=0 regs_local=0 regs_eval=31 bytes=481
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -18,7 +18,7 @@ typedef struct S14 S14;
 typedef struct S15 S15;
 struct S1 { int fn_00483180(int); };
 struct S2 { int fn_0048d030(int, int, int, int); };
-struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[43]; S7 *fd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; S8 *fe8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; S9 *f100; int unk104; int unk108; int unk10c; int unk110; int unk114; S10 *f118; int unk11c[17]; S11 *f160; int unk164[11]; S12 *f190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; S13 *f1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; S14 *f1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; S4 *f1d8; int unk1dc[406]; int f834; int fn_004dc7f0(void); int fn_004dd380(void); void fn_004e2dd0(int); };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[43]; S7 *fd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; S8 *fe8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; S9 *f100; int unk104; int unk108; int unk10c; int unk110; int unk114; S10 *f118; int unk11c[17]; S11 *f160; int unk164[11]; S12 *f190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; S13 *f1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; S14 *f1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; S4 *f1d8; int unk1dc[406]; int f834; int fn_004dc7f0(void); int fn_004dd380(void); S3 *fn_004e2dd0(int); };
 struct S4 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; };
 struct S5 { int unk0[114]; int f1c8; };
 struct S6 { S15 *f0; };
@@ -37,7 +37,7 @@ extern S5 *g_005d2fa0;
 S6 *fn_00527a64(void);
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
 
-void S3::fn_004e2dd0(int p1)
+S3 *S3::fn_004e2dd0(int p1)
 {
     S1 *v0;
     S1 *v1;
@@ -110,4 +110,5 @@ L004e30ff:
     this->fn_004dd380();
     this->fn_004dc7f0();
     InvalidateRect(this->f20, 0, 1);
+    return this;
 }

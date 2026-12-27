@@ -1,5 +1,5 @@
 // 0x0044c7f0 OPEN flags=/O2 size=411
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044c7f0@S4@@QAEXHHH@Z" is 368 bytes, declared 411; DISTANCE order=71 size=43 slots=0 regs_local=20 regs_eval=15 bytes=284
+// OPEN: DIFFERENT size differs: the object's function "?fn_0044c7f0@S4@@QAEPAU1@HHH@Z" is 384 bytes, declared 411; DISTANCE order=59 size=27 slots=0 regs_local=20 regs_eval=15 bytes=296
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -10,7 +10,7 @@ typedef struct S6 S6;
 struct S1 { int unk0; S6 *f4; };
 struct S2 { int unk0[16]; int f40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int f5c; };
 struct S3 { int unk0[16]; int f40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int f5c; };
-struct S4 { void fn_0044c7f0(int, int, int); int fn_0044cf60(int, int, int, int); };
+struct S4 { S4 *fn_0044c7f0(int, int, int); int fn_0044cf60(int, int, int, int); };
 struct S5 { int unk0[132]; int f210; int fn_005086e0(void); };
 struct S6 { S6 *f0; int unk4; int f8; };
 extern int g_00541d94;
@@ -19,7 +19,7 @@ extern int g_00583fb0;
 extern S5 *g_005d2fa0;
 int __stdcall fn_0052760e(int);
 
-void S4::fn_0044c7f0(int p1, int p2, int p3)
+S4 *S4::fn_0044c7f0(int p1, int p2, int p3)
 {
     S4 *v0;
     int v1;
@@ -41,7 +41,7 @@ void S4::fn_0044c7f0(int p1, int p2, int p3)
 
     v0 = this;
     if (p1 == 0) {
-        return;
+        return this;
     }
     v1 = g_005d2fa0->fn_005086e0();
     v2 = p1;
@@ -49,7 +49,7 @@ void S4::fn_0044c7f0(int p1, int p2, int p3)
     if (v1 != 0) {
         goto L0044c82e;
     }
-    return;
+    return this;
 L0044c82e:
     v3 = this->fn_0044cf60(v1, v2, p2, p3);
     v4 = ((int (__stdcall *)(int, int))g_00541d98)(0, 0);
@@ -97,7 +97,7 @@ L0044c90f:
                 }
                 v8 = v10;
             }
-            return;
+            return this;
         }
     }
 L0044c921:
@@ -127,4 +127,5 @@ L0044c979:
     }
 L0044c97d:
     ;
+    return this;
 }

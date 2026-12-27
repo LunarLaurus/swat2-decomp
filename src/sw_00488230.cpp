@@ -1,8 +1,8 @@
 // 0x00488230 OPEN flags=/O2 size=216
-// OPEN: DIFFERENT size differs: the object's function "?fn_00488230@S1@@QAEXHH@Z" is 208 bytes, declared 216; DISTANCE order=19 size=8 slots=0 regs_local=10 regs_eval=1 bytes=87
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00488230@S1@@QAEPAU1@HH@Z" is 208 bytes, declared 216; DISTANCE order=18 size=8 slots=0 regs_local=11 regs_eval=1 bytes=88
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[120]; unsigned char f204; char unk205; short unk206; int unk208[9]; int f22c; int f230; int fn_00487670(void); void fn_00488230(int, int); };
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[120]; unsigned char f204; char unk205; short unk206; int unk208[9]; int f22c; int f230; int fn_00487670(void); S1 *fn_00488230(int, int); };
 extern int g_00541298;
 extern int g_0054129c;
 extern int g_00541c40;
@@ -14,7 +14,7 @@ int fn_00527830(void);
 int __stdcall fn_0052784e(int, int, int, int, int, int);
 extern "C" __declspec(dllimport) int __stdcall IsZoomed(int);
 
-void S1::fn_00488230(int p1, int p2)
+S1 *S1::fn_00488230(int p1, int p2)
 {
     int v0;
     int v1;
@@ -57,4 +57,5 @@ L004882fb:
     this->fn_00487670();
 L00488302:
     ;
+    return this;
 }

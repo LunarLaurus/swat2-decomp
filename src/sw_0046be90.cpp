@@ -1,6 +1,6 @@
 // 0x0046be90 OPEN flags=/O2 size=749
-// OPEN: DIFFERENT size differs: the object's function "?fn_0046be90@S7@@QAEXH@Z" is 688 bytes, declared 749; DISTANCE order=84 size=61 slots=0 regs_local=38 regs_eval=5 bytes=513
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0046be90@S7@@QAEPAU1@H@Z" is 688 bytes, declared 749; DISTANCE order=83 size=61 slots=0 regs_local=38 regs_eval=5 bytes=513
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -23,7 +23,7 @@ struct S3 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(voi
 struct S4 { int unk0[73]; int f124; int unk128[46]; int f1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; S8 *f1f4; int fn_00486700(void); int fn_004867c0(void); };
 struct S5 { int fn_00406d10(int); };
 struct S6 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-struct S7 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; S8 *f44; S8 *f48; int unk4c; int unk50; int unk54; int unk58; S8 *f5c; int unk60; S8 *f64; int unk68[148]; S8 *f2b8; S8 *f2bc; int unk2c0[9]; int f2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; S8 *f2fc; int unk300; S8 *f304; void fn_0046be90(int); };
+struct S7 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; S8 *f44; S8 *f48; int unk4c; int unk50; int unk54; int unk58; S8 *f5c; int unk60; S8 *f64; int unk68[148]; S8 *f2b8; S8 *f2bc; int unk2c0[9]; int f2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; S8 *f2fc; int unk300; S8 *f304; S7 *fn_0046be90(int); };
 struct S8 { virtual void vf0(void); virtual int vf1(int); int fn_00407a90(void); int fn_00408110(void); };
 struct S9 { int unk0[23]; int f5c; };
 struct S10 { int f0; int unk4; int unk8; int unkc; };
@@ -57,7 +57,7 @@ extern "C" __declspec(dllimport) int __stdcall GetStockObject(int, S8 *, int, in
 extern "C" __declspec(dllimport) int __stdcall KillTimer(int, int);
 extern "C" __declspec(dllimport) int __stdcall LoadCursorA(int, int, int);
 
-void S7::fn_0046be90(int p1)
+S7 *S7::fn_0046be90(int p1)
 {
     S8 *v0;
     S8 *v1;
@@ -228,7 +228,7 @@ L0046c05f:
 L0046c061:
     switch (p1) {
     case 3:
-        goto L0046c07a;
+        break;
     case 2:
         goto L0046c121;
     case 1:
@@ -237,7 +237,6 @@ L0046c061:
         v18 = 0;
         goto L0046c156;
     }
-L0046c07a:
     ((S5 *)&g_005d2090)->fn_00406d10(1);
     if (!fn_00527a64()) {
         goto L0046c09d;
@@ -284,4 +283,5 @@ L0046c14f:
 L0046c156:
     ((int (*)(void))fn_00527a34(GetParent(this->f20))->f0->f60)();
     v13->f1f4 = v18;
+    return this;
 }

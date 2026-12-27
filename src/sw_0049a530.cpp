@@ -1,5 +1,5 @@
 // 0x0049a530 OPEN flags=/O2 size=599
-// OPEN: DIFFERENT size differs: the object's function "?fn_0049a530@S4@@QAEXXZ" is 592 bytes, declared 599; DISTANCE order=73 size=7 slots=0 regs_local=24 regs_eval=8 bytes=441
+// OPEN: DIFFERENT size differs: the object's function "?fn_0049a530@S4@@QAEPAU1@XZ" is 592 bytes, declared 599; DISTANCE order=72 size=7 slots=0 regs_local=25 regs_eval=9 bytes=441
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -10,7 +10,7 @@ typedef struct S6 S6;
 struct S1 { int fn_0047e970(void); };
 struct S2 { int unk0; S2 *f4; };
 struct S3 { int fn_00448120(int, int, S5 *, S4 *, int); };
-struct S4 { int unk0[122]; int f1e8; int f1ec; int unk1f0[718]; int fd28; int unkd2c[19]; int fd78; int unkd7c[155]; int ffe8; int unkfec[68]; int f10fc; void fn_0049a530(void); int fn_0049a790(void); };
+struct S4 { int unk0[122]; int f1e8; int f1ec; int unk1f0[718]; int fd28; int unkd2c[19]; int fd78; int unkd7c[155]; int ffe8; int unkfec[68]; int f10fc; S4 *fn_0049a530(void); int fn_0049a790(void); };
 struct S5 { int f0; int f4; int f8; int fc; };
 struct S6 { int unk0[114]; int f1c8; };
 extern int g_00541e20;
@@ -26,7 +26,7 @@ int __stdcall fn_00527f5c(int, int, S5 *, S4 *, int);
 int __stdcall fn_00527f62(int, S5 *, S4 *, int);
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(int, int, S2 *, int);
 
-void S4::fn_0049a530(void)
+S4 *S4::fn_0049a530(void)
 {
     int v0;
     S1 *v1;
@@ -121,4 +121,5 @@ void S4::fn_0049a530(void)
     SendMessageA(this->f10fc, 0x30, v3, 0);
     fn_00527a3a(0);
     this->fn_0049a790();
+    return this;
 }

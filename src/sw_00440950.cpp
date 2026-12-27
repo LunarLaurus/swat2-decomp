@@ -1,5 +1,5 @@
 // 0x00440950 OPEN flags=/O2 size=452
-// OPEN: DIFFERENT size differs: the object's function "?fn_00440950@S1@@QAEXXZ" is 464 bytes, declared 452 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=116 size=12 slots=0 regs_local=12 regs_eval=2 bytes=236
+// OPEN: DIFFERENT size differs: the object's function "?fn_00440950@S1@@QAEPAU1@XZ" is 464 bytes, declared 452 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=114 size=12 slots=0 regs_local=13 regs_eval=2 bytes=269
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -10,7 +10,7 @@ class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, unsigned char); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual int vf9(void); S2 *f4; int unk8; int unkc; int unk10; int unk14; S5 *f18; int f1c; void fn_00440950(void); int fn_005163b0(void); };
+struct S1 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual int vf9(void); S2 *f4; int unk8; int unkc; int unk10; int unk14; S5 *f18; int f1c; S1 *fn_00440950(void); int fn_005163b0(void); };
 struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual void vf13(void); virtual void vf14(void); virtual void vf15(void); virtual void vf16(void); virtual void vf17(void); virtual void vf18(void); virtual void vf19(void); virtual void vf20(void); virtual void vf21(void); virtual void vf22(void); virtual void vf23(void); virtual void vf24(void); virtual void vf25(void); virtual void vf26(void); virtual void vf27(void); virtual int vf28(int); int unk4[34]; S2 *f8c; int unk90[49]; int f154; int fn_00525520(S2 *); int fn_00525570(void); int fn_005255f0(void); int fn_00525670(void); };
 struct S3 { int unk0[275]; S2 *f44c; };
 struct S4 { int fn_00512a40(int, int, int, int, int, int); };
@@ -22,7 +22,7 @@ extern S3 *g_005d2fa0;
 extern S4 *g_005d2fe0;
 extern "C" __declspec(dllimport) int rand(void);
 
-void S1::fn_00440950(void)
+S1 *S1::fn_00440950(void)
 {
     int v0;
     S2 *v1;
@@ -46,7 +46,7 @@ void S1::fn_00440950(void)
     if (v1->f154) {
         v1->fn_005255f0();
         this->fn_005163b0();
-        return;
+        return this;
     }
     this->f1c = this->f18->f20;
     if (!this->f1c) {
@@ -56,7 +56,7 @@ void S1::fn_00440950(void)
         goto L004409bb;
     }
     this->fn_005163b0();
-    return;
+    return this;
 L004409bb:
     v2 = this->f4;
     if (v2 == g_005d2fa0->f44c) {
@@ -155,4 +155,5 @@ L00440ab0:
     ((class CDataObject *)v0)->SetProperty(1, (unsigned char)v7);
 L00440abb:
     this->vf9();
+    return this;
 }

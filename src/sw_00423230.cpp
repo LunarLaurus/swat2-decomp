@@ -1,13 +1,13 @@
 // 0x00423230 OPEN flags=/O2 size=351
-// OPEN: DIFFERENT size differs: the object's function "?fn_00423230@S2@@QAEXH@Z" is 304 bytes, declared 351; DISTANCE order=49 size=47 slots=6 regs_local=18 regs_eval=8 bytes=243
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00423230@S2@@QAEPAU1@H@Z" is 304 bytes, declared 351; DISTANCE order=48 size=47 slots=6 regs_local=18 regs_eval=8 bytes=243
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 struct S1 { int unk0[19]; int f4c; int f50; int unk54; int unk58; int f5c; };
-struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int f24; void fn_00423230(int); };
+struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int f24; S2 *fn_00423230(int); };
 struct S3 { int unk0[87]; S4 *f15c; };
 struct S4 { int unk0[213]; S5 *f354; };
 struct S5 { int fn_00446c90(int); };
@@ -21,7 +21,7 @@ extern S3 *g_005d2fa0;
 int fn_00406250(int, int);
 int __stdcall fn_00527620(int, int);
 
-void S2::fn_00423230(int p1)
+S2 *S2::fn_00423230(int p1)
 {
     int v0;
     int v1;
@@ -147,5 +147,5 @@ L00423374:
     v8->f5c = 0;
     ((int (__stdcall *)(int, int))g_00541d9c)(0x32, 0);
 L00423387:
-    return;
+    return this;
 }

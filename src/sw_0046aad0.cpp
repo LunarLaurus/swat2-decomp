@@ -1,5 +1,5 @@
 // 0x0046aad0 OPEN flags=/O2 size=299
-// OPEN: DIFFERENT size differs: the object's function "?fn_0046aad0@S1@@QAEXXZ" is 304 bytes, declared 299 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=20 size=5 slots=0 regs_local=10 regs_eval=0 bytes=144
+// OPEN: DIFFERENT size differs: the object's function "?fn_0046aad0@S1@@QAEPAU1@XZ" is 304 bytes, declared 299 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=16 size=5 slots=0 regs_local=10 regs_eval=0 bytes=143
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -8,7 +8,7 @@ typedef struct S4 S4;
 typedef struct S5 S5;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); char * GetStrProperty(int, int); void SetProperty(int, unsigned char); };
-struct S1 { int unk0[25]; S2 *f64; int unk68[15]; S4 *fa4; int fn_0046a910(int); void fn_0046aad0(void); };
+struct S1 { int unk0[25]; S2 *f64; int unk68[15]; S4 *fa4; int fn_0046a910(int); S1 *fn_0046aad0(void); };
 struct S2 { int unk0; int unk4; char unk8; unsigned char f9; short unka; int unkc; unsigned char f10; char unk11; short unk12; short unk14; char unk16; unsigned char f17; int unk18; short unk1c; unsigned char f1e; char unk1f; unsigned char f20; unsigned char f21; short unk22; char unk24; unsigned char f25; };
 struct S3 { S3 *f0; int unk4; int f8; };
 struct S4 { int unk0[53]; int fd4; };
@@ -18,7 +18,7 @@ extern int g_00541d9c;
 extern int g_0057ac3c;
 extern S5 *g_005d2fa0;
 
-void S1::fn_0046aad0(void)
+S1 *S1::fn_0046aad0(void)
 {
     S1 *v0;
     S2 *v1;
@@ -115,5 +115,5 @@ L0046abeb:
         goto L0046ab5c;
     }
 L0046abf3:
-    return;
+    return this;
 }

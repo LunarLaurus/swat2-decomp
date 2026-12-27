@@ -1,5 +1,5 @@
 // 0x004ba9f0 OPEN flags=/O2 size=716
-// OPEN: DIFFERENT size differs: the object's function "?fn_004ba9f0@S2@@QAEXHHH@Z" is 704 bytes, declared 716; DISTANCE order=84 size=12 slots=0 regs_local=0 regs_eval=6 bytes=454
+// OPEN: DIFFERENT size differs: the object's function "?fn_004ba9f0@S2@@QAEPAU1@HHH@Z" is 704 bytes, declared 716; DISTANCE order=83 size=12 slots=0 regs_local=0 regs_eval=6 bytes=454
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -8,7 +8,7 @@ typedef struct S4 S4;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: char * GetStrProperty(int, int); unsigned short GetWordProperty(int, int); void SetProperty(int, const char *); void SetProperty(int, unsigned short); };
 struct S1 { int unk0; int unk4; int f8; };
-struct S2 { int unk0[254]; S3 *f3f8; int f3fc; int unk400; S3 *f404; int f408; int unk40c; S3 *f410; int f414; int unk418; S3 *f41c; int f420; void fn_004ba9f0(int, int, int); };
+struct S2 { int unk0[254]; S3 *f3f8; int f3fc; int unk400; S3 *f404; int f408; int unk40c; S3 *f410; int f414; int unk418; S3 *f41c; int f420; S2 *fn_004ba9f0(int, int, int); };
 struct S3 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
 struct S4 { int unk0[244]; int f3d0; S3 *fn_00507340(int); };
 extern int g_00591770;
@@ -19,7 +19,7 @@ extern S4 *g_005d2fa0;
 int __stdcall fn_005277d6(int);
 int __stdcall fn_0052799e(int, int);
 
-void S2::fn_004ba9f0(int p1, int p2, int p3)
+S2 *S2::fn_004ba9f0(int p1, int p2, int p3)
 {
     S3 *v0;
 
@@ -89,4 +89,5 @@ L004babfe:
     this->f41c = v0;
 L004bac8c:
     fn_0052799e(((S1 *)((int *)g_005d2fa0->f3d0)[p3])->f8, p1);
+    return this;
 }

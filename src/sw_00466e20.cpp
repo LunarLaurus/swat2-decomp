@@ -1,5 +1,5 @@
 // 0x00466e20 OPEN flags=/O2 size=190
-// OPEN: DIFFERENT size differs: the object's function "?fn_00466e20@S1@@QAEXHH@Z" is 128 bytes, declared 190; DISTANCE order=39 size=62 slots=0 regs_local=10 regs_eval=0 bytes=106
+// OPEN: DIFFERENT size differs: the object's function "?fn_00466e20@S1@@QAEPAU1@HH@Z" is 144 bytes, declared 190; DISTANCE order=34 size=46 slots=0 regs_local=13 regs_eval=2 bytes=126
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -8,7 +8,7 @@ typedef struct S4 S4;
 typedef struct S5 S5;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
-struct S1 { int unk0[192]; S2 *f300; void fn_00466e20(int, int); };
+struct S1 { int unk0[192]; S2 *f300; S1 *fn_00466e20(int, int); };
 struct S2 { int unk0[200]; S3 *f320; S4 *f324; };
 struct S3 { int unk0; int unk4; int unk8; int fc; };
 struct S4 { int unk0; S5 *f4; };
@@ -17,7 +17,7 @@ extern int g_00541d98;
 int __stdcall fn_00527638(int);
 int __stdcall fn_0052764a(int, int);
 
-void S1::fn_00466e20(int p1, int p2)
+S1 *S1::fn_00466e20(int p1, int p2)
 {
     S2 *v0;
     S1 *v1;
@@ -41,7 +41,7 @@ void S1::fn_00466e20(int p1, int p2)
         v4 = 0;
         v5 = v3->f4;
         if (!v5) {
-            return;
+            return this;
         }
         for (;;) {
             v7 = v5->f0;
@@ -63,8 +63,9 @@ L00466ebd:
             }
             v5 = v7;
         }
-        return;
+        return this;
     }
 L00466ecf:
     ;
+    return this;
 }

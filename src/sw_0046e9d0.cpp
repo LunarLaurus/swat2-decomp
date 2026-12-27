@@ -1,18 +1,18 @@
 // 0x0046e9d0 OPEN flags=/O2 size=250
-// OPEN: DIFFERENT byte 4 (address 0x0046e9d4) differs; DISTANCE order=29 size=0 slots=0 regs_local=6 regs_eval=12 bytes=185
+// OPEN: DIFFERENT size differs: the object's function "?fn_0046e9d0@S3@@QAEPAU1@PAUS2@@H@Z" is 256 bytes, declared 250 (if the 6 extra bytes are the file's own static init and exit code, declare behind=6 on the header line); DISTANCE order=28 size=6 slots=0 regs_local=6 regs_eval=12 bytes=195
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; };
 struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-struct S3 { int unk0[35]; int f8c; void fn_0046e9d0(S2 *, int); };
+struct S3 { int unk0[35]; int f8c; S3 *fn_0046e9d0(S2 *, int); };
 extern int g_00541e20;
 extern int g_0057ada8;
 extern int g_0057b648;
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(int, int, int, int);
 
-void S3::fn_0046e9d0(S2 *p1, int p2)
+S3 *S3::fn_0046e9d0(S2 *p1, int p2)
 {
     int v0;
     int v1;
@@ -105,5 +105,5 @@ L0046eaae:
     v17 = v13;
 L0046eab2:
     SendMessageA(v16->f20, 0x14e, v17, 0);
-    return;
+    return this;
 }

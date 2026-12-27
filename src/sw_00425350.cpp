@@ -1,5 +1,5 @@
 // 0x00425350 OPEN flags=/O2 size=193
-// OPEN: DIFFERENT size differs: the object's function "?fn_00425350@S3@@QAEXXZ" is 208 bytes, declared 193 (if the 15 extra bytes are the file's own static init and exit code, declare behind=15 on the header line); DISTANCE order=25 size=15 slots=0 regs_local=0 regs_eval=26 bytes=156
+// OPEN: DIFFERENT size differs: the object's function "?fn_00425350@S3@@QAEPAU1@XZ" is 208 bytes, declared 193 (if the 15 extra bytes are the file's own static init and exit code, declare behind=15 on the header line); DISTANCE order=24 size=15 slots=0 regs_local=0 regs_eval=26 bytes=156
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -11,46 +11,37 @@ struct tagPOINT;
 class __declspec(dllimport) CSprite { public: void GetPosition(struct tagPOINT *); };
 struct S1 { int f0; int f4; int unk8[11]; };
 struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual void vf13(void); virtual void vf14(void); virtual void vf15(void); virtual char vf16(S1 *, int, int); };
-struct S3 { int unk0; int unk4; int f8; int unkc[14]; int f44; int f48; int unk4c[13]; int f80; int f84; S5 *f88; void fn_00425350(void); };
+struct S3 { int unk0; int unk4; int f8; int unkc[14]; int f44; int f48; int unk4c[13]; int f80; int f84; S5 *f88; S3 *fn_00425350(void); };
 struct S4 { int f0; int unk4; };
 struct S5 { int unk0[16]; int f40; };
 extern int g_00541ce4;
 extern int g_00541ce8;
 
-void S3::fn_00425350(void)
+S3 *S3::fn_00425350(void)
 {
     int v0;
     int v1;
     S4 loc60;
     S1 loc52;
 
-L00425350:
     ((class CSprite *)this->f8)->GetPosition((struct tagPOINT *)&loc60);
     v0 = g_00541ce8;
     ((int (*)(int, int, int, int, S1 *))v0)((int)this + 0xbc, (int)&loc60, 0x10, 0x10, &loc52);
-    if (!((char (__stdcall *)(S1 *, int, int))this->f88->f40)(&loc52, 0, 0)) {
-        goto L004253d2;
+    if (((char (__stdcall *)(S1 *, int, int))this->f88->f40)(&loc52, 0, 0)) {
+        v1 = g_00541ce4;
+        do {
+            if (!((int (*)(S1 *))v1)(&loc52)) {
+                break;
+            }
+        } while (((S2 *)((int)this + 0x88))->vf16(&loc52, 0, 0) != 0);
     }
-L004253aa:
-    v1 = g_00541ce4;
-L004253b0:
-    if (!((int (*)(S1 *))v1)(&loc52)) {
-        goto L004253d2;
+    if (loc52.f0 == this->f44) {
+        if (loc52.f4 == this->f48) {
+            goto L00425409;
+        }
     }
-L004253be:
-    if (((S2 *)((int)this + 0x88))->vf16(&loc52, 0, 0) != 0) {
-        goto L004253b0;
-    }
-L004253d2:
-    if (loc52.f0 != this->f44) {
-        goto L004253e8;
-    }
-L004253dd:
-    if (loc52.f4 == this->f48) {
-        goto L00425409;
-    }
-L004253e8:
     ((int (*)(int, S1 *, int, int, int))v0)((int)&loc60, &loc52, this->f80, this->f84, (int)this + 0x34);
 L00425409:
-    return;
+    ;
+    return this;
 }

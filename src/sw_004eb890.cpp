@@ -1,5 +1,5 @@
 // 0x004eb890 OPEN flags=/O2 size=253
-// OPEN: DIFFERENT size differs: the object's function "?fn_004eb890@S2@@QAEXXZ" is 256 bytes, declared 253 (if the 3 extra bytes are the file's own static init and exit code, declare behind=3 on the header line); DISTANCE order=34 size=3 slots=0 regs_local=4 regs_eval=11 bytes=137
+// OPEN: DIFFERENT size differs: the object's function "?fn_004eb890@S2@@QAEPAU1@XZ" is 256 bytes, declared 253 (if the 3 extra bytes are the file's own static init and exit code, declare behind=3 on the header line); DISTANCE order=32 size=3 slots=0 regs_local=4 regs_eval=11 bytes=138
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -9,7 +9,7 @@ typedef struct S5 S5;
 typedef struct S6 S6;
 typedef struct S7 S7;
 struct S1 { int unk0[17]; int f44; int fn_005219a0(int, int); };
-struct S2 { int unk0; int f4; int unk8; S3 *fc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; S4 *f30; void fn_004eb890(void); };
+struct S2 { int unk0; int f4; int unk8; S3 *fc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; S4 *f30; S2 *fn_004eb890(void); };
 struct S3 { int unk0[109]; S4 *f1b4; };
 struct S4 { int unk0; int f4; int f8; };
 struct S5 { int unk0[87]; S6 *f15c; };
@@ -20,7 +20,7 @@ extern int g_00541d24;
 extern int g_00541d94;
 extern S5 *g_005d2fa0;
 
-void S2::fn_004eb890(void)
+S2 *S2::fn_004eb890(void)
 {
     S3 *v0;
     S4 *v1;
@@ -38,7 +38,7 @@ void S2::fn_004eb890(void)
     if (v3->fd8) {
         v3->f354->fn_00446c90(0x1c);
         this->f4 = 1;
-        return;
+        return this;
     }
     if (v1->f8 <= 0) {
         goto L004eb988;
@@ -52,7 +52,7 @@ void S2::fn_004eb890(void)
         }
         v5 += 1;
     } while (v5 < this->f30->f8);
-    return;
+    return this;
 L004eb909:
     g_005d2fa0->f15c->fc0 = 0;
     g_005d2fa0->f15c->fdc = 1;
@@ -63,4 +63,5 @@ L004eb909:
     this->f4 = 1;
 L004eb988:
     ;
+    return this;
 }

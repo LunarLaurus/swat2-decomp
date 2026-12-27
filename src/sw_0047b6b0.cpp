@@ -1,5 +1,5 @@
 // 0x0047b6b0 OPEN flags=/O2 size=440
-// OPEN: DIFFERENT size differs: the object's function "?fn_0047b6b0@S1@@QAEXPAUS2@@HPAUS3@@H@Z" is 464 bytes, declared 440 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=108 size=24 slots=4 regs_local=12 regs_eval=6 bytes=343
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047b6b0@S1@@QAEPAU1@PAUS2@@HPAUS3@@H@Z" is 464 bytes, declared 440 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=98 size=24 slots=4 regs_local=12 regs_eval=7 bytes=352
 // OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -12,7 +12,7 @@ typedef struct S8 S8;
 typedef struct S9 S9;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: void SetProperty(int, unsigned char); };
-struct S1 { void fn_0047b6b0(S2 *, int, S3 *, int); S3 *fn_0050c920(int, int); };
+struct S1 { S1 *fn_0047b6b0(S2 *, int, S3 *, int); S3 *fn_0050c920(int, int); };
 struct S2 { int unk0; int f4; int f8; };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24[99]; S8 *f1b0; S6 *f1b4; S6 *f1b8; S9 *f1bc; int fn_004e55b0(S5 *); };
 struct S4 { int unk0; int f4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; };
@@ -26,7 +26,7 @@ S5 *fn_00503640(int, int, int, int, int);
 S5 *fn_005197f0(int, int, int, int, int);
 int __stdcall fn_00527614(int, S5 *);
 
-void S1::fn_0047b6b0(S2 *p1, int p2, S3 *p3, int p4)
+S1 *S1::fn_0047b6b0(S2 *p1, int p2, S3 *p3, int p4)
 {
     S1 *v0;
     int v1;
@@ -89,7 +89,7 @@ L0047b71c:
                             v21 = v17;
                             goto L0047b78f;
                         case 1:
-                            goto L0047b774;
+                            break;
                         case 2:
                             goto L0047b77c;
                         case 3:
@@ -97,7 +97,6 @@ L0047b71c:
                         case 4:
                             goto L0047b789;
                         }
-L0047b774:
                         v19 = v18 - 0x14;
                         v21 = v17 - 0x14;
                         goto L0047b78f;
@@ -128,7 +127,7 @@ L0047b78f:
                     case 0:
                         goto L0047b7ff;
                     case 1:
-                        goto L0047b7dd;
+                        break;
                     case 2:
                     case 3:
                     case 5:
@@ -136,7 +135,6 @@ L0047b78f:
                     case 4:
                         goto L0047b7f2;
                     }
-L0047b7dd:
                     v25 = v8->f1b0->f8;
                     goto L0047b80a;
 L0047b7ea:
@@ -166,4 +164,5 @@ L0047b80f:
             v4 = v2;
         }
     }
+    return this;
 }
