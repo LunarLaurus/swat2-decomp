@@ -68,6 +68,13 @@ against the original and no byte masked.
   `tables/candidates.csv`, found by a pointer or a call, and not counted until something stronger confirms them),
   0x0045cf10 (`DIFFERENT` from its second byte), and two empty stubs.
 
+## Score gains
+
+`OPEN` functions that came closer (`AGENTS.md`, "Score gains"). One line each: function, old `DISTANCE`, new `DISTANCE`.
+Matched bytes above stay the headline.
+
+None yet.
+
 ## Next
 
 1. Name the rest of the run-time library by whole objects: a library object found at one address places all its
