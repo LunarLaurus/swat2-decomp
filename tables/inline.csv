@@ -1,4 +1,4 @@
-# reddington-x86gate regress, 2026-12-27 22:55 UTC, 2615 functions: 2615 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 10126 resolved references, 0 masked; 1768 inline functions proved
+# reddington-x86gate regress, 2026-12-27 23:05 UTC, 2620 functions: 2620 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 10155 resolved references, 0 masked; 1778 inline functions proved
 address,size,masked,name,via
 0x005286f0,8,0,.text$x+0,sw_004046a0
 0x005286f8,11,0,.text$x+8,sw_004046a0
@@ -123,6 +123,8 @@ address,size,masked,name,via
 0x0052a34a,10,0,.text$x+10,sw_00418ef0
 0x0052a4b0,8,0,.text$x+0,sw_00419920
 0x0052a4b8,10,0,.text$x+8,sw_00419920
+0x0052a550,11,0,.text$x+0,sw_00419c50
+0x0052a55b,10,0,.text$x+11,sw_00419c50
 0x0052a5b0,10,0,.text$x+0,sw_0041a160
 0x0052a5ba,10,0,.text$x+10,sw_0041a160
 0x0052a690,10,0,.text$x+0,sw_0041a610
@@ -135,6 +137,8 @@ address,size,masked,name,via
 0x0052a8fa,10,0,.text$x+10,sw_0041bbc0
 0x0052a910,10,0,.text$x+0,sw_0041bc40
 0x0052a91a,10,0,.text$x+10,sw_0041bc40
+0x0052a930,11,0,.text$x+0,sw_0041bd20
+0x0052a93b,10,0,.text$x+11,sw_0041bd20
 0x0052a950,10,0,.text$x+0,sw_0041bdf0
 0x0052a95a,10,0,.text$x+10,sw_0041bdf0
 0x0052a990,8,0,.text$x+0,sw_0041bf40
@@ -480,6 +484,8 @@ address,size,masked,name,via
 0x0052efc3,10,0,.text$x+19,sw_00444fd0
 0x0052efd0,10,0,.text$x+0,sw_00445050
 0x0052efda,10,0,.text$x+10,sw_00445050
+0x0052f110,10,0,.text$x+0,sw_00446490
+0x0052f11a,10,0,.text$x+10,sw_00446490
 0x0052f2e0,8,0,.text$x+0,sw_004487e0
 0x0052f2e8,10,0,.text$x+8,sw_004487e0
 0x0052f360,10,0,.text$x+0,sw_00449270
@@ -619,6 +625,8 @@ address,size,masked,name,via
 0x00532daa,10,0,.text$x+10,sw_0047ad30
 0x00532f30,8,0,.text$x+0,sw_0047cc50
 0x00532f38,10,0,.text$x+8,sw_0047cc50
+0x00532f50,10,0,.text$x+0,sw_0047cda0
+0x00532f5a,10,0,.text$x+10,sw_0047cda0
 0x00532f90,10,0,.text$x+0,sw_0047d160
 0x00532f9a,10,0,.text$x+10,sw_0047d160
 0x00532fd0,10,0,.text$x+0,sw_0047d2a0
@@ -1703,6 +1711,8 @@ address,size,masked,name,via
 0x0053eeca,10,0,.text$x+10,sw_00510ef0
 0x0053f010,8,0,.text$x+0,sw_00515bf0
 0x0053f018,10,0,.text$x+8,sw_00515bf0
+0x0053f030,10,0,.text$x+0,sw_00515de0
+0x0053f03a,10,0,.text$x+10,sw_00515de0
 0x0053f0f0,10,0,.text$x+0,sw_005162b0
 0x0053f0fa,10,0,.text$x+10,sw_005162b0
 0x0053f130,10,0,.text$x+0,sw_00516430
