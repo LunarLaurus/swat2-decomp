@@ -1,4 +1,4 @@
-From 604a1486dd80c76d589ca990978a1b101f863412 Mon Sep 17 00:00:00 2001
+From 1ab933e6fc33a7c2bbbd5bf91940c64081dc0ed7 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 18:36:44 +0000
 Subject: [PATCH] feat: draft calls an imported C++ member on its object
@@ -9,13 +9,13 @@ decorated name says the class, the parameters and the return type: draft
 now declares the class as imported and calls the member on the object.
 ---
  internal/adapters/x86/draft/draft_test.go  |  17 ++-
- internal/adapters/x86/draft/mangle.go      | 130 +++++++++++++++++++++
- internal/adapters/x86/draft/mangle_test.go |  26 +++++
+ internal/adapters/x86/draft/mangle.go      | 134 +++++++++++++++++++++
+ internal/adapters/x86/draft/mangle_test.go |  34 ++++++
  internal/adapters/x86/draft/step.go        |  32 ++++-
- internal/adapters/x86/draft/text.go        |  80 ++++++++++++-
+ internal/adapters/x86/draft/text.go        |  80 +++++++++++-
  internal/adapters/x86/draft/value.go       |   3 +-
  internal/csrc/parse.go                     |   3 +
- 7 files changed, 283 insertions(+), 8 deletions(-)
+ 7 files changed, 295 insertions(+), 8 deletions(-)
  create mode 100644 internal/adapters/x86/draft/mangle.go
  create mode 100644 internal/adapters/x86/draft/mangle_test.go
 
@@ -56,10 +56,10 @@ index 9aaf7a9..5043ce6 100644
  	code := join2([]byte{0x8b, 0x4c, 0x24, 0x04, 0x6a, 0x07, 0x8b, 0x01, 0xff, 0x10, 0x50}, call(0x40100b, 0x401040), []byte{0x83, 0xc4, 0x08, 0xc3})
 diff --git a/internal/adapters/x86/draft/mangle.go b/internal/adapters/x86/draft/mangle.go
 new file mode 100644
-index 0000000..c326547
+index 0000000..58b58ce
 --- /dev/null
 +++ b/internal/adapters/x86/draft/mangle.go
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,134 @@
 +package draft
 +
 +import "strings"
@@ -166,10 +166,14 @@ index 0000000..c326547
 +		return "void"
 +	case d.take("_N"):
 +		return "bool"
-+	case d.take("PA"), d.take("PB"):
++	case d.take("PA"):
 +		return d.pointee() + " *"
-+	case d.take("AA"), d.take("AB"):
++	case d.take("PB"):
++		return "const " + d.pointee() + " *"
++	case d.take("AA"):
 +		return d.pointee() + " &"
++	case d.take("AB"):
++		return "const " + d.pointee() + " &"
 +	case d.s != "" && basicTypes[d.s[0]] != "":
 +		t := basicTypes[d.s[0]]
 +		d.s = d.s[1:]
@@ -192,10 +196,10 @@ index 0000000..c326547
 +}
 diff --git a/internal/adapters/x86/draft/mangle_test.go b/internal/adapters/x86/draft/mangle_test.go
 new file mode 100644
-index 0000000..3775a7b
+index 0000000..3c0d0b5
 --- /dev/null
 +++ b/internal/adapters/x86/draft/mangle_test.go
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,34 @@
 +package draft
 +
 +import (
@@ -220,6 +224,14 @@ index 0000000..3775a7b
 +		if m, ok := parseMember(name); ok {
 +			t.Errorf("%s was read as %+v", name, m)
 +		}
++	}
++}
++
++func TestAPointerToConstantKeepsItsConst(t *testing.T) {
++	// The name is decorated differently without it, so the call would name another member.
++	m, ok := parseMember("?Set@CThing@@QAEXPBD@Z")
++	if !ok || len(m.params) != 1 || m.params[0] != "const char *" {
++		t.Errorf("%v %+v", ok, m)
 +	}
 +}
 diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
@@ -290,7 +302,7 @@ index 69e5f0a..212d0ad 100644
  // begin with a capital, but for a few string functions.
  func runtimeLibrary(name string) bool {
 diff --git a/internal/adapters/x86/draft/text.go b/internal/adapters/x86/draft/text.go
-index 0e06890..2f32764 100644
+index 0e06890..452c368 100644
 --- a/internal/adapters/x86/draft/text.go
 +++ b/internal/adapters/x86/draft/text.go
 @@ -490,6 +490,23 @@ func (w *writer) call(v *value) *csrc.Expr {
@@ -351,7 +363,7 @@ index 0e06890..2f32764 100644
 +	for _, list := range members {
 +		for _, m := range list {
 +			for _, t := range append([]string{m.ret}, m.params...) {
-+				if f := strings.Fields(t); len(f) > 1 && (f[0] == "class" || f[0] == "struct") && named[f[1]] == "" {
++				if f := strings.Fields(strings.TrimPrefix(t, "const ")); len(f) > 1 && (f[0] == "class" || f[0] == "struct") && named[f[1]] == "" {
 +					named[f[1]] = f[0]
 +				}
 +			}
