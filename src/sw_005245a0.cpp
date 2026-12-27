@@ -1,6 +1,6 @@
 // 0x005245a0 OPEN flags=/O2 size=88
-// OPEN: DIFFERENT byte 55 (address 0x005245d7) differs; DISTANCE order=6 size=0 slots=0 regs_local=0 regs_eval=2 bytes=9
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT byte 59 (address 0x005245db) differs; DISTANCE order=4 size=0 slots=0 regs_local=0 regs_eval=1 bytes=9
+// OPEN: tried: Reddington draft or search.
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int fn_00442980(S2 *); void fn_005245a0(int, int, int, int); };
@@ -23,8 +23,8 @@ void S1::fn_005245a0(int p1, int p2, int p3, int p4)
     v0->f1c = 0;
     v0->f24 = p4;
     v0->f8 = p3;
-    v0->fc = p1;
     v0->f4 = 2;
     v0->f10 = p2;
+    v0->fc = p1;
     this->fn_00442980(v0);
 }

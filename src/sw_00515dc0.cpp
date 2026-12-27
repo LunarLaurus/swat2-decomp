@@ -1,15 +1,25 @@
-// 0x00515dc0 OPEN flags=/O2 size=23
-// OPEN: DIFFERENT byte 6 (address 0x00515dc6) differs; DISTANCE order=4 size=0 slots=0 regs_local=0 regs_eval=0 bytes=11
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-struct S1 { virtual void vf0(void); virtual int vf1(int); void fn_00515dc0(void); };
-int fn_00527692(void);
-
-void S1::fn_00515dc0(void)
+// 0x00515dc0 MATCH flags=/O2 size=23
+struct V1_1
 {
-    if (!this) {
-        return;
+    virtual void v0();
+    virtual int v1(int);
+};
+
+struct C00527692
+{
+    int fn_00527692();
+};
+
+
+struct Self00515dc0
+{
+    void fn_00515dc0();
+};
+
+void Self00515dc0::fn_00515dc0()
+{
+    if ((int)this) {
+    ((V1_1*)(int)this)->v1(1);
     }
-    fn_00527692();
-    this->vf1(1);
+    ((C00527692*)(int)this)->fn_00527692();
 }

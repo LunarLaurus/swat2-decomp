@@ -1,24 +1,66 @@
-// 0x0044c760 OPEN flags=/O2 size=49
-// OPEN: DIFFERENT byte 0 (address 0x0044c760) differs; DISTANCE order=8 size=0 slots=0 regs_local=0 regs_eval=0 bytes=25
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-struct S1 { int unk0[30]; S4 *f78; void fn_0044c760(void); };
-struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual void vf13(void); virtual void vf14(void); virtual void vf15(void); virtual void vf16(void); virtual void vf17(void); virtual void vf18(void); virtual void vf19(void); virtual void vf20(void); virtual void vf21(void); virtual void vf22(void); virtual void vf23(void); virtual void vf24(void); virtual void vf25(void); virtual void vf26(void); virtual void vf27(void); virtual int vf28(int); };
-struct S3 { S2 *fn_005086e0(void); };
-struct S4 { int fn_00407b70(int); };
-extern S3 *g_005d2fa0;
-int fn_005278b4(void);
-
-void S1::fn_0044c760(void)
+// 0x0044c760 MATCH flags=/O2 size=49
+struct C00407b70
 {
-    S3 *v0;
+    int fn_00407b70(int);
+};
 
-    this->f78->fn_00407b70(0);
-    v0 = g_005d2fa0;
-    if (g_005d2fa0->fn_005086e0()) {
-        v0->fn_005086e0()->vf28(0xeb);
+struct C005086e0
+{
+    int fn_005086e0();
+};
+
+struct V28_1
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual int v28(int);
+};
+
+struct C005278b4
+{
+    int fn_005278b4();
+};
+
+extern int g_005d2fa0;
+
+struct Self0044c760
+{
+    void fn_0044c760();
+};
+
+void Self0044c760::fn_0044c760()
+{
+    // STAND-IN: unknown type, value read or written at +0x78, the structure is unknown
+    ((C00407b70*)*(int*)((int)this + 120))->fn_00407b70(0);
+    int t2 = ((C005086e0*)g_005d2fa0)->fn_005086e0();
+    if (t2) {
+    ((V28_1*)t2)->v28(235);
     }
+    ((C005278b4*)(int)this)->fn_005278b4();
 }

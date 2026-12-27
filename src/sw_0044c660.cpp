@@ -1,21 +1,39 @@
-// 0x0044c660 OPEN flags=/O2 size=60
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044c660@S1@@QAEXXZ" is 48 bytes, declared 60; DISTANCE order=4 size=12 slots=0 regs_local=0 regs_eval=0 bytes=22
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int unk0[30]; S3 *f78; int fn_0044b7f0(int, int, int); void fn_0044c660(void); };
-struct S2 { int unk0[273]; int f444; };
-struct S3 { int fn_00407b70(int); };
-extern S2 *g_005d2fa0;
-int __stdcall fn_00479b60(int);
-int fn_005278b4(void);
-
-void S1::fn_0044c660(void)
+// 0x0044c660 MATCH flags=/O2 size=60
+struct C00407b70
 {
-    this->f78->fn_00407b70(0);
-    if (fn_00479b60(0)) {
-        this->fn_0044b7f0(3, 0x9b, 0x13);
+    int fn_00407b70(int);
+};
+
+struct C00479b60
+{
+    int fn_00479b60(int);
+};
+
+struct C0044b7f0
+{
+    int fn_0044b7f0(int, int, int);
+};
+
+struct C005278b4
+{
+    int fn_005278b4();
+};
+
+extern int g_005d2fa0;
+
+struct Self0044c660
+{
+    void fn_0044c660();
+};
+
+void Self0044c660::fn_0044c660()
+{
+    // STAND-IN: unknown type, value read or written at +0x78, the structure is unknown
+    ((C00407b70*)*(int*)((int)this + 120))->fn_00407b70(0);
+    // STAND-IN: unknown type, value read or written at +0x444, the structure is unknown
+    int t2 = ((C00479b60*)*(int*)(g_005d2fa0 + 1092))->fn_00479b60(0);
+    if (t2) {
+    ((C0044b7f0*)(int)this)->fn_0044b7f0(3, 155, 19);
     }
-    fn_005278b4();
+    ((C005278b4*)(int)this)->fn_005278b4();
 }
