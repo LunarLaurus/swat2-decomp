@@ -4,12 +4,12 @@ Keep this to one page.
 
 ## Count
 
-Matched functions: 2295, 110,967 bytes of at most 1,306,456 (8.49 percent)
+Matched functions: 2300, 111,393 bytes of at most 1,306,456 (8.53 percent)
 
 | part | functions | bytes | MATCH in a header line, or inline and proved by the gate | of these `check.py` passes | figures |
 |---|---|---|---|---|---|
-| All code below the run-time library (main line) | 9,761 | 1,306,456 | 2,295, 110,967 bytes (8.49 percent) | not recorded | contributor-claimed |
-| The program's own code | 9,761 | 951,014 | 3,014, 118,059 bytes (12.41 percent) | not recorded | contributor-claimed |
+| All code below the run-time library (main line) | 9,761 | 1,306,456 | 2,300, 111,393 bytes (8.53 percent) | not recorded | contributor-claimed |
+| The program's own code | 9,761 | 951,014 | 3,023, 118,517 bytes (12.46 percent) | not recorded | contributor-claimed |
 | of the program's own code: inline functions and those that the compiler writes | 1 | 8 | 0, 0 bytes | not recorded | contributor-claimed |
 | Microsoft's MFC library | 0 | 0 | 0, 0 bytes | not recorded | contributor-claimed |
 | The compiler's run-time library | 10 | 916 | 0, 0 bytes | not recorded | contributor-claimed |
@@ -71,6 +71,12 @@ against the original and no byte masked.
 - Held back from the same work: 19 that start where `tables/functions.csv` has no function (they are in
   `tables/candidates.csv`, found by a pointer or a call, and not counted until something stronger confirms them),
   0x0045cf10 (`DIFFERENT` from its second byte), and two empty stubs.
+
+## Open attempts
+
+One kept attempt per unmatched function, `// 0x... OPEN` in `src/`, with the gate's DISTANCE line in its `OPEN:`
+comment. Replace one only with a strictly nearer one. `tools/function_list.py` does not list them, so `regress` does
+not gate them and they are not counted.
 
 ## Next
 

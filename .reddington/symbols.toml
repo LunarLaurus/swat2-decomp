@@ -2117,3 +2117,39 @@ address = "0x0042eb50"
 [[symbol]]
 name = "?fn_00521270@Self00521270@@QAEXXZ"
 address = "0x00521270"
+
+[[symbol]]
+name = "??1B0043f110@@QAE@XZ"
+address = "0x0043f110"
+
+[[symbol]]
+name = "??_7fn_0041c5d0@@6B@"
+address = "0x00543428"
+
+[[symbol]]
+name = "?fn_00407a90@C00407a90@@QAEHXZ"
+address = "0x00407a90"
+
+[[symbol]]
+name = "??1B0043f2b0@@QAE@XZ"
+address = "0x0043f2b0"
+
+[[symbol]]
+name = "??_7fn_004201b0@@6B@"
+address = "0x00543898"
+
+[[symbol]]
+name = "?fn_00407dd0@C00407dd0@@QAEHH@Z"
+address = "0x00407dd0"
+
+[[symbol]]
+name = "??_7fn_00436770@@6B@"
+address = "0x00545758"
+
+[[symbol]]
+name = "??1B00470490@@QAE@XZ"
+address = "0x00470490"
+
+[[symbol]]
+name = "??_7fn_00470530@@6B@"
+address = "0x005491e0"

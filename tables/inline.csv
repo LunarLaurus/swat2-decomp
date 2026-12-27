@@ -1,4 +1,4 @@
-# reddington-x86gate regress, 2026-12-27 19:42 UTC, 2295 functions: 2295 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 7475 resolved references, 0 masked; 1418 inline functions proved
+# reddington-x86gate regress, 2026-12-27 20:10 UTC, 2300 functions: 2300 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 7502 resolved references, 0 masked; 1426 inline functions proved
 address,size,masked,name,via
 0x005286f0,8,0,.text$x+0,sw_004046a0
 0x005286f8,11,0,.text$x+8,sw_004046a0
@@ -139,6 +139,8 @@ address,size,masked,name,via
 0x0052a95a,10,0,.text$x+10,sw_0041bdf0
 0x0052a990,8,0,.text$x+0,sw_0041bf40
 0x0052a998,10,0,.text$x+8,sw_0041bf40
+0x0052aa70,8,0,.text$x+0,sw_0041c5d0
+0x0052aa78,10,0,.text$x+8,sw_0041c5d0
 0x0052aab0,8,0,.text$x+0,sw_0041c760
 0x0052aab8,10,0,.text$x+8,sw_0041c760
 0x0052ab30,10,0,.text$x+0,sw_0041d530
@@ -183,6 +185,8 @@ address,size,masked,name,via
 0x0052adba,10,0,.text$x+10,sw_0041e3b0
 0x0052aeb0,10,0,.text$x+0,sw_0041ea30
 0x0052aeba,10,0,.text$x+10,sw_0041ea30
+0x0052b220,8,0,.text$x+0,sw_004201b0
+0x0052b228,10,0,.text$x+8,sw_004201b0
 0x0052b280,10,0,.text$x+0,sw_004205c0
 0x0052b28a,10,0,.text$x+10,sw_004205c0
 0x0052b350,8,0,.text$x+0,sw_00420ac0
@@ -341,6 +345,8 @@ address,size,masked,name,via
 0x0052d58a,10,0,.text$x+10,sw_00435f50
 0x0052d5a0,10,0,.text$x+0,sw_00436010
 0x0052d5aa,10,0,.text$x+10,sw_00436010
+0x0052d6b0,8,0,.text$x+0,sw_00436770
+0x0052d6b8,10,0,.text$x+8,sw_00436770
 0x0052d790,10,0,.text$x+0,sw_004373b0
 0x0052d79a,10,0,.text$x+10,sw_004373b0
 0x0052d7b0,10,0,.text$x+0,sw_00437850
@@ -503,6 +509,8 @@ address,size,masked,name,via
 0x005320aa,10,0,.text$x+10,sw_0046f700
 0x005320c0,8,0,.text$x+0,sw_0046f810
 0x005320c8,10,0,.text$x+8,sw_0046f810
+0x00532230,8,0,.text$x+0,sw_00470530
+0x00532238,10,0,.text$x+8,sw_00470530
 0x00532250,10,0,.text$x+0,sw_004707c0
 0x0053225a,10,0,.text$x+10,sw_004707c0
 0x00532290,8,0,.text$x+0,sw_004708e0

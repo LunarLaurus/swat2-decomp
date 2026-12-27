@@ -1,0 +1,168 @@
+// 0x0047b6b0 OPEN flags=/O2 size=440
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047b6b0@S1@@QAEXPAUS2@@HPAUS3@@H@Z" is 464 bytes, declared 440 (if the 24 extra bytes are the file's own static init and exit code, declare behind=24 on the header line); DISTANCE order=112 size=24 slots=4 regs_local=13 regs_eval=6 bytes=270
+// OPEN: tried: Reddington search over spellings.
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+typedef struct S4 S4;
+typedef struct S5 S5;
+typedef struct S6 S6;
+typedef struct S7 S7;
+typedef struct S8 S8;
+typedef struct S9 S9;
+struct S1 { void fn_0047b6b0(S2 *, int, S3 *, int); S3 *fn_0050c920(int, int); };
+struct S2 { int unk0; int f4; int f8; };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24[99]; S8 *f1b0; S6 *f1b4; S6 *f1b8; S9 *f1bc; int fn_004e55b0(S5 *); };
+struct S4 { int unk0; int f4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; };
+struct S5 { int fn_00443450(int, int); };
+struct S6 { int unk0; int unk4; int f8; };
+struct S7 { int fn_00507340(int); int fn_00507360(int); };
+struct S8 { int unk0; int unk4; int f8; };
+struct S9 { int unk0; int unk4; int f8; };
+extern int g_00541d9c;
+extern S7 *g_005d2fa0;
+S5 *fn_00503640(int, int, int, int, int);
+S5 *fn_005197f0(int, int, int, int, int);
+int __stdcall fn_00527614(int, S5 *);
+
+void S1::fn_0047b6b0(S2 *p1, int p2, S3 *p3, int p4)
+{
+    S1 *v0;
+    int v1;
+    int v2;
+    int v4;
+    int v5;
+    S4 *v6;
+    S3 *v7;
+    S3 *v8;
+    int v10;
+    int v11;
+    int v13;
+    unsigned short v14;
+    int v16;
+    int v17;
+    int v18;
+    int v19;
+    int v21;
+    S5 *v23;
+    S6 *v24;
+    int v25;
+    int v26;
+
+    v0 = this;
+    v1 = p1->f8;
+    v2 = 0;
+    if (v1 > 0) {
+        v4 = 0;
+        for (;;) {
+            v5 = p1->f4;
+            v6 = (S4 *)((int *)v5)[v4];
+            v7 = v0->fn_0050c920(v6->f1c, p4);
+            v8 = p3;
+            p3 = v7;
+            if (!v7) {
+            } else {
+                v10 = v6->f8;
+                if (v10 <= 0) {
+                } else {
+                    v11 = p2 - 2;
+                    v26 = 0;
+L0047b71c:
+                    v13 = v6->f4;
+                    v14 = ((short *)v13)[v26];
+                    if (v6->f1c) {
+                        v16 = g_005d2fa0->fn_00507340(v14);
+                    } else {
+                        v16 = g_005d2fa0->fn_00507360(v14);
+                        ((int (__stdcall *)(int, int))g_00541d9c)(0, 6);
+                    }
+                    v17 = p3->f1c;
+                    v18 = p3->f20;
+                    if ((unsigned int)v26 > 4) {
+                        v19 = v18;
+                        v21 = v17;
+                    } else {
+                        switch (v26) {
+                        case 0:
+                            v19 = v18;
+                            v21 = v17;
+                            goto L0047b78f;
+                        case 1:
+                            goto L0047b774;
+                        case 2:
+                            goto L0047b77c;
+                        case 3:
+                            goto L0047b781;
+                        case 4:
+                            goto L0047b789;
+                        }
+L0047b774:
+                        v19 = v18 - 0x14;
+                        v21 = v17 - 0x14;
+                        goto L0047b78f;
+L0047b77c:
+                        v19 = v18 - 0x14;
+                        goto L0047b78c;
+L0047b781:
+                        v19 = v18 + 0x14;
+                        v21 = v17 - 0x14;
+                        goto L0047b78f;
+L0047b789:
+                        v19 = v18 + 0x14;
+L0047b78c:
+                        v21 = v17 + 0x14;
+                    }
+L0047b78f:
+                    if (v6->f1c) {
+                        v23 = fn_00503640(v16, v21, v19, 0, 1);
+                    } else {
+                        v23 = fn_005197f0(v16, v21, v19, 0, 0);
+                        v23->fn_00443450(0xa, 3);
+                    }
+                    v8->fn_004e55b0(v23);
+                    if ((unsigned int)v11 > 5) {
+                        goto L0047b80f;
+                    }
+                    switch (v11) {
+                    case 0:
+                        goto L0047b7ff;
+                    case 1:
+                        goto L0047b7dd;
+                    case 2:
+                    case 3:
+                    case 5:
+                        goto L0047b7ea;
+                    case 4:
+                        goto L0047b7f2;
+                    }
+L0047b7dd:
+                    v25 = v8->f1b0->f8;
+                    goto L0047b80a;
+L0047b7ea:
+                    v24 = v8->f1b4;
+                    goto L0047b805;
+L0047b7f2:
+                    v25 = v8->f1bc->f8;
+                    goto L0047b80a;
+L0047b7ff:
+                    v24 = v8->f1b8;
+L0047b805:
+                    v25 = v24->f8;
+L0047b80a:
+                    fn_00527614(v25, v23);
+L0047b80f:
+                    v26 = v26 + 1;
+                    if (v26 < v10) {
+                        goto L0047b71c;
+                    }
+                    v4 = v2;
+                }
+            }
+            v2 = v4 + 1;
+            if (v2 >= v1) {
+                break;
+            }
+            v4 = v2;
+        }
+    }
+}
