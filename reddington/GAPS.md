@@ -147,3 +147,9 @@ project's gate is the kit's, so the function stays `OPEN`. A newer kit gate woul
 Still not drafted after 0023, by first reason (functions with no source): address outside the frame 21, saved register
 used 15 (`CString` passed by value is one shape), `FILD` 9, stack slot without a value 7, `STOSW` without its registers
 6, computed jump 5, stack depth differs 5, write outside the frame 4.
+
+## Code shared inside functions was not found (patches 0024, 0025)
+
+`similar` compared whole functions only. Patches 0024 (`--runs`) and 0025 (`--graft`) come from the True Love
+project's patch stack (its 0058 and 0059), applied unchanged. A grafted source that gates nearer can still have wrong
+logic, for example a reversed loop, so read it against the original before keeping it.
