@@ -1,5 +1,5 @@
 // 0x0046cc10 OPEN flags=/O2 size=67
-// OPEN: DIFFERENT size differs: the object's function "?fn_0046cc10@S1@@QAEXPAUS2@@@Z" is 64 bytes, declared 67; DISTANCE order=5 size=3 slots=0 regs_local=2 regs_eval=1 bytes=48
+// OPEN: DIFFERENT byte 1 (address 0x0046cc11) differs; DISTANCE order=5 size=0 slots=0 regs_local=1 regs_eval=2 bytes=31
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -11,13 +11,15 @@ S3 *fn_0046d340(void);
 
 void S1::fn_0046cc10(S2 *p1)
 {
-    S3 *v2;
+    S3 *v3;
+    S3 *v1;
     S3 *v0;
 
-    if (v0 = fn_0046d340()) {
-        v2 = fn_0046d340();
-        p1->f0 = v0->fa4;
-        p1->f4 = v2->fa8;
+    v3 = fn_0046d340();
+    v0 = fn_0046d340();
+    if (v3) {
+        p1->f0 = v1->fa4;
+        p1->f4 = v0->fa8;
         return;
     }
     p1->f0 = 0;
