@@ -1,0 +1,83 @@
+From 3adbb4177e0495a8e5343dbfe7ed5280d3e59658 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:09:41 +0000
+Subject: [PATCH] x86gate: distance does not count a shifted esp offset as a
+ wrong instruction
+
+Without a frame pointer, one local more moves every [esp+N], and each line
+that used one counted as differing. A near-perfect source then ranked far
+away. The offset is now counted under slots, as a frame local's is, and the
+size of the frame is left out of the instruction.
+---
+ docs/X86-GATE.md                            |  3 ++-
+ internal/adapters/x86/gate/distance.go      | 14 ++++++++++++++
+ internal/adapters/x86/gate/distance_test.go | 10 ++++++++++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index 73ca1a8..69c388b 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -384,7 +384,8 @@ ww_0044081d 0x0044081d 6 SAME 6 bytes at 0x0044081d (resolved 1, masked 0)
+ ```
+ 
+ A `DIFFERENT` line ends with the function's `; DISTANCE order=N size=N slots=N regs_local=N regs_eval=N bytes=N`,
+-the same counts single-function mode prints, so a whole list is scored in one run. `--json` gives it as `distance`
++the same counts single-function mode prints, so a whole list is scored in one run. An offset from `esp` is counted under `slots` and not under
++`order`, as a frame local's is, so one local more in code without a frame pointer does not make every line differ. `--json` gives it as `distance`
+ (empty for any other verdict) and keeps it out of `detail`. The gate table (`--csv`) carries no distance.
+ 
+ and a summary:
+diff --git a/internal/adapters/x86/gate/distance.go b/internal/adapters/x86/gate/distance.go
+index f0131a9..86a1393 100644
+--- a/internal/adapters/x86/gate/distance.go
++++ b/internal/adapters/x86/gate/distance.go
+@@ -162,6 +162,10 @@ func describe(inst x86asm.Inst, span fixupSpan, inImage func(uint32) bool) decod
+ 			break
+ 		}
+ 		b.WriteByte(' ')
++		if _, imm := a.(x86asm.Imm); imm && inst.Op == x86asm.SUB && inst.Args[0] == x86asm.ESP {
++			b.WriteString("FRAME") // the size of the frame, which the size and byte counts still see
++			continue
++		}
+ 		switch v := a.(type) {
+ 		case x86asm.Reg:
+ 			name := strings.ToLower(v.String())
+@@ -207,6 +211,16 @@ func memToken(m x86asm.Mem, width int, span fixupSpan, inImage func(uint32) bool
+ 		}
+ 		return "[P" + strconv.FormatInt(m.Disp, 10) + "]" + w
+ 	}
++	// Without a frame pointer locals and parameters are both reached from esp, and one local more moves every offset.
++	// The offset is counted as a slot, as a frame local's is, and left out of the instruction.
++	if m.Base == x86asm.ESP && !span.displacement {
++		d.slot = &slotKey{op: "", disp: m.Disp}
++		index := ""
++		if m.Index != 0 {
++			index = "I" + strconv.Itoa(int(m.Scale))
++		}
++		return "[S" + index + "]" + w
++	}
+ 	var b strings.Builder
+ 	b.WriteString("[")
+ 	if m.Base != 0 {
+diff --git a/internal/adapters/x86/gate/distance_test.go b/internal/adapters/x86/gate/distance_test.go
+index 3eaea6f..e5b34b7 100644
+--- a/internal/adapters/x86/gate/distance_test.go
++++ b/internal/adapters/x86/gate/distance_test.go
+@@ -181,3 +181,13 @@ func TestAConstantOutsideTheImageIsNotMaskedAsAnAddress(t *testing.T) {
+ 		t.Fatalf("distance = %+v, want order 2 when no image is known, so nothing is guessed to be an address", d)
+ 	}
+ }
++
++func TestAShiftedFrameWithoutAFramePointerIsASlotDifferenceNotAnOrderDifference(t *testing.T) {
++	// sub esp,8; mov eax,[esp+12]; mov [esp+4],eax; ret against the same with a frame four bytes larger
++	a := []byte{0x83, 0xec, 0x08, 0x8b, 0x44, 0x24, 0x0c, 0x89, 0x44, 0x24, 0x04, 0xc3}
++	b := []byte{0x83, 0xec, 0x0c, 0x8b, 0x44, 0x24, 0x10, 0x89, 0x44, 0x24, 0x08, 0xc3}
++	d := Measure(a, nil, b, nil)
++	if d.Order != 0 || d.Slots == 0 {
++		t.Fatalf("%+v", d)
++	}
++}
+-- 
+2.43.0
+

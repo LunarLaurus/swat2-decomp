@@ -1,0 +1,213 @@
+From 1709c24fdfb8772bd268fc23ff67474672d0e6d8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:08:46 +0000
+Subject: [PATCH] x86gate: draft reads a division by a constant from its
+ multiplication
+
+The compiler divides by a constant with a one-operand multiplication and a
+shift, which draft refused as a long multiplication. The high half is now
+followed to x / d, signed or unsigned, and only when d gives back the
+number multiplied by.
+---
+ internal/adapters/x86/draft/magic.go      | 84 +++++++++++++++++++++++
+ internal/adapters/x86/draft/magic_test.go | 28 ++++++++
+ internal/adapters/x86/draft/step.go       | 21 +++++-
+ internal/adapters/x86/draft/text.go       |  3 +
+ 4 files changed, 135 insertions(+), 1 deletion(-)
+ create mode 100644 internal/adapters/x86/draft/magic.go
+ create mode 100644 internal/adapters/x86/draft/magic_test.go
+
+diff --git a/internal/adapters/x86/draft/magic.go b/internal/adapters/x86/draft/magic.go
+new file mode 100644
+index 0000000..a7c721b
+--- /dev/null
++++ b/internal/adapters/x86/draft/magic.go
+@@ -0,0 +1,84 @@
++package draft
++
++import (
++	"math"
++
++	"golang.org/x/arch/x86/x86asm"
++)
++
++// The compiler divides by a constant by multiplying: the high half of x times a number near 2^(32+s)/d, shifted right
++// by s, and for a signed x one more when the result is negative. These follow that back to x / d.
++
++const (
++	highSigned   = "*hi"
++	highUnsigned = "*uhi"
++)
++
++// highMultiply follows a multiplication whose one factor is a constant and keeps its high half. It is false when
++// neither factor is one, which the caller treats as it did before.
++func (l *lifter) highMultiply(x *inst) bool {
++	if sizeOf(x, 0) != 4 {
++		return false
++	}
++	a, b := l.get(eax, 4, false), l.read1(x, 0, 4)
++	if b.kind == constant {
++		a, b = b, a
++	}
++	if a.kind != constant || b.kind == constant {
++		return false
++	}
++	op := highSigned
++	if x.Op == x86asm.MUL {
++		op = highUnsigned
++	}
++	l.st.regs[eax], l.st.regs[edx] = cell{}, cell{v: bin(op, b, number(int64(uint32(a.num)), 4))} //nolint:gosec // G115: 32 bits
++	l.st.flags = nil
++	return true
++}
++
++// divisor is the d for which multiplying by m and shifting by 32+s divides by d, and 0 when there is none.
++func divisor(m int64, s int) int64 {
++	if m <= 0 || s < 0 || s > 30 {
++		return 0
++	}
++	power := int64(1) << (32 + s)
++	d := int64(math.Round(float64(power) / float64(m)))
++	if d < 3 || d > math.MaxInt32 || (power+d-1)/d != m {
++		return 0
++	}
++	return d
++}
++
++// shiftedQuotient is x / d for the unsigned high half h shifted right by s.
++func shiftedQuotient(h, by *value) *value {
++	if h.kind != operation || h.op != highUnsigned || by.kind != constant {
++		return nil
++	}
++	if d := divisor(h.b.num, int(by.num)); d != 0 {
++		return bin("/u", h.a, number(d, 4))
++	}
++	return nil
++}
++
++// signedQuotient is x / d for q + (q >> 31), where q is the signed high half of x times m, with x added back when m
++// does not fit a signed word, and shifted.
++func signedQuotient(q, sign *value) *value {
++	if sign.kind != operation || sign.op != ">>u" || !sign.b.is(31) || sign.a != q && !same(sign.a, q) {
++		return nil
++	}
++	h, s := q, 0
++	if h.kind == operation && h.op == ">>" && h.b.kind == constant {
++		h, s = h.a, int(h.b.num)
++	}
++	added := h.kind == operation && h.op == "+" && h.a.kind == operation && h.a.op == highSigned && same(h.a.a, h.b)
++	if added {
++		h = h.a
++	}
++	if h.kind != operation || h.op != highSigned || added != (h.b.num > math.MaxInt32) {
++		return nil
++	}
++	if d := divisor(h.b.num, s); d != 0 {
++		return bin("/", h.a, number(d, 4))
++	}
++	return nil
++}
+diff --git a/internal/adapters/x86/draft/magic_test.go b/internal/adapters/x86/draft/magic_test.go
+new file mode 100644
+index 0000000..49aebdb
+--- /dev/null
++++ b/internal/adapters/x86/draft/magic_test.go
+@@ -0,0 +1,28 @@
++package draft
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestADivisionByAConstantIsReadFromItsMultiplication(t *testing.T) {
++	load := []byte{0x8b, 0x4c, 0x24, 0x04}                         // mov ecx,[esp+4]
++	sign := []byte{0x8b, 0xc2, 0xc1, 0xe8, 0x1f, 0x03, 0xc2, 0xc3} // mov eax,edx; shr eax,31; add eax,edx; ret
++	cases := map[string]struct {
++		code []byte
++		want string
++	}{
++		"by 3":  {join2(load, []byte{0xb8, 0x56, 0x55, 0x55, 0x55, 0xf7, 0xe9}, sign), "return p1 / 3;"},
++		"by 10": {join2(load, []byte{0xb8, 0x67, 0x66, 0x66, 0x66, 0xf7, 0xe9, 0xc1, 0xfa, 0x02}, sign), "return p1 / 0xa;"},
++		"by 7, with the number added back": {
++			join2(load, []byte{0xb8, 0x93, 0x24, 0x49, 0x92, 0xf7, 0xe9, 0x03, 0xd1, 0xc1, 0xfa, 0x02}, sign), "return p1 / 7;"},
++		"an unsigned number by 3": {
++			join2(load, []byte{0xb8, 0xab, 0xaa, 0xaa, 0xaa, 0xf7, 0xe1, 0xd1, 0xea, 0x8b, 0xc2, 0xc3}), "return (unsigned int)p1 / 3;"},
++	}
++	for name, c := range cases {
++		_, body := drafted(t, program(false, map[uint32][]byte{0: c.code}))
++		if !strings.Contains(body, c.want) {
++			t.Errorf("%s: %s", name, body)
++		}
++	}
++}
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index 7931ffb..fdf8e2b 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -129,6 +129,9 @@ func (l *lifter) step(x *inst) {
+ 		if d := halved(a, by); d != nil && x.Op == x86asm.SAR {
+ 			v = d
+ 		}
++		if d := shiftedQuotient(a, by); d != nil && x.Op == x86asm.SHR {
++			v = d
++		}
+ 		l.write(x, v)
+ 		l.result(x, v)
+ 	case x86asm.NEG, x86asm.NOT:
+@@ -176,7 +179,11 @@ func (l *lifter) step(x *inst) {
+ 		st.flags = &flagState{kind: "test", a: bin("&", a, l.read1(x, 1, size)), b: number(0, size)}
+ 	case x86asm.CDQ:
+ 		st.regs[edx] = cell{v: bin(">>", l.get(eax, 4, false), number(31, 4))}
+-	case x86asm.DIV, x86asm.IDIV, x86asm.MUL:
++	case x86asm.MUL:
++		if !l.highMultiply(x) {
++			l.divide(x)
++		}
++	case x86asm.DIV, x86asm.IDIV:
+ 		l.divide(x)
+ 	case x86asm.MOVSB, x86asm.MOVSW, x86asm.MOVSD, x86asm.STOSB, x86asm.STOSW, x86asm.STOSD, x86asm.SCASB, x86asm.CMPSB, x86asm.CMPSD:
+ 		l.block(x)
+@@ -454,6 +461,9 @@ func (l *lifter) arithmetic(x *inst) {
+ 		return
+ 	}
+ 	if x.Op == x86asm.IMUL && x.Args[1] == nil {
++		if l.highMultiply(x) {
++			return
++		}
+ 		refuse("a long multiplication")
+ 	}
+ 	if x.Op == x86asm.IMUL && x.Args[2] != nil {
+@@ -491,6 +501,15 @@ func (l *lifter) arithmetic(x *inst) {
+ 	}
+ 	a, b := l.read1(x, 0, size), l.read1(x, 1, size)
+ 	v := bin(operators[x.Op], a, b)
++	if x.Op == x86asm.ADD {
++		if d := signedQuotient(a, b); d != nil {
++			v = d
++		} else if d := signedQuotient(b, a); d != nil {
++			v = d
++		} else if b.kind == operation && b.op == highSigned && same(a, b.a) {
++			v = bin("+", b, a)
++		}
++	}
+ 	if x.Op == x86asm.AND && size == 4 { // c ? p : 0 is a pointer when p is
+ 		if maskOf(a) != nil {
+ 			join(v.typ, b.typ)
+diff --git a/internal/adapters/x86/draft/text.go b/internal/adapters/x86/draft/text.go
+index 4a39de9..9dffab4 100644
+--- a/internal/adapters/x86/draft/text.go
++++ b/internal/adapters/x86/draft/text.go
+@@ -156,6 +156,9 @@ func (w *writer) expr(v *value) *csrc.Expr {
+ 	case load:
+ 		return w.memory(v)
+ 	case operation:
++		if v.op == highSigned || v.op == highUnsigned {
++			refuse("a long multiplication")
++		}
+ 		return w.operation(v)
+ 	case unary:
+ 		return csrc.Un(v.op, w.integer(v.a))
+-- 
+2.43.0
+

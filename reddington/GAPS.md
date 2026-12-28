@@ -126,3 +126,9 @@ every time. `--pick-least` sets the floor; the maintainer asked for 5 here.
 
 0019: `draft` refused functions that call an engine member on their own object, or that push its arguments before an
 earlier call. Refusals for this went from 96 to 20 and drafted functions from 1604 to 1668.
+
+0020: `draft` refused every division by a constant as a long multiplication. It now reads `x / d` back from the
+multiply and shift. Such refusals went from 21 to 2 and drafted functions from 1668 to 1685.
+
+0021: DISTANCE counted a shifted `[esp+N]` offset as a wrong instruction, so one extra local made a near match rank far
+away. Such offsets now count under slots only. Distances from a gate with this patch are not comparable with the kit gate.
