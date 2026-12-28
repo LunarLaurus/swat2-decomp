@@ -123,3 +123,6 @@ Over the decompiled program: sources written went from 918 to 1106, open functio
 
 0018: `pick` wrote a first attempt only when a tenth of its bytes were right. Hard functions then start from nothing
 every time. `--pick-least` sets the floor; the maintainer asked for 5 here.
+
+0019: `draft` refused functions that call an engine member on their own object, or that push its arguments before an
+earlier call. Refusals for this went from 96 to 20 and drafted functions from 1604 to 1668.

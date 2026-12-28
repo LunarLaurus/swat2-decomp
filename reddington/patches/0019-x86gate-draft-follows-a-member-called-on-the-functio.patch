@@ -1,0 +1,181 @@
+From 2031eac5a6213451c430f8d5aa79721adf7d03b4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 08:00:00 +0000
+Subject: [PATCH] x86gate: draft follows a member called on the function's own
+ object
+
+A function whose only use of ecx is to call an imported member on it was
+not taken for a method, so the call had no object and the function was
+refused. Arguments pushed early for such a call were also given to the
+call before it. The object is cast to the class the member's name gives,
+and the gate judges the draft as any other.
+---
+ docs/X86-GATE.md                              |  5 +--
+ internal/adapters/x86/draft/member_test.go    | 11 +++---
+ .../adapters/x86/draft/membercall_test.go     | 21 ++++++++++++
+ internal/adapters/x86/draft/program.go        | 15 ++++++++
+ internal/adapters/x86/draft/step.go           | 34 ++++++++++++++++++-
+ 5 files changed, 78 insertions(+), 8 deletions(-)
+ create mode 100644 internal/adapters/x86/draft/membercall_test.go
+
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index f235cc3..73ca1a8 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -477,8 +477,9 @@ how the program's functions are called: arguments on the stack, an object in `ec
+   Microsoft C++ name (`?Add@CThing@@QAEHH@Z`) is written as a call on its object: the class is declared
+   `class __declspec(dllimport) CThing { public: int Add(int); };` and the call is `((class CThing *)p1)->Add(3)`. Only
+   members with a plain class name and parameters and a result of the basic types, pointers and references are read; any
+-  other imported name is called as a free function, as before. A member that the function calls on its own incoming
+-  `ecx`, or with more arguments than it pushed, makes the function refused.
++  other imported name is called as a free function, as before. A function that calls a member while `ecx` is as it
++  came is drafted as a method that passes its own object on. A member called with more arguments than the function pushed
++  makes it refused.
+ - **A draft is a guess.** Names, and types that the code does not show, are invented. What cannot be told for certain is said
+   approximately, because a wrong draft costs a few compiles: only the gate accepts a source.
+ - **Output.** `src/` holds up to eight drafts of a function: with and without a returned value, with a value read twice or
+diff --git a/internal/adapters/x86/draft/member_test.go b/internal/adapters/x86/draft/member_test.go
+index 64b4fea..0fe305f 100644
+--- a/internal/adapters/x86/draft/member_test.go
++++ b/internal/adapters/x86/draft/member_test.go
+@@ -63,13 +63,14 @@ func TestAnArgumentOfAnotherTypeIsCastToIt(t *testing.T) {
+ 	}
+ }
+ 
+-// The object must be something the function made: its own incoming ecx says nothing of the class.
+-func TestAMemberCalledOnTheIncomingECXIsRefused(t *testing.T) {
++// A function that calls a member while ecx is as it came passes its own object on: it is a method, and the object is
++// cast to the class the member's name gives.
++func TestAMemberCalledOnTheIncomingECXIsCalledOnTheFunctionsObject(t *testing.T) {
+ 	// push 3; call [0x41010c]; ret
+ 	code := []byte{0x6a, 0x03, 0xff, 0x15, 0x0c, 0x01, 0x41, 0x00, 0xc3}
+-	_, err := memberProgram("?Add@CThing@@QAEHH@Z", map[uint32][]byte{0: code}).Draft(0x401000)
+-	if err == nil || !strings.Contains(err.Error(), "imported class") {
+-		t.Fatalf("got %v", err)
++	got := whole(t, memberProgram("?Add@CThing@@QAEHH@Z", map[uint32][]byte{0: code}))
++	if !strings.Contains(got, "(class CThing *)") || !strings.Contains(got, "->Add(3)") {
++		t.Fatal(got)
+ 	}
+ }
+ 
+diff --git a/internal/adapters/x86/draft/membercall_test.go b/internal/adapters/x86/draft/membercall_test.go
+new file mode 100644
+index 0000000..a86a23a
+--- /dev/null
++++ b/internal/adapters/x86/draft/membercall_test.go
+@@ -0,0 +1,21 @@
++package draft
++
++import (
++	"testing"
++
++	"golang.org/x/arch/x86/x86asm"
++)
++
++func TestACallThroughAMemberSlotIsKnownByItsName(t *testing.T) {
++	p := &Program{imports: map[uint32]string{0x1000: "?Set@CThing@@QAEXHH@Z", 0x1004: "printf"}}
++	call := func(slot int64) *inst {
++		return &inst{Inst: x86asm.Inst{Op: x86asm.CALL, Args: x86asm.Args{x86asm.Mem{Disp: slot}}}}
++	}
++	if !p.callsMember(call(0x1000)) || p.callsMember(call(0x1004)) {
++		t.Fatal("the member slot was not told apart")
++	}
++	l := &lifter{p: p}
++	if n, ok := l.memberNeed(call(0x1000)); !ok || n != 2 {
++		t.Fatalf("need %d %v", n, ok)
++	}
++}
+diff --git a/internal/adapters/x86/draft/program.go b/internal/adapters/x86/draft/program.go
+index 432f2fd..93c8f54 100644
+--- a/internal/adapters/x86/draft/program.go
++++ b/internal/adapters/x86/draft/program.go
+@@ -524,6 +524,11 @@ func (p *Program) takes(entry uint32, f *flow, r int) bool {
+ 				written = true
+ 				break
+ 			}
++			// A member that a library exports takes its object in ecx: a call of one while ecx is still as it came
++			// passes this function's own object on.
++			if r == ecx && x.Op == x86asm.CALL && p.callsMember(x) {
++				return true
++			}
+ 			if reads.has(r) {
+ 				return true
+ 			}
+@@ -539,6 +544,16 @@ func (p *Program) takes(entry uint32, f *flow, r int) bool {
+ 	return false
+ }
+ 
++// callsMember reports whether x calls, through its slot, an imported member function that is not static.
++func (p *Program) callsMember(x *inst) bool {
++	m, ok := x.Args[0].(x86asm.Mem)
++	if !ok || m.Base != 0 || m.Index != 0 {
++		return false
++	}
++	_, member := parseMember(p.imports[uint32(m.Disp)]) //nolint:gosec // G115: an address
++	return member
++}
++
+ // stackArguments counts the stack arguments a function reads, by following the stack pointer.
+ func (p *Program) stackArguments(entry uint32, f *flow) int {
+ 	type at struct {
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index ce7002c..7931ffb 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -1018,12 +1018,43 @@ func (l *lifter) owed(at uint32) int {
+ 					need = sh.stack
+ 				}
+ 			}
++			// An imported member says in its name how many arguments it takes.
++			if n, ok := l.memberNeed(y); ok {
++				need = n
++			}
+ 			return max(0, need-pushes)
+ 		}
+ 	}
+ 	return 0
+ }
+ 
++// memberNeed is the number of arguments of the imported member function that x calls through its slot.
++func (l *lifter) memberNeed(x *inst) (int, bool) {
++	m, ok := x.Args[0].(x86asm.Mem)
++	if !ok || m.Base != 0 || m.Index != 0 {
++		return 0, false
++	}
++	found, ok := parseMember(l.p.imports[uint32(m.Disp)]) //nolint:gosec // G115: an address
++	if !ok {
++		return 0, false
++	}
++	return len(found.params), true
++}
++
++// owedMember is owed when the next call is of an imported member, whose name says how many arguments it takes; a
++// call that only shares its cleanup with a later one says nothing.
++func (l *lifter) owedMember(at uint32) int {
++	for y := l.p.inst(at); y != nil && !y.last() && conditions[y.Op] == ""; y = l.p.inst(y.next) {
++		if y.Op == x86asm.CALL {
++			if _, ok := l.memberNeed(y); ok {
++				return l.owed(at)
++			}
++			return 0
++		}
++	}
++	return 0
++}
++
+ // indirect follows a call through a pointer: of an import, or of a value.
+ func (l *lifter) indirect(x *inst) {
+ 	st := l.st
+@@ -1064,7 +1095,8 @@ func (l *lifter) indirect(x *inst) {
+ 	}
+ 	n := l.cleanup(x)
+ 	if n < 0 {
+-		n = l.waiting()
++		// Arguments pushed early for a member that follows are not this call's.
++		n = max(0, l.waiting()-l.owedMember(x.next))
+ 		c.std = n > 0 && !runtimeLibrary(c.name) // several calls' arguments can be cleaned up at once
+ 	}
+ 	n = min(n, l.waiting())
+-- 
+2.43.0
+
