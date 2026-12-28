@@ -5613,3 +5613,83 @@ address = "0x00407530"
 [[symbol]]
 name = "?g_005d2090@@3UChoice@@A"
 address = "0x005d2090"
+
+[[symbol]]
+name = "??0C00425590@@QAE@HHHHHHH@Z"
+address = "0x00425590"
+
+[[symbol]]
+name = "??0C00418ae0@@QAE@HHH@Z"
+address = "0x00418ae0"
+
+[[symbol]]
+name = "??0C0043f260@@QAE@PAUS00419070@@PAUNode@@PAU0@@Z"
+address = "0x0043f260"
+
+[[symbol]]
+name = "??3Node@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C0043f260@@QAE@PAUS00438a30@@PAUNode@@PAU0@@Z"
+address = "0x0043f260"
+
+[[symbol]]
+name = "??0C004383d0@@QAE@HHH@Z"
+address = "0x004383d0"
+
+[[symbol]]
+name = "??_7S004b9490@@6B@"
+address = "0x0054d898"
+
+[[symbol]]
+name = "??_7S004b8cb0@@6B@"
+address = "0x0054d838"
+
+[[symbol]]
+name = "??3C00407530@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??_7CBrush@@6B@"
+address = "0x00546270"
+
+[[symbol]]
+name = "??_C@_0L@CFEH@Click4?4wav?$AA@"
+address = "0x00586c1c"
+
+[[symbol]]
+name = "??_C@_0BG@NLCE@Terr_Alleg_Button?4wav?$AA@"
+address = "0x00586c04"
+
+[[symbol]]
+name = "??_7S004c3310@@6B@"
+address = "0x0054dd30"
+
+[[symbol]]
+name = "??_7S004c7ca0@@6B@"
+address = "0x0054df88"
+
+[[symbol]]
+name = "??_7S004c0d20@@6B@"
+address = "0x0054dc10"
+
+[[symbol]]
+name = "??_7S00526330@@6B@"
+address = "0x00552900"
+
+[[symbol]]
+name = "??_C@_09MMKL@Shot1?4wav?$AA@"
+address = "0x00583f84"
+
+[[symbol]]
+name = "??_C@_0N@KNOA@TerrMain?4wav?$AA@"
+address = "0x005c0658"
+
+[[symbol]]
+name = "??_C@_0L@IFGC@Click5?4wav?$AA@"
+address = "0x005c0668"
+
+[[symbol]]
+name = "??_7S004bdde0@@6B@"
+address = "0x0054daf0"
