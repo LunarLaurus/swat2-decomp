@@ -1,19 +1,20 @@
-// 0x0045d190 OPEN flags=/O2 size=56
-// OPEN: DIFFERENT size differs: the object's function "?fn_0045d190@S1@@QAEXXZ" is 64 bytes, declared 56 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=6 size=8 slots=0 regs_local=0 regs_eval=0 bytes=2
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; void fn_0045d190(void); };
-struct S2 { int f0; int f4; int f8; int fc; };
-extern "C" __declspec(dllimport) int InvalidateRect(int, S2 *, int);
+// 0x0045d190 MATCH flags=/O2 size=56
+#include <windows.h>
 
-void S1::fn_0045d190(void)
+// The class name is a guess. m_hWnd is where MFC's CWnd keeps it.
+struct C_0045d190 {
+    // STAND-IN: C_0045d190, members before the window handle at +0x0, unknown
+    char unknown0[0x20];
+    HWND m_hWnd;
+    void fn_0045d190();
+};
+
+void C_0045d190::fn_0045d190()
 {
-    S2 loc16;
-
-    loc16.f0 = 0x41;
-    loc16.f4 = 0x1e;
-    loc16.f8 = 0x8c;
-    loc16.fc = 0x28;
-    InvalidateRect(this->f20, &loc16, 1);
+    RECT r;
+    r.left = 65;
+    r.top = 30;
+    r.right = 140;
+    r.bottom = 40;
+    InvalidateRect(m_hWnd, &r, TRUE);
 }
