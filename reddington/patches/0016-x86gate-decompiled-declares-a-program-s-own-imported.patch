@@ -1,0 +1,675 @@
+From c0263cd75fa97354786951f8da967f02884ac7d5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 05:37:20 +0000
+Subject: [PATCH] x86gate: decompiled declares a program's own imported
+ functions
+
+A program's libraries of its own have no header. Each imported C++ name
+says what the function takes, so a candidate declares what it calls, and
+calls a member on its object. Two repairs: an overload the text does not
+name takes the widest integer, and a pointer given for a reference is
+dereferenced. The name of the refused function is now read correctly from
+a full signature. Candidates that never compile are kept in out/refused.
+---
+ cmd/reddington-x86gate/decompiled.go          |  38 +++++
+ .../adapters/x86/decompiled/decompiled.go     |  70 +++++++--
+ .../x86/decompiled/decompiled_test.go         |  38 +++++
+ internal/adapters/x86/decompiled/engine.go    | 135 ++++++++++++++++++
+ internal/adapters/x86/decompiled/frames.go    |  49 ++++++-
+ internal/adapters/x86/draft/declare.go        |  91 ++++++++++++
+ internal/adapters/x86/draft/declare_test.go   |  26 ++++
+ 7 files changed, 436 insertions(+), 11 deletions(-)
+ create mode 100644 internal/adapters/x86/decompiled/engine.go
+ create mode 100644 internal/adapters/x86/draft/declare.go
+ create mode 100644 internal/adapters/x86/draft/declare_test.go
+
+diff --git a/cmd/reddington-x86gate/decompiled.go b/cmd/reddington-x86gate/decompiled.go
+index 83076d5..b20b45f 100644
+--- a/cmd/reddington-x86gate/decompiled.go
++++ b/cmd/reddington-x86gate/decompiled.go
+@@ -16,6 +16,7 @@ import (
+ 	"reddington/internal/adapters/x86/census"
+ 	"reddington/internal/adapters/x86/decompiled"
+ 	"reddington/internal/adapters/x86/gate"
++	"reddington/internal/adapters/x86/pe"
+ 	"reddington/internal/settings"
+ )
+ 
+@@ -31,6 +32,7 @@ type adopting struct {
+ 	path    string
+ 	source  string
+ 	done    bool
++	refused string // the compiler's last word on a candidate that never compiled
+ }
+ 
+ // runDecompiled turns a decompiler's output into candidate sources: <out>/typed with the callees' signatures learned from the
+@@ -79,6 +81,26 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 			}
+ 		}
+ 	}
++	target, err := os.ReadFile(*c.target)
++	if err != nil {
++		return fail(err)
++	}
++	img, err := pe.Parse(target)
++	if err != nil {
++		return fail(err)
++	}
++	imports, err := img.Imports()
++	if err != nil {
++		return fail(err)
++	}
++	for _, name := range imports {
++		// A slot is named by its library, a "!" and the function.
++		_, bare, found := strings.Cut(name, "!")
++		if !found {
++			bare = name
++		}
++		learned.Import(bare)
++	}
+ 	matched, err := gate.LoadFunctions(*c.functions, "")
+ 	if err != nil {
+ 		return fail(err)
+@@ -168,6 +190,7 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 				compiled++
+ 				continue
+ 			}
++			a.refused = failed.Output
+ 			src, ok := decompiled.Repair(a.source, failed.Output)
+ 			if !ok {
+ 				continue
+@@ -182,8 +205,13 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 			break
+ 		}
+ 	}
++	// What stays refused is kept apart, with the compiler's words, for the
++	// next rule of the converter to be written from.
+ 	for _, a := range all {
+ 		if !a.done {
++			if err := keepRefused(*out, a); err != nil {
++				return fail(err)
++			}
+ 			if err := os.Remove(a.path); err != nil && !errors.Is(err, os.ErrNotExist) {
+ 				return fail(err)
+ 			}
+@@ -209,3 +237,13 @@ func loadList(c *common, list string, stderr io.Writer) (gate.Config, []gate.Fun
+ 	*c.functions = tmp.Name()
+ 	return c.load(stderr)
+ }
++
++// keepRefused writes <out>/refused/<name>: the compiler's output and the source.
++func keepRefused(out string, a *adopting) error {
++	dir := filepath.Join(out, "refused")
++	if err := os.MkdirAll(dir, 0o750); err != nil {
++		return err
++	}
++	text := "/*\n" + strings.ReplaceAll(a.refused, "*/", "* /") + "\n*/\n" + a.source
++	return os.WriteFile(filepath.Join(dir, filepath.Base(a.path)), []byte(text), 0o600)
++}
+diff --git a/internal/adapters/x86/decompiled/decompiled.go b/internal/adapters/x86/decompiled/decompiled.go
+index 62cf6d2..6870f95 100644
+--- a/internal/adapters/x86/decompiled/decompiled.go
++++ b/internal/adapters/x86/decompiled/decompiled.go
+@@ -10,6 +10,8 @@ import (
+ 	"sort"
+ 	"strconv"
+ 	"strings"
++
++	"reddington/internal/adapters/x86/draft"
+ )
+ 
+ // Proto is what is known of a function: how it is declared.
+@@ -20,7 +22,8 @@ type Proto struct {
+ // Learned is what the project's own sources say: prototypes by address, and the classes that may be called on.
+ type Learned struct {
+ 	Protos  map[uint32]Proto
+-	Classes map[string]bool // imported classes, from the ordinal names
++	Classes map[string]bool              // imported classes, from the ordinal names
++	Members map[string][]*draft.Declared // imported by name from the program's own libraries, by Class::Method
+ }
+ 
+ // plain are the types a learned prototype may use: a candidate declares nothing else.
+@@ -82,7 +85,7 @@ var (
+ 	classRe   = regexp.MustCompile(`\bC[A-Z]\w+\b`)
+ )
+ 
+-const typedefs = "typedef char undefined; typedef char undefined1; typedef short undefined2; typedef int undefined4; " +
++const typedefs = "typedef unsigned char uchar; typedef char undefined; typedef char undefined1; typedef short undefined2; typedef int undefined4; " +
+ 	"typedef __int64 undefined8; typedef unsigned int uint; typedef unsigned short ushort; typedef unsigned char byte; " +
+ 	"typedef unsigned long ulong; typedef int code(...);\n"
+ 
+@@ -117,11 +120,13 @@ func (l *Learned) Convert(text string, address uint32, size int, flags string, t
+ 	if !ok {
+ 		return "", fmt.Errorf("a constructor or destructor call")
+ 	}
++	body, imported := l.importedCalls(body)
+ 	body, virtuals, ok := virtualCalls(body)
+ 	if !ok {
+ 		return "", fmt.Errorf("a call through a pointer that could not be read")
+ 	}
+ 	var decls strings.Builder
++	decls.WriteString(imported)
+ 	decls.WriteString(virtuals)
+ 	seen := map[string]bool{}
+ 	for _, c := range calledRe.FindAllStringSubmatch(body, -1) {
+@@ -166,6 +171,9 @@ func (l *Learned) Convert(text string, address uint32, size int, flags string, t
+ 	case windowsRe.MatchString(whole):
+ 		pre.WriteString("#include <windows.h>\n")
+ 	}
++	if strings.Contains(body, "_mbs") {
++		pre.WriteString("#include <mbstring.h>\n")
++	}
+ 	if crtRe.MatchString(body) {
+ 		pre.WriteString("#include <string.h>\n")
+ 	}
+@@ -323,6 +331,7 @@ var (
+ 	assignRe   = regexp.MustCompile(`^(\s*(?:return\s+|[^=;]*[^=!<>+\-*/|&^]=(?:[ \t]*)))([^=].*);\s*$`)
+ 	parameter  = regexp.MustCompile(`'([^']*)' : cannot convert parameter (\d+) from '[^']*' to '([^']*)'`)
+ 	doneRe     = regexp.MustCompile(`[;{}]\s*$`)
++	givenRe    = regexp.MustCompile(`cannot convert parameter \d+ from '([^']*)'`)
+ )
+ 
+ // Repair adds the casts the compiler's errors ask for. errors are the compiler's output; ok is false when nothing changed.
+@@ -355,19 +364,30 @@ func Repair(source, errors string) (string, bool) {
+ 					repaired = fmt.Sprintf("%s(%s)(%s);", a[1], to, strings.TrimRight(a[2], " "))
+ 				}
+ 			}
++		case "C2668":
++			// The text does not say which overload was called. The widest
++			// integer is one of them, and the gate judges the choice.
++			if len(types) >= 1 {
++				repaired = widen(statement, types[0][1])
++			}
+ 		case "C2664":
+ 			p := parameter.FindStringSubmatch(m[3])
+ 			if p == nil {
+ 				break
+ 			}
+-			name := p[1][strings.LastIndex(p[1], ":")+1:]
++			signature, _, _ := strings.Cut(p[1], "(")
++			name := signature[strings.LastIndexAny(signature, ": ")+1:]
+ 			k, _ := strconv.Atoi(p[2])
+ 			to := strings.TrimSpace(strings.ReplaceAll(p[3], "__cdecl", ""))
+-			at := strings.Index(statement, name+"(")
+-			if at < 0 {
++			open := -1
++			if at := strings.Index(statement, name+"("); at >= 0 {
++				open = at + len(name)
++			} else if d := regexp.MustCompile(`^\s*` + regexp.QuoteMeta(name) + ` \w+\(`).FindString(statement); d != "" {
++				open = len(d) - 1 // an object declared with its constructor's arguments
++			}
++			if open < 0 {
+ 				break
+ 			}
+-			open := at + len(name)
+ 			last := closing(statement, open)
+ 			if last < 0 {
+ 				break
+@@ -376,9 +396,15 @@ func Repair(source, errors string) (string, bool) {
+ 			if k < 1 || k > len(args) {
+ 				break
+ 			}
+-			if ref, isRef := strings.CutSuffix(to, "&"); isRef {
++			ref, isRef := strings.CutSuffix(to, "&")
++			from := givenRe.FindStringSubmatch(m[3])
++			switch {
++			case isRef && from != nil && bare(from[1]) == bare(ref)+" *":
++				// A pointer where the object is taken: the decompiler shows references as pointers.
++				args[k-1] = "*(" + args[k-1] + ")"
++			case isRef:
+ 				args[k-1] = fmt.Sprintf("*(%s *)&(%s)", strings.TrimSpace(ref), args[k-1])
+-			} else {
++			default:
+ 				args[k-1] = fmt.Sprintf("(%s)(%s)", to, args[k-1])
+ 			}
+ 			repaired = statement[:open+1] + strings.Join(args, ", ") + statement[last:]
+@@ -394,3 +420,31 @@ func Repair(source, errors string) (string, bool) {
+ 	}
+ 	return strings.Join(lines, "\n"), len(changed) > 0
+ }
++
++// bare is a type without the words that do not change what it names.
++func bare(t string) string {
++	t = strings.TrimSpace(t)
++	for _, word := range []string{"const ", "class ", "struct "} {
++		t = strings.ReplaceAll(t, word, "")
++	}
++	return t
++}
++
++// widen casts the last argument of the call of name to unsigned long.
++func widen(statement, name string) string {
++	at := strings.Index(statement, name+"(")
++	if at < 0 {
++		return statement
++	}
++	open := at + len(name)
++	last := closing(statement, open)
++	if last < 0 {
++		return statement
++	}
++	args := arguments(statement[open+1 : last])
++	if len(args) == 0 || strings.HasPrefix(args[len(args)-1], "(unsigned long)") {
++		return statement
++	}
++	args[len(args)-1] = "(unsigned long)(" + args[len(args)-1] + ")"
++	return statement[:open+1] + strings.Join(args, ", ") + statement[last:]
++}
+diff --git a/internal/adapters/x86/decompiled/decompiled_test.go b/internal/adapters/x86/decompiled/decompiled_test.go
+index 58e51c1..f0ac15c 100644
+--- a/internal/adapters/x86/decompiled/decompiled_test.go
++++ b/internal/adapters/x86/decompiled/decompiled_test.go
+@@ -59,6 +59,7 @@ func TestConvertWritesLocalObjectsAsDeclarations(t *testing.T) {
+   ExceptionList = &local_c;
+   CString::CString((CString *)&local_10);
+   local_4 = 0;
++  local_4._0_1_ = 1;
+   FUN_00402000(local_10);
+   local_4 = 0xffffffff;
+   CString::~CString((CString *)&local_10);
+@@ -81,3 +82,40 @@ func TestConvertWritesLocalObjectsAsDeclarations(t *testing.T) {
+ 		}
+ 	}
+ }
++
++func TestLocalObjectsWritesATypedCollectionAndItsFields(t *testing.T) {
++	body := "\n  int local_1c;\n  int local_18;\n  undefined **local_20;\n  void *local_c;\n" +
++		"  local_c = ExceptionList;\n  ExceptionList = &local_c;\n" +
++		"  CObArray::CObArray((CObArray *)&local_20);\n  local_20 = &PTR_LAB_00500000;\n" +
++		"  fn_00402000(local_1c,local_18);\n  CObArray::~CObArray((CObArray *)&local_20);\n  ExceptionList = local_c;\n"
++	got, err := localObjects(body)
++	if err != nil {
++		t.Fatal(err)
++	}
++	want := "\n  CTypedPtrArray<CObArray, CObject*> local_20;\n  fn_00402000((int)local_20.GetData(),local_20.GetSize());\n"
++	if got != want {
++		t.Fatalf("got %q", got)
++	}
++}
++
++func TestImportedCallsDeclaresWhatIsCalled(t *testing.T) {
++	var l Learned
++	l.Import("?Get@CThing@@QAEEH@Z")
++	l.Import("?All@CThing@@SAPAVCOther@@XZ")
++	body, decls := l.importedCalls("x = CThing::Get(p,1); y = CThing::All();")
++	if body != "x = ((CThing *)(p))->Get(1); y = CThing::All();" {
++		t.Fatal(body)
++	}
++	for _, want := range []string{"class COther;", "unsigned char Get(int);", "static class COther * All(void);"} {
++		if !strings.Contains(decls, want) {
++			t.Fatalf("missing %q in %s", want, decls)
++		}
++	}
++}
++
++func TestRepairDereferencesAPointerGivenForAReference(t *testing.T) {
++	src, ok := Repair("  CString a(b);\n", "x.cpp(1) : error C2664: 'CString::CString(const class CString &)' : cannot convert parameter 1 from 'class CString *' to 'const class CString &'")
++	if !ok || src != "  CString a(*(b));\n" {
++		t.Fatalf("%v %q", ok, src)
++	}
++}
+diff --git a/internal/adapters/x86/decompiled/engine.go b/internal/adapters/x86/decompiled/engine.go
+new file mode 100644
+index 0000000..698fc99
+--- /dev/null
++++ b/internal/adapters/x86/decompiled/engine.go
+@@ -0,0 +1,135 @@
++package decompiled
++
++import (
++	"fmt"
++	"regexp"
++	"slices"
++	"strings"
++
++	"reddington/internal/adapters/x86/draft"
++)
++
++// The classes a program imports from its own libraries have no header. Their
++// names say what each function takes, so a candidate declares what it calls.
++
++// Import adds the member function that name declares, unless its class is one the compiler's headers have.
++func (l *Learned) Import(name string) {
++	m, ok := draft.Declare(name)
++	if !ok || l.Classes[m.Class] {
++		return
++	}
++	if l.Members == nil {
++		l.Members = map[string][]*draft.Declared{}
++	}
++	key := m.Class + "::" + m.Method
++	if m.Class == "" {
++		key = m.Method
++	}
++	l.Members[key] = append(l.Members[key], m)
++}
++
++// importedCalls writes "Class::Method(object, args)" as a call on the object, and returns the declarations of what is
++// called. A static function keeps its form.
++func (l *Learned) importedCalls(body string) (string, string) {
++	used := map[string][]string{}
++	types := map[string]string{}
++	free := l.freeCalls(body, types)
++	body = l.qualifyStatics(body)
++	pos := 0
++	for {
++		m := scopedRe.FindStringSubmatchIndex(body[pos:])
++		if m == nil {
++			break
++		}
++		start, end := pos+m[0], pos+m[1]
++		key := body[pos+m[2]:pos+m[3]] + "::" + body[pos+m[4]:pos+m[5]]
++		known := l.Members[key]
++		pos = end
++		if len(known) == 0 {
++			continue
++		}
++		for _, d := range known {
++			if !slices.Contains(used[d.Class], d.Declaration) {
++				used[d.Class] = append(used[d.Class], d.Declaration)
++			}
++			types[d.Class] = "class"
++			for name, kind := range d.Types {
++				if !l.Classes[name] && types[name] == "" {
++					types[name] = kind
++				}
++			}
++		}
++		if known[0].Static {
++			continue
++		}
++		last := closing(body, end-1)
++		if last < 0 {
++			continue
++		}
++		args := arguments(body[end:last])
++		if len(args) == 0 {
++			continue
++		}
++		body = body[:start] + fmt.Sprintf("((%s *)(%s))->%s(%s)", known[0].Class, args[0], known[0].Method,
++			strings.Join(args[1:], ",")) + body[last+1:]
++		pos = start
++	}
++	var out strings.Builder
++	names := make([]string, 0, len(types))
++	for name := range types {
++		names = append(names, name)
++	}
++	slices.Sort(names)
++	for _, name := range names {
++		if name != "tagPOINT" && name != "tagRECT" && name != "tagSIZE" { // windows.h has these
++			fmt.Fprintf(&out, "%s %s;\n", types[name], name)
++		}
++	}
++	for _, name := range free {
++		fmt.Fprintf(&out, "__declspec(dllimport) %s\n", name)
++	}
++	for _, name := range names {
++		if len(used[name]) > 0 {
++			fmt.Fprintf(&out, "class __declspec(dllimport) %s { public: %s };\n", name, strings.Join(used[name], " "))
++		}
++	}
++	return body, out.String()
++}
++
++// qualifyStatics names the class of a static function that is called without one, where only one class has that name.
++func (l *Learned) qualifyStatics(body string) string {
++	owners := map[string][]string{}
++	for _, known := range l.Members {
++		if known[0].Static && known[0].Class != "" {
++			owners[known[0].Method] = append(owners[known[0].Method], known[0].Class)
++		}
++	}
++	for method, classes := range owners {
++		if len(classes) != 1 || !strings.Contains(body, method+"(") {
++			continue
++		}
++		re := regexp.MustCompile(`(^|[^\w:>.])` + regexp.QuoteMeta(method) + `\(`)
++		body = re.ReplaceAllString(body, "${1}"+classes[0]+"::"+method+"(")
++	}
++	return body
++}
++
++// freeCalls declares the functions of no class that the body calls, and adds the types they name.
++func (l *Learned) freeCalls(body string, types map[string]string) []string {
++	var out []string
++	for key, known := range l.Members {
++		if known[0].Class != "" || !regexp.MustCompile(`(^|[^\w:>.])`+regexp.QuoteMeta(key)+`\(`).MatchString(body) {
++			continue
++		}
++		for _, d := range known {
++			out = append(out, d.Declaration)
++			for name, kind := range d.Types {
++				if !l.Classes[name] {
++					types[name] = kind
++				}
++			}
++		}
++	}
++	slices.Sort(out)
++	return out
++}
+diff --git a/internal/adapters/x86/decompiled/frames.go b/internal/adapters/x86/decompiled/frames.go
+index f4fda88..b164fcf 100644
+--- a/internal/adapters/x86/decompiled/frames.go
++++ b/internal/adapters/x86/decompiled/frames.go
+@@ -3,6 +3,7 @@ package decompiled
+ import (
+ 	"fmt"
+ 	"regexp"
++	"strconv"
+ 	"strings"
+ )
+ 
+@@ -13,7 +14,7 @@ import (
+ 
+ var (
+ 	savedRe   = regexp.MustCompile(`(?m)^\s*(\w+) = ExceptionList;\n`)
+-	listRe    = regexp.MustCompile(`(?m)^\s*ExceptionList = &?\w+;\n`)
++	listRe    = regexp.MustCompile(`(?m)^\s*ExceptionList = [^;\n]*;\n`)
+ 	handlerRe = regexp.MustCompile(`(?m)^\s*(\w+) = (?:\(\w+ \*\))?&LAB_[0-9a-f]+;\n`)
+ 	stateRe   = regexp.MustCompile(`(?m)^\s*(\w+) = (?:\(\w+ \*\))?0xffffffff;\n`)
+ 	builtRe   = regexp.MustCompile(`(?m)^([ \t]*)(C\w+)::(C\w+)\(\((C\w+) \*\)&(\w+)((?:,[^;\n]*)?)\);\n`)
+@@ -21,7 +22,7 @@ var (
+ 
+ // declaration matches the line that declares a local of that name.
+ func declaration(name string) *regexp.Regexp {
+-	return regexp.MustCompile(`(?m)^[ \t]*\w+(?: \w+)? \*?` + regexp.QuoteMeta(name) + `(?: \[\d+\])?;\n`)
++	return regexp.MustCompile(`(?m)^[ \t]*\w+(?: \w+)? \**` + regexp.QuoteMeta(name) + `(?: \[\d+\])?;\n`)
+ }
+ 
+ func localObjects(body string) (string, error) {
+@@ -35,7 +36,8 @@ func localObjects(body string) (string, error) {
+ 	body = listRe.ReplaceAllString(body, "")
+ 	for name := range drop {
+ 		q := regexp.QuoteMeta(name)
+-		body = regexp.MustCompile(`(?m)^\s*`+q+` = [^;\n]*;\n`).ReplaceAllString(body, "")
++		// The state is also written in parts: name._0_1_ = 1.
++		body = regexp.MustCompile(`(?m)^\s*`+q+`(?:\._\d+_\d+_)? = [^;\n]*;\n`).ReplaceAllString(body, "")
+ 		body = declaration(name).ReplaceAllString(body, "")
+ 		if regexp.MustCompile(`\b` + q + `\b`).MatchString(body) {
+ 			return "", fmt.Errorf("an exception frame whose variables are used")
+@@ -71,6 +73,7 @@ func localObjects(body string) (string, error) {
+ 			tail = bare.ReplaceAllString(tail, "${1}(int)(LPCTSTR)"+name+"${2}")
+ 		}
+ 		body = head + line + tail
++		body = collection(body, class, name)
+ 		objects++
+ 	}
+ 	if objects == 0 {
+@@ -78,3 +81,43 @@ func localObjects(body string) (string, error) {
+ 	}
+ 	return body, nil
+ }
++
++var frameSlot = regexp.MustCompile(`^(local_|[a-zA-Z]Stack_)([0-9a-f]+)$`)
++
++// typedCollections are the templates whose implicit destructor writes their own
++// table of virtual functions over the one of the collection.
++var typedCollections = map[string]string{
++	"CObArray":  "CTypedPtrArray<CObArray, CObject*>",
++	"CPtrArray": "CTypedPtrArray<CPtrArray, void*>",
++	"CObList":   "CTypedPtrList<CObList, CObject*>",
++	"CPtrList":  "CTypedPtrList<CPtrList, void*>",
++}
++
++// collection writes a collection that has its own table of virtual functions as
++// the template it was, and the array's fields, which a decompiler shows as
++// neighbouring locals, as calls on it.
++func collection(body, class, name string) string {
++	template, ok := typedCollections[class]
++	if !ok {
++		return body
++	}
++	table := regexp.MustCompile(`(?m)^[ \t]*` + name + ` = (?:\([\w ]+\*+\))?\(?&(?:PTR|g_)\w+\)?;\n`)
++	if table.MatchString(body) {
++		body = table.ReplaceAllString(body, "")
++		body = strings.Replace(body, class+" "+name+";", template+" "+name+";", 1)
++	}
++	m := frameSlot.FindStringSubmatch(name)
++	if m == nil || !strings.HasSuffix(class, "Array") {
++		return body
++	}
++	at, err := strconv.ParseUint(m[2], 16, 32)
++	if err != nil || at < 8 {
++		return body
++	}
++	for back, call := range map[uint64]string{4: "(int)" + name + ".GetData()", 8: name + ".GetSize()"} {
++		field := fmt.Sprintf(`\b(?:local_|[a-zA-Z]Stack_)%x\b`, at-back)
++		body = regexp.MustCompile(`(?m)^[ \t]*\w+(?: \w+)? \**`+field[2:]+`;\n`).ReplaceAllString(body, "")
++		body = regexp.MustCompile(field).ReplaceAllString(body, call)
++	}
++	return body
++}
+diff --git a/internal/adapters/x86/draft/declare.go b/internal/adapters/x86/draft/declare.go
+new file mode 100644
+index 0000000..d06aa06
+--- /dev/null
++++ b/internal/adapters/x86/draft/declare.go
+@@ -0,0 +1,91 @@
++package draft
++
++import "strings"
++
++// Declared is what the Microsoft C++ name of an imported member function says about it.
++type Declared struct {
++	Class, Method string
++	Declaration   string // as it stands inside the class
++	Static        bool
++	Types         map[string]string // the classes and structures named, with "class" or "struct"
++}
++
++// Declare reads a name like ?Get@CThing@@QAEHH@Z, or ?Make@@YAPAVCThing@@XZ for a __cdecl function of no class, whose
++// Class is empty. It takes public functions that are not special and not virtual; a class or structure may be passed and returned by value.
++func Declare(name string) (*Declared, bool) {
++	rest, ok := strings.CutPrefix(name, "?")
++	if !ok || strings.HasPrefix(rest, "?") {
++		return nil, false
++	}
++	d := &demangler{s: rest}
++	m := &Declared{Method: d.identifier(), Types: map[string]string{}}
++	// A name followed by @ alone is a function of no class.
++	free := d.take("@")
++	if !free {
++		m.Class = d.identifier()
++	}
++	if d.bad || m.Method == "" || (!free && (m.Class == "" || !d.take("@"))) {
++		return nil, false
++	}
++	prefix, suffix := "", ""
++	switch {
++	case free && d.take("YA"):
++	case free:
++		return nil, false
++	case d.take("QAE"):
++	case d.take("QBE"):
++		suffix = " const"
++	case d.take("SA"):
++		prefix, m.Static = "static ", true
++	default:
++		return nil, false
++	}
++	value := func(result bool) string {
++		if result {
++			d.take("?A")
++		}
++		for code, kind := range map[string]string{"V": "class", "U": "struct"} {
++			if d.take(code) {
++				t := d.class(kind)
++				m.Types[d.classes[len(d.classes)-1]] = kind
++				return t
++			}
++		}
++		return d.typ(result)
++	}
++	ret := value(true)
++	var params []string
++	if !d.take("X") {
++		for !d.bad && !d.take("@") {
++			if d.s != "" && d.s[0] >= '0' && d.s[0] <= '9' {
++				i := int(d.s[0] - '0')
++				if i >= len(d.types) {
++					return nil, false
++				}
++				params, d.s = append(params, d.types[i]), d.s[1:]
++				continue
++			}
++			before := len(d.s)
++			t := value(false)
++			if before-len(d.s) > 1 {
++				d.types = append(d.types, t)
++			}
++			params = append(params, t)
++		}
++	}
++	if d.bad || d.s != "Z" {
++		return nil, false
++	}
++	for _, t := range append([]string{ret}, params...) {
++		f := strings.Fields(strings.TrimPrefix(t, "const "))
++		if len(f) > 1 && (f[0] == "class" || f[0] == "struct") {
++			m.Types[f[1]] = f[0]
++		}
++	}
++	list := strings.Join(params, ", ")
++	if list == "" {
++		list = "void"
++	}
++	m.Declaration = prefix + ret + " " + m.Method + "(" + list + ")" + suffix + ";"
++	return m, true
++}
+diff --git a/internal/adapters/x86/draft/declare_test.go b/internal/adapters/x86/draft/declare_test.go
+new file mode 100644
+index 0000000..e698abe
+--- /dev/null
++++ b/internal/adapters/x86/draft/declare_test.go
+@@ -0,0 +1,26 @@
++package draft
++
++import "testing"
++
++func TestDeclareReadsMembersStaticOrNot(t *testing.T) {
++	for name, want := range map[string]string{
++		"?Set@CThing@@QAEXVtagAB@@HPAVCOther@@@Z": "void Set(class tagAB, int, class COther *);",
++		"?Get@CThing@@SAPAVCOther@@XZ":            "static class COther * Get(void);",
++		"?Is@CThing@@QBEEH@Z":                     "unsigned char Is(int) const;",
++	} {
++		m, ok := Declare(name)
++		if !ok || m.Declaration != want {
++			t.Errorf("%s: %v %+v", name, ok, m)
++		}
++	}
++	if _, ok := Declare("??1CThing@@UAE@XZ"); ok {
++		t.Error("a destructor was declared")
++	}
++}
++
++func TestDeclareReadsAFunctionOfNoClass(t *testing.T) {
++	m, ok := Declare("?Far@@YAJUtagPOINT@@0@Z")
++	if !ok || m.Class != "" || m.Declaration != "long Far(struct tagPOINT, struct tagPOINT);" {
++		t.Fatalf("%v %+v", ok, m)
++	}
++}
+-- 
+2.43.0
+

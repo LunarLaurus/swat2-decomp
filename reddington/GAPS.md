@@ -113,3 +113,6 @@ Two follow-ups. 0014: `decompiled --from` takes one folder, because upstream alr
 the command failed at start-up. 0015: functions with an exception frame were refused (875 of them in one run). Where
 the frame belongs to local objects, they are now written as declarations, with `/GX`. Frames of constructors and
 destructors of the program's own classes are still refused: they need the class layouts.
+
+0016: the engine classes come from a library with no header, so most candidates that call it did not compile. The
+imported C++ names now give their declarations. On the exception-frame functions the compiling candidates went from 10 to 20.
