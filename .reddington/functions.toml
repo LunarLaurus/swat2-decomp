@@ -162,6 +162,14 @@ flags = "/O2"
 symbol = "fn_00405320"
 
 [[function]]
+name = "sw_00405440"
+source = "src/sw_00405440.cpp"
+address = "0x00405440"
+size = 202
+flags = "/O2"
+symbol = "fn_00405440"
+
+[[function]]
 name = "sw_004062d0"
 source = "src/sw_004062d0.cpp"
 address = "0x004062d0"
@@ -19055,6 +19063,14 @@ address = "0x004f6670"
 size = 121
 flags = "/O2 /GX"
 symbol = "fn_004f6670"
+
+[[function]]
+name = "sw_004f66f0"
+source = "src/sw_004f66f0.cpp"
+address = "0x004f66f0"
+size = 197
+flags = "/O2"
+symbol = "fn_004f66f0"
 
 [[function]]
 name = "sw_004f6830"
