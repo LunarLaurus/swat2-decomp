@@ -5885,3 +5885,27 @@ address = "0x00436d90"
 [[symbol]]
 name = "??0C004315d0@@QAE@PAUS00431000@@@Z"
 address = "0x004315d0"
+
+[[symbol]]
+name = "??0B0043f0a0@@QAE@H@Z"
+address = "0x0043f0a0"
+
+[[symbol]]
+name = "??_7I2@@6B@"
+address = "0x005422b0"
+
+[[symbol]]
+name = "??_7S0040c8e0@@6BB0043f0a0@@@"
+address = "0x005422e0"
+
+[[symbol]]
+name = "??_7S0040c8e0@@6BI2@@@"
+address = "0x005422d8"
+
+[[symbol]]
+name = "??_7S0042b840@@6BB0043f0a0@@@"
+address = "0x005443f0"
+
+[[symbol]]
+name = "??_7S0042b840@@6BI2@@@"
+address = "0x005443e8"

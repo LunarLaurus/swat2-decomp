@@ -1,24 +1,20 @@
-// 0x0050d100 OPEN flags=/O2 size=56
-// OPEN: DIFFERENT size differs: the object's function "?fn_0050d100@S2@@QAEHH@Z" is 64 bytes, declared 56 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=8 size=8 slots=0 regs_local=0 regs_eval=0 bytes=48
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int unk0[215]; S1 *f35c; int f360; int fn_0050d100(int); };
+// 0x0050d100 MATCH flags=/O2 /MD size=56
+#define _AFXDLL
+#include <afxwin.h>
+#include <afxcoll.h>
 
-int S2::fn_0050d100(int p1)
+// Class and member names are guesses.
+struct S0050d100 {
+    // STAND-IN: S0050d100, members at +0x0, what is unknown
+    char unknown_000[0x358];
+    CPtrArray m_items;
+    int fn_0050d100(void *);
+};
+
+int S0050d100::fn_0050d100(void *item)
 {
-    S1 *v2;
-    int v1;
-
-    if (this->f360 <= 0) {
-        return 0;
-    }
-    v2 = this->f35c;
-    for (v1 = 0; v1 < this->f360; v1 += 1, v2 = (S1 *)((int)v2 + 4)) {
-        if (p1 == v2->f0) {
+    for (int i = 0; i < m_items.GetSize(); i++)
+        if (item == m_items[i])
             return 1;
-        }
-    }
     return 0;
 }

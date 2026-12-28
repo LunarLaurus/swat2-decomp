@@ -1,23 +1,20 @@
-// 0x0050d140 OPEN flags=/O2 size=56
-// OPEN: DIFFERENT byte 6 (address 0x0050d146) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=17
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int unk0[220]; S1 *f370; int f374; int fn_0050d140(int); };
+// 0x0050d140 MATCH flags=/O2 /MD size=56
+#define _AFXDLL
+#include <afxwin.h>
+#include <afxcoll.h>
 
-int S2::fn_0050d140(int p1)
+// Class and member names are guesses.
+struct S0050d140 {
+    // STAND-IN: S0050d140, members at +0x0, what is unknown
+    char unknown_000[0x36c];
+    CObArray m_items;
+    int fn_0050d140(CObject *);
+};
+
+int S0050d140::fn_0050d140(CObject *item)
 {
-    int v1;
-    S1 *v2;
-
-    if (0 >= this->f374) {
-        return 0;
-    }
-    for (v2 = this->f370, v1 = 0; v1 < this->f374; v1++, v2 = (S1 *)((int)v2 + 4)) {
-        if (p1 == v2->f0) {
+    for (int i = 0; i < m_items.GetSize(); i++)
+        if (item == m_items[i])
             return 1;
-        }
-    }
     return 0;
 }

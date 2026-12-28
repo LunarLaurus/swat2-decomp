@@ -1,14 +1,16 @@
-// 0x00453860 OPEN flags=/O2 size=32
-// OPEN: DIFFERENT byte 5 (address 0x00453865) differs; DISTANCE order=11 size=0 slots=0 regs_local=0 regs_eval=0 bytes=20
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { S2 *fn_00453860(S2 *); };
-struct S2 { int fn_005277b8(int); };
+// 0x00453860 MATCH flags=/O2 /MD /GX size=32
+#define _AFXDLL
+#include <afxwin.h>
 
-S2 *S1::fn_00453860(S2 *p1)
+// Class and member names are guesses.
+struct S00453860 {
+    int f0;
+    int f4;
+    CString m_8;
+    CString fn_00453860();
+};
+
+CString S00453860::fn_00453860()
 {
-    S2 *v1;
-
-    v1->fn_005277b8((int)this + 8);
-    return v1;
+    return m_8;
 }
