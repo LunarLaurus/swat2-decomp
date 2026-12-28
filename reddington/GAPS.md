@@ -132,3 +132,7 @@ multiply and shift. Such refusals went from 21 to 2 and drafted functions from 1
 
 0021: DISTANCE counted a shifted `[esp+N]` offset as a wrong instruction, so one extra local made a near match rank far
 away. Such offsets now count under slots only. Distances from a gate with this patch are not comparable with the kit gate.
+
+0022: `draft` did not know the arguments of stubs that jump to imports, MFC among them. It now reads them from the
+decorated name. It drafts the same number of functions, with fewer stack-slot refusals (76 to 65) and four more
+saved-register ones.
