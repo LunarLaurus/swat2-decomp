@@ -1,36 +1,45 @@
 // 0x00433420 OPEN flags=/O2 /GX size=139
-// OPEN: DIFFERENT size differs: the object's function "?fn_00433420@S1@@QAEDXZ" is 96 bytes, declared 139; DISTANCE order=28 size=43 slots=0 regs_local=1 regs_eval=0 bytes=77
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-class CDataObject;
-class CGraphicalObject;
-class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
-class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int unk0; int f4; int unk8; S2 *fc; int unk10; int f14; S3 *f18; char fn_00433420(void); S2 *fn_004334b0(int, int); };
-struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); };
-struct S3 { int unk0[9]; int f24; };
-S1 *fn_005272b0(int);
-
-char S1::fn_00433420(void)
+// OPEN: DIFFERENT size differs: the object's function "?fn_00433420@Self0042c5c0@@QAEXXZ" is 112 bytes, declared 139; DISTANCE order=20 size=27 slots=0 regs_local=0 regs_eval=0 bytes=73
+struct fn_005272b0
 {
-    unsigned char v0;
-    S1 *v1;
-    S2 *v2;
+    void* operator new(unsigned int);
+};
 
-    v0 = (int)((class CDataObject *)(int)((class CGraphicalObject *)this->f4)->GetProperties())->GetByteProperty(0x43, 0);
-    if (v0 != 0) {
-        v1 = this;
-    } else {
-        this->f14 = 0xe9;
-        v1 = fn_005272b0(0x24);
-        if (v1) {
-            v2 = v1->fn_004334b0(this->f4, this->f18->f24);
-        } else {
-            v2 = 0;
-        }
-        this->fc = v2;
-        v0 = (char)v2->vf5();
-    }
-    return v0;
+struct fn_00404670 : fn_005272b0
+{
+    void __stdcall operator delete(void*);
+};
+
+struct K0042c630 : fn_00404670
+{
+    // STAND-IN: K0042c630, 36 bytes, members and their offsets unknown
+    char pad[36];
+    K0042c630(int, int);
+};
+
+struct V5_0
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual int v5();
+};
+
+
+struct Self0042c5c0
+{
+    void fn_00433420();
+};
+
+void Self0042c5c0::fn_00433420()
+{
+    // STAND-IN: unknown type, value read or written at +0x4, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x18, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x24, the structure is unknown
+    int t1 = (int)new K0042c630(*(int*)((int)this + 4), *(int*)(*(int*)((int)this + 24) + 36));
+    // STAND-IN: unknown type, value read or written at +0xc, the structure is unknown
+    *(int*)((int)this + 12) = t1;
+    ((V5_0*)t1)->v5();
 }
