@@ -71,7 +71,11 @@ def collect(src_dir: Path) -> List[Item]:
         # The function is named fn_<address> in its source. When it is not (a class member keeps its own name), the
         # symbol is left empty and the gate takes the object's only function.
         symbol = f"fn_{header.va:08x}"
-        if symbol not in entry.path.read_text(encoding="utf-8", errors="replace"):
+        text = entry.path.read_text(encoding="utf-8", errors="replace")
+        owner = f"S{header.va:08x}"
+        if f"{owner}::~{owner}(" in text:  # a virtual destructor of a class named after its address
+            symbol = f"??1{owner}@@UAE@XZ"
+        elif symbol not in text:
             symbol = ""
         items.append(Item(name, f"src/{rel}", header.va, header.size, header.flags, symbol))
     return sorted(items, key=lambda item: item.va)
