@@ -5541,3 +5541,59 @@ address = "0x00547778"
 [[symbol]]
 name = "??_7CBitmap@@6B@"
 address = "0x00546d38"
+
+[[symbol]]
+name = "??0C0041ee80@@QAE@HHH@Z"
+address = "0x0041ee80"
+
+[[symbol]]
+name = "??0C004204b0@@QAE@PAUUnit@@@Z"
+address = "0x004204b0"
+
+[[symbol]]
+name = "??3C004204b0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C00516550@@QAE@PAUUnit@@@Z"
+address = "0x00516550"
+
+[[symbol]]
+name = "??3C00516550@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??1B0043edd0@@UAE@XZ"
+address = "0x0043edd0"
+
+[[symbol]]
+name = "??_7S0042bbf0@@6BB0043edd0@@@"
+address = "0x00544448"
+
+[[symbol]]
+name = "??_7S0042bbf0@@6BIOwner@@@"
+address = "0x00544440"
+
+[[symbol]]
+name = "??_7S0042c240@@6BB0043edd0@@@"
+address = "0x005444e8"
+
+[[symbol]]
+name = "??_7S0042c240@@6BIOwner@@@"
+address = "0x005444e0"
+
+[[symbol]]
+name = "??_7S0042c680@@6BB0043edd0@@@"
+address = "0x00544560"
+
+[[symbol]]
+name = "??_7S0042c680@@6BIOwner@@@"
+address = "0x00544558"
+
+[[symbol]]
+name = "??_7S0043df60@@6BB0043edd0@@@"
+address = "0x00545e68"
+
+[[symbol]]
+name = "??_7S0043df60@@6BIOwner@@@"
+address = "0x00545e60"

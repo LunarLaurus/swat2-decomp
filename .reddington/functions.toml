@@ -2801,6 +2801,14 @@ flags = "/O2"
 symbol = "fn_0041e110"
 
 [[function]]
+name = "sw_0041e330"
+source = "src/sw_0041e330.cpp"
+address = "0x0041e330"
+size = 117
+flags = "/O2 /MD /GX"
+symbol = "fn_0041e330"
+
+[[function]]
 name = "sw_0041e3b0"
 source = "src/sw_0041e3b0.cpp"
 address = "0x0041e3b0"
@@ -4233,6 +4241,14 @@ flags = "/O2"
 symbol = "fn_0042bbd0"
 
 [[function]]
+name = "sw_0042bbf0"
+source = "src/sw_0042bbf0.cpp"
+address = "0x0042bbf0"
+size = 102
+flags = "/O2 /MD /GX"
+symbol = "??1S0042bbf0@@UAE@XZ"
+
+[[function]]
 name = "sw_0042c000"
 source = "src/sw_0042c000.cpp"
 address = "0x0042c000"
@@ -4329,6 +4345,14 @@ flags = "/O2"
 symbol = "fn_0042c220"
 
 [[function]]
+name = "sw_0042c240"
+source = "src/sw_0042c240.cpp"
+address = "0x0042c240"
+size = 102
+flags = "/O2 /MD /GX"
+symbol = "??1S0042c240@@UAE@XZ"
+
+[[function]]
 name = "sw_0042c3d0"
 source = "src/sw_0042c3d0.cpp"
 address = "0x0042c3d0"
@@ -4391,6 +4415,14 @@ address = "0x0042c660"
 size = 30
 flags = "/O2"
 symbol = "fn_0042c660"
+
+[[function]]
+name = "sw_0042c680"
+source = "src/sw_0042c680.cpp"
+address = "0x0042c680"
+size = 102
+flags = "/O2 /MD /GX"
+symbol = "??1S0042c680@@UAE@XZ"
 
 [[function]]
 name = "sw_0042ca10"
@@ -6319,6 +6351,14 @@ address = "0x0043df40"
 size = 30
 flags = "/O2"
 symbol = "fn_0043df40"
+
+[[function]]
+name = "sw_0043df60"
+source = "src/sw_0043df60.cpp"
+address = "0x0043df60"
+size = 102
+flags = "/O2 /MD /GX"
+symbol = "??1S0043df60@@UAE@XZ"
 
 [[function]]
 name = "sw_0043e1e0"
@@ -9035,6 +9075,14 @@ flags = "/O2"
 symbol = "fn_0047ab60"
 
 [[function]]
+name = "sw_0047acb0"
+source = "src/sw_0047acb0.cpp"
+address = "0x0047acb0"
+size = 117
+flags = "/O2 /MD /GX"
+symbol = "fn_0047acb0"
+
+[[function]]
 name = "sw_0047ad30"
 source = "src/sw_0047ad30.cpp"
 address = "0x0047ad30"
@@ -9057,6 +9105,14 @@ address = "0x0047ada0"
 size = 11
 flags = "/O2"
 symbol = "fn_0047ada0"
+
+[[function]]
+name = "sw_0047aea0"
+source = "src/sw_0047aea0.cpp"
+address = "0x0047aea0"
+size = 117
+flags = "/O2 /MD /GX"
+symbol = "fn_0047aea0"
 
 [[function]]
 name = "sw_0047af30"
@@ -19729,6 +19785,54 @@ flags = "/O2"
 symbol = "fn_004f82c0"
 
 [[function]]
+name = "sw_004f8680"
+source = "src/sw_004f8680.cpp"
+address = "0x004f8680"
+size = 76
+flags = "/O2"
+symbol = "fn_004f8680"
+
+[[function]]
+name = "sw_004f86d0"
+source = "src/sw_004f86d0.cpp"
+address = "0x004f86d0"
+size = 76
+flags = "/O2"
+symbol = "fn_004f86d0"
+
+[[function]]
+name = "sw_004f87f0"
+source = "src/sw_004f87f0.cpp"
+address = "0x004f87f0"
+size = 76
+flags = "/O2"
+symbol = "fn_004f87f0"
+
+[[function]]
+name = "sw_004f88f0"
+source = "src/sw_004f88f0.cpp"
+address = "0x004f88f0"
+size = 76
+flags = "/O2"
+symbol = "fn_004f88f0"
+
+[[function]]
+name = "sw_004f8a10"
+source = "src/sw_004f8a10.cpp"
+address = "0x004f8a10"
+size = 76
+flags = "/O2"
+symbol = "fn_004f8a10"
+
+[[function]]
+name = "sw_004f8a60"
+source = "src/sw_004f8a60.cpp"
+address = "0x004f8a60"
+size = 76
+flags = "/O2"
+symbol = "fn_004f8a60"
+
+[[function]]
 name = "sw_004f8e00"
 source = "src/sw_004f8e00.cpp"
 address = "0x004f8e00"
@@ -19775,6 +19879,38 @@ address = "0x004facd0"
 size = 24
 flags = "/O2"
 symbol = "fn_004facd0"
+
+[[function]]
+name = "sw_004fade0"
+source = "src/sw_004fade0.cpp"
+address = "0x004fade0"
+size = 76
+flags = "/O2"
+symbol = "fn_004fade0"
+
+[[function]]
+name = "sw_004fd8d0"
+source = "src/sw_004fd8d0.cpp"
+address = "0x004fd8d0"
+size = 175
+flags = "/O2 /MD /GX"
+symbol = "fn_004fd8d0"
+
+[[function]]
+name = "sw_004fdb70"
+source = "src/sw_004fdb70.cpp"
+address = "0x004fdb70"
+size = 175
+flags = "/O2 /MD /GX"
+symbol = "fn_004fdb70"
+
+[[function]]
+name = "sw_004fdd20"
+source = "src/sw_004fdd20.cpp"
+address = "0x004fdd20"
+size = 175
+flags = "/O2 /MD /GX"
+symbol = "fn_004fdd20"
 
 [[function]]
 name = "sw_004ff0c0"
@@ -20821,6 +20957,14 @@ address = "0x00516380"
 size = 47
 flags = "/O2"
 symbol = "fn_00516380"
+
+[[function]]
+name = "sw_005163b0"
+source = "src/sw_005163b0.cpp"
+address = "0x005163b0"
+size = 117
+flags = "/O2 /MD /GX"
+symbol = "fn_005163b0"
 
 [[function]]
 name = "sw_00516430"

@@ -1,20 +1,26 @@
-// 0x0042c240 OPEN flags=/O2 size=102
-// OPEN: DIFFERENT size differs: the object's function "?fn_0042c240@S1@@QAEXXZ" is 48 bytes, declared 102; DISTANCE order=16 size=54 slots=0 regs_local=1 regs_eval=0 bytes=28
-typedef struct S1 S1;
-class CDataObject;
-class CGraphicalObject;
-class __declspec(dllimport) CDataObject { public: void SetProperty(int, unsigned char); };
-class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int f0; int f4; int f8; void fn_0042c240(void); int fn_0043edd0(void); };
-extern int g_005444e0;
-extern int g_005444e8;
+// 0x0042c240 MATCH flags=/O2 /MD /GX size=102
+// The names are guesses; the engine classes are declared as far as this function needs them.
+class __declspec(dllimport) CDataObject {
+public:
+    void SetProperty(int, unsigned char);
+};
+class __declspec(dllimport) CGraphicalObject {
+public:
+    CDataObject *GetProperties(void);
+};
+struct B0043edd0 {
+    virtual ~B0043edd0();
+};
+struct IOwner {
+    virtual void vf0();
+    CGraphicalObject *m_object;
+};
+struct S0042c240 : public B0043edd0, public IOwner {
+    virtual ~S0042c240();
+};
 
-void S1::fn_0042c240(void)
+S0042c240::~S0042c240()
 {
-    int v0;
-
-    this->f0 = (int)&g_005444e8;
-    this->f4 = (int)&g_005444e0;
-    ((class CDataObject *)(v0 = (int)((class CGraphicalObject *)this->f8)->GetProperties()))->SetProperty(0x37, 0);
-    this->fn_0043edd0();
+    CDataObject *data = m_object->GetProperties();
+    data->SetProperty(0x37, 0);
 }

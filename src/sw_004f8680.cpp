@@ -1,24 +1,17 @@
-// 0x004f8680 OPEN flags=/O2 size=76
-// OPEN: DIFFERENT byte 7 (address 0x004f8687) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=12
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int unk0[92]; int f170; };
-int fn_00401de0(S2 *, int);
+// 0x004f8680 MATCH flags=/O2 size=76
+// The names are guesses.
+struct Node {
+    // STAND-IN: Node, members at +0x0, what is unknown
+    char unknown_000[0x80];
+    int items[60];
+    int count;
+};
+int fn_00401de0(Node *, int);
 
-int fn_004f8680(S2 *p1)
+int fn_004f8680(Node *node)
 {
-    S1 *v0;
-    int v1;
-
-    if (0 >= p1->f170) {
-        return 0;
-    }
-    for (0, v1 = 0, v0 = (S1 *)(0x80 + (int)p1); v1 < p1->f170; v1++, v0 = (S1 *)((int)v0 + 4)) {
-        if (fn_00401de0(p1, v0->f0) != 0) {
+    for (int i = 0; i < node->count; i++)
+        if (fn_00401de0(node, node->items[i]))
             return 1;
-        }
-    }
     return 0;
 }
