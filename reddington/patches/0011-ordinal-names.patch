@@ -1,0 +1,398 @@
+From c5abfc5b4cc024b98d0e9a972912a6a8dcf53bee Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:10:21 +0000
+Subject: [PATCH] x86gate: name imports by ordinal and resolve calls through
+ import stubs
+
+---
+ cmd/reddington-x86gate/draft.go             |  4 ++
+ cmd/reddington-x86gate/main.go              | 10 ++-
+ docs/X86-GATE.md                            |  3 +
+ docs/settings.md                            |  1 +
+ internal/adapters/x86/gate/check.go         |  2 +
+ internal/adapters/x86/gate/ordinals.go      | 79 +++++++++++++++++++++
+ internal/adapters/x86/gate/ordinals_test.go | 37 ++++++++++
+ internal/adapters/x86/gate/symbols.go       | 23 ++++++
+ internal/adapters/x86/gate/types.go         |  2 +
+ internal/adapters/x86/pe/imports.go         | 28 ++++++++
+ internal/adapters/x86/pe/pe.go              |  3 +
+ internal/settings/catalog_x86gate.go        |  3 +
+ 12 files changed, 193 insertions(+), 2 deletions(-)
+ create mode 100644 internal/adapters/x86/gate/ordinals.go
+ create mode 100644 internal/adapters/x86/gate/ordinals_test.go
+
+diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
+index 1e79260..65ba16f 100644
+--- a/cmd/reddington-x86gate/draft.go
++++ b/cmd/reddington-x86gate/draft.go
+@@ -33,6 +33,7 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+ 	prefix := set.String(settings.ScaffoldPrefix)
+ 	switches := set.List(settings.X86SwitchSets)
+ 	compiler := set.String(settings.X86Compiler)
++	ordinals := set.List(settings.X86OrdinalNames)
+ 	fail := func(err error) int { return usageError(stderr, "draft: "+err.Error()) }
+ 	if err := set.Parse(args); err != nil {
+ 		return fail(err)
+@@ -51,6 +52,9 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+ 	if err != nil {
+ 		return fail(err)
+ 	}
++	if img.OrdinalNames, err = gate.LoadOrdinalNames(*ordinals); err != nil {
++		return fail(err)
++	}
+ 	raw, err := os.ReadFile(*table)
+ 	if err != nil {
+ 		return fail(err)
+diff --git a/cmd/reddington-x86gate/main.go b/cmd/reddington-x86gate/main.go
+index d040af1..fd09839 100644
+--- a/cmd/reddington-x86gate/main.go
++++ b/cmd/reddington-x86gate/main.go
+@@ -83,7 +83,7 @@ type common struct {
+ 	functionsSHA, symbolsSHA                                        *string
+ 	maxMasked                                                       *int
+ 	strictPaths, fromNames, fromHeader, movedBlocks                 *bool
+-	includeDirs, importLibs                                         *[]string
++	includeDirs, importLibs, ordinalNames                           *[]string
+ }
+ 
+ // addCommon declares the shared settings on fs. The caller adds its own and calls parse.
+@@ -93,6 +93,7 @@ func addCommon(fs *flag.FlagSet) *common {
+ 		set:             set,
+ 		includeDirs:     set.List(settings.X86IncludeDirs),
+ 		importLibs:      set.List(settings.X86ImportLibs),
++		ordinalNames:    set.List(settings.X86OrdinalNames),
+ 		target:          set.String(settings.X86Target),
+ 		functions:       set.String(settings.X86Functions),
+ 		compilerDir:     set.String(settings.X86CompilerDir),
+@@ -143,7 +144,7 @@ func parse(fs *flag.FlagSet, args []string, c *common, extraRequired ...namedFla
+ // Config it returns has no Function set.
+ func (c *common) load(stderr io.Writer) (gate.Config, []gate.Function, error) {
+ 	if *c.strictPaths {
+-		for _, f := range append([]string{*c.functions, *c.symbolsFile}, *c.importLibs...) {
++		for _, f := range append(append([]string{*c.functions, *c.symbolsFile}, *c.importLibs...), *c.ordinalNames...) {
+ 			if f == "" {
+ 				continue
+ 			}
+@@ -188,6 +189,11 @@ func (c *common) load(stderr io.Writer) (gate.Config, []gate.Function, error) {
+ 			return gate.Config{}, nil, err
+ 		}
+ 	}
++	if len(*c.ordinalNames) > 0 {
++		if cfg.OrdinalNames, err = gate.LoadOrdinalNames(*c.ordinalNames); err != nil {
++			return gate.Config{}, nil, err
++		}
++	}
+ 	return cfg, list, nil
+ }
+ 
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index 733d0b8..aa880fe 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -160,6 +160,9 @@ it checks (a Borland exception table points to its type descriptors):
+ 
+ ## Include directories, whole-file modules and code behind a function
+ 
++- `--ordinal-names FILE` (repeatable) names the imports a program takes by ordinal, from a `.def` file or an XML export
++  list. A call to a C++ import then resolves through its slot (`__imp_`) or through the stub that jumps through it. `draft`
++  takes it too.
+ - `--include-dir DIR` (repeatable) adds a header directory to the compile, before the compiler's own. It must be a relative path
+   inside the tree, an existing directory, with no whitespace, wildcards, quotes, `;` or `:`.
+ - A source that holds several functions (one header line `// 0x0044081d MATCH ...` per function, in address order) is a
+diff --git a/docs/settings.md b/docs/settings.md
+index 7dd9b5f..3ae60b8 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -346,6 +346,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.max_rounds | --max-rounds | REDDINGTON_X86GATE_MAX_ROUNDS | 32 | integer | the most candidates of each function to try |
+ | x86gate.moved_blocks | --moved-blocks | flag only: a gate strictness: the environment must not loosen a verdict | empty | boolean | compare a function that is not SAME again, following blocks a tool moved after linking; an equal one is SAME-MOVED, never SAME, and exits 4 |
+ | x86gate.obj_format | --obj-format | flag only: it selects what the gate compares | empty | string | omf (Borland, the default) or coff (MSVC); a --compiler profile implies it |
++| x86gate.ordinal_names | --ordinal-names | flag only: it selects what the gate resolves against | empty | list | a .def or XML export list that names a program's imports by ordinal; repeat for several |
+ | x86gate.out | --out | flag only: a per-run output path | empty | string | where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md) |
+ | x86gate.record | --record | flag only: a per-run argument | .reddington/scaffold.toml | string | open: the scaffold record to read prefix and code_end from, when the flags are not given |
+ | x86gate.refresh | --refresh | flag only: a per-run argument | empty | string | a scaffolded project: write the template's own files again from its record |
+diff --git a/internal/adapters/x86/gate/check.go b/internal/adapters/x86/gate/check.go
+index 4575bab..69d2741 100644
+--- a/internal/adapters/x86/gate/check.go
++++ b/internal/adapters/x86/gate/check.go
+@@ -53,8 +53,10 @@ func Check(ctx context.Context, cfg Config, run Runner) (Verdict, error) {
+ // resolverFor is resolver with the target's import table, so a call through it resolves to its slot.
+ func (c Config) resolverFor(img *pe.Image) symbolResolver {
+ 	r := c.resolver()
++	img.OrdinalNames = c.OrdinalNames
+ 	if slots, err := img.Imports(); err == nil && len(slots) > 0 {
+ 		r.imports = importAddresses(slots)
++		r.thunks = thunkAddresses(slots, img.ImportThunks(slots))
+ 	}
+ 	return r
+ }
+diff --git a/internal/adapters/x86/gate/ordinals.go b/internal/adapters/x86/gate/ordinals.go
+new file mode 100644
+index 0000000..e67f969
+--- /dev/null
++++ b/internal/adapters/x86/gate/ordinals.go
+@@ -0,0 +1,79 @@
++package gate
++
++import (
++	"encoding/xml"
++	"fmt"
++	"os"
++	"path/filepath"
++	"strconv"
++	"strings"
++)
++
++// LoadOrdinalNames reads the names of imports by ordinal, so a program that imports a DLL by number can be checked against
++// source that names what it calls. Two forms are read: a .def file (LIBRARY name, then "symbol @ordinal" lines under
++// EXPORTS) and the XML export list reverse-engineering tools ship (<LIBRARY NAME="x.dll"><EXPORT ORDINAL= NAME=/>).
++func LoadOrdinalNames(files []string) (map[string]map[uint16]string, error) {
++	out := map[string]map[uint16]string{}
++	for _, file := range files {
++		data, err := os.ReadFile(filepath.Clean(file))
++		if err != nil {
++			return nil, fmt.Errorf("ordinal names: %w", err)
++		}
++		dll, names, err := parseOrdinals(data)
++		if err != nil {
++			return nil, fmt.Errorf("ordinal names %s: %w", file, err)
++		}
++		if out[dll] == nil {
++			out[dll] = map[uint16]string{}
++		}
++		for n, name := range names {
++			out[dll][n] = name
++		}
++	}
++	return out, nil
++}
++
++func parseOrdinals(data []byte) (string, map[uint16]string, error) {
++	names := map[uint16]string{}
++	dll := ""
++	if strings.HasPrefix(strings.TrimSpace(string(data)), "<") {
++		var lib struct {
++			Name    string `xml:"NAME,attr"`
++			Exports []struct {
++				Ordinal uint16 `xml:"ORDINAL,attr"`
++				Name    string `xml:"NAME,attr"`
++			} `xml:"EXPORT"`
++		}
++		if err := xml.Unmarshal(data, &lib); err != nil {
++			return "", nil, err
++		}
++		dll = lib.Name
++		for _, e := range lib.Exports {
++			names[e.Ordinal] = e.Name
++		}
++	} else {
++		for _, line := range strings.Split(string(data), "\n") {
++			line, _, _ = strings.Cut(line, ";")
++			f := strings.Fields(line)
++			if len(f) >= 2 && strings.EqualFold(f[0], "LIBRARY") {
++				dll = strings.Trim(f[1], `"`)
++				continue
++			}
++			if len(f) < 2 || !strings.HasPrefix(f[1], "@") {
++				continue
++			}
++			n, err := strconv.ParseUint(f[1][1:], 10, 16)
++			if err != nil {
++				return "", nil, fmt.Errorf("ordinal %q: %w", f[1], err)
++			}
++			names[uint16(n)] = f[0]
++		}
++	}
++	if dll == "" || len(names) == 0 {
++		return "", nil, fmt.Errorf("no library name or no ordinals")
++	}
++	if !strings.Contains(dll, ".") {
++		dll += ".dll"
++	}
++	return strings.ToLower(dll), names, nil
++}
+diff --git a/internal/adapters/x86/gate/ordinals_test.go b/internal/adapters/x86/gate/ordinals_test.go
+new file mode 100644
+index 0000000..fc90c5a
+--- /dev/null
++++ b/internal/adapters/x86/gate/ordinals_test.go
+@@ -0,0 +1,37 @@
++package gate
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++func TestLoadOrdinalNamesReadsBothForms(t *testing.T) {
++	dir := t.TempDir()
++	def := filepath.Join(dir, "a.def")
++	xmlFile := filepath.Join(dir, "b.exports")
++	if err := os.WriteFile(def, []byte("LIBRARY ALPHA\nEXPORTS\n ?go@Thing@@QAEXXZ @7 NONAME ; note\n"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(xmlFile, []byte(`<LIBRARY NAME="Beta.dll"><EXPORT ORDINAL="9" NAME="?x@@3HA"/></LIBRARY>`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	got, err := LoadOrdinalNames([]string{def, xmlFile})
++	if err != nil {
++		t.Fatal(err)
++	}
++	if got["alpha.dll"][7] != "?go@Thing@@QAEXXZ" || got["beta.dll"][9] != "?x@@3HA" {
++		t.Fatalf("got %v", got)
++	}
++}
++
++func TestACallThroughAStubResolvesToTheStub(t *testing.T) {
++	slots := map[uint32]string{0x500000: "a.dll!?go@Thing@@QAEXXZ", 0x500004: "a.dll!?twice@@YAXXZ"}
++	r := thunkAddresses(slots, map[uint32]uint32{0x401000: 0x500000, 0x401010: 0x500004, 0x401020: 0x500004})
++	if at, ok := r("?go@Thing@@QAEXXZ"); !ok || at != 0x401000 {
++		t.Fatalf("one stub: %#x %v", at, ok)
++	}
++	if _, ok := r("?twice@@YAXXZ"); ok {
++		t.Fatal("a name with two stubs was guessed")
++	}
++}
+diff --git a/internal/adapters/x86/gate/symbols.go b/internal/adapters/x86/gate/symbols.go
+index e5abfaa..b2ab566 100644
+--- a/internal/adapters/x86/gate/symbols.go
++++ b/internal/adapters/x86/gate/symbols.go
+@@ -15,6 +15,8 @@ type symbolResolver struct {
+ 	names func(string) (uint32, bool)
+ 	// imports resolves an __imp_ name to the target's import table slot; nil when the target has none.
+ 	imports func(string) (uint32, bool)
++	// thunks resolves a C++ name to the stub that jumps through its import slot; nil when the target has none.
++	thunks func(string) (uint32, bool)
+ 	// absolute gives the value of a symbol the family's run-time library defines as an absolute number; nil when it has none.
+ 	absolute func(string) (uint32, bool)
+ }
+@@ -59,6 +61,22 @@ func importAddresses(slots map[uint32]string) func(string) (uint32, bool) {
+ 	}
+ }
+ 
++// thunkAddresses is importAddresses for a direct call: a C++ import whose slot has exactly one stub resolves to that stub.
++// C names are left alone, because the program's own functions may bear them.
++func thunkAddresses(slots map[uint32]string, thunks map[uint32]uint32) func(string) (uint32, bool) {
++	byName, seen := map[string]uint32{}, map[string]int{}
++	for stub, slot := range thunks {
++		imp := slots[slot]
++		name := imp[strings.Index(imp, "!")+1:]
++		byName[name] = stub
++		seen[name]++
++	}
++	return func(sym string) (uint32, bool) {
++		at, ok := byName[sym]
++		return at, ok && seen[sym] == 1 && strings.HasPrefix(sym, "?")
++	}
++}
++
+ // resolve looks the name up in the explicit map first, then (when enabled) in the name itself, by the family's rules. A name
+ // that spells two different addresses stays unresolved.
+ func (r symbolResolver) resolve(name string) (uint32, bool) {
+@@ -70,6 +88,11 @@ func (r symbolResolver) resolve(name string) (uint32, bool) {
+ 			return a, true
+ 		}
+ 	}
++	if r.thunks != nil {
++		if a, ok := r.thunks(name); ok {
++			return a, true
++		}
++	}
+ 	if r.absolute != nil {
+ 		if a, ok := r.absolute(name); ok {
+ 			return a, true
+diff --git a/internal/adapters/x86/gate/types.go b/internal/adapters/x86/gate/types.go
+index 0f2e052..f6904f1 100644
+--- a/internal/adapters/x86/gate/types.go
++++ b/internal/adapters/x86/gate/types.go
+@@ -57,6 +57,8 @@ type Config struct {
+ 	// Windows through these): the far call is resolved when the program relocates the site to the same module and ordinal
+ 	// or name. An entry in Symbols wins.
+ 	Imports map[string]omf.Import
++	// OrdinalNames names the imports a Windows program takes by ordinal (lower-case DLL, then ordinal).
++	OrdinalNames map[string]map[uint16]string
+ 	// FlagsFromHeader takes the switch set from the source's header (flags=) when the scratch tree has no .reddington/flags
+ 	// override; the list entry's switches are used only when the header declares none.
+ 	FlagsFromHeader bool
+diff --git a/internal/adapters/x86/pe/imports.go b/internal/adapters/x86/pe/imports.go
+index c72bfd6..70feb8c 100644
+--- a/internal/adapters/x86/pe/imports.go
++++ b/internal/adapters/x86/pe/imports.go
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/binary"
+ 	"errors"
+ 	"fmt"
++	"strings"
+ )
+ 
+ const (
+@@ -85,6 +86,9 @@ func (img *Image) Imports() (map[uint32]string, error) {
+ 			slot := img.Base + first + 4*i
+ 			if entry&0x80000000 != 0 {
+ 				out[slot] = fmt.Sprintf("%s!#%d", dll, entry&0xFFFF)
++				if n := img.OrdinalNames[strings.ToLower(dll)][uint16(entry&0xFFFF)]; n != "" { //nolint:gosec // G115: masked to 16 bits
++					out[slot] = dll + "!" + n
++				}
+ 				continue
+ 			}
+ 			name, err := img.cString(img.Base + entry + 2)
+@@ -112,3 +116,27 @@ func (img *Image) cString(va uint32) (string, error) {
+ 	}
+ 	return "", fmt.Errorf("pe: a name at %#x is longer than %d bytes", va, maxName)
+ }
++
++// ImportThunks returns the stubs in the code section that only jump through an import slot (jmp [slot]): stub address to
++// slot. A compiler that does not declare a function imported calls such a stub, which the import library supplies.
++func (img *Image) ImportThunks(slots map[uint32]string) map[uint32]uint32 {
++	out := map[uint32]uint32{}
++	s, err := img.CodeSection()
++	if err != nil {
++		return out
++	}
++	for at := s.VA; at-s.VA+6 <= s.VirtualSize; at++ {
++		b, err := img.ReadAt(at, 6)
++		if err != nil {
++			return out
++		}
++		if b[0] != 0xff || b[1] != 0x25 {
++			continue
++		}
++		slot := binary.LittleEndian.Uint32(b[2:])
++		if _, ok := slots[slot]; ok {
++			out[at] = slot
++		}
++	}
++	return out
++}
+diff --git a/internal/adapters/x86/pe/pe.go b/internal/adapters/x86/pe/pe.go
+index 360f197..ee81989 100644
+--- a/internal/adapters/x86/pe/pe.go
++++ b/internal/adapters/x86/pe/pe.go
+@@ -41,6 +41,9 @@ type Image struct {
+ 	SectionAlignment uint32
+ 	// ImportRVA and ImportSize locate the import directory; both are 0 when the image has none.
+ 	ImportRVA, ImportSize uint32
++	// OrdinalNames names imports by ordinal: lower-case DLL name, then ordinal. Imports uses a name from it in place of
++	// "#ordinal".
++	OrdinalNames map[string]map[uint16]string
+ 	// Sections are the section table entries in file order.
+ 	Sections []Section
+ 	data     []byte
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index 0fe324b..0e749f4 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -68,6 +68,9 @@ var (
+ 	// X86ImportLibs are import libraries.
+ 	X86ImportLibs = define(Spec{Key: "x86gate.import_lib", Command: "reddington-x86gate", Flag: "import-lib", Kind: KindList, FlagOnly: "it selects what the gate resolves against",
+ 		Help: "an import library (such as LIBW.LIB) that names a 16-bit program's calls into other modules; repeat for several"})
++	// X86OrdinalNames are export lists that name imports by ordinal.
++	X86OrdinalNames = define(Spec{Key: "x86gate.ordinal_names", Command: "reddington-x86gate", Flag: "ordinal-names", Kind: KindList, FlagOnly: "it selects what the gate resolves against",
++		Help: "a .def or XML export list that names a program's imports by ordinal; repeat for several"})
+ 	// X86Function names one function of the list.
+ 	X86Function = define(Spec{Key: "x86gate.function", Command: "reddington-x86gate", Flag: "function", FlagOnly: "a per-run argument",
+ 		Help: "name of the entry in the function list"})
+-- 
+2.43.0
+

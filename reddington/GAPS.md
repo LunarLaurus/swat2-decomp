@@ -89,3 +89,15 @@ already leaves `fs:[0]` out of a draft; patch 0006 adds the stores of the state 
 every source, so the run time grew with the square of the source count. Patch 0010 scans the tree once per run and
 still refuses the run when any source in it holds inline assembly. On 3000 candidate sources the patched gate
 finished in 242 s; the unpatched build had not finished at 280 s. Both are patched builds, not the kit's gate.
+
+## Imports by ordinal have no names (patch 0011)
+
+The program imports all of `MFC42.DLL` by ordinal and calls it through `jmp [slot]` stubs, so a source that calls an MFC
+method could not resolve. Patch 0011 adds `--ordinal-names` (a `.def` file or an XML export list) and resolves a C++
+import to its slot or its stub. The kit's gate takes the same stubs as entries in `.reddington/symbols.toml`, and its
+results are what is committed.
+
+## A class from a header is not a type in a cast (patch 0012)
+
+`search` refused drafts such as `((CWnd *)(x))->Method()`: the parser only knew a type the file itself declares or uses
+in a declaration. Patch 0012 takes a name that a pointer is cast to as a type.

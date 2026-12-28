@@ -1,0 +1,61 @@
+From cfd33773c6d3dc216954ae51fd58971e8c9e718d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 01:58:16 +0000
+Subject: [PATCH] csrc: a name a pointer is cast to is a type
+
+---
+ internal/csrc/parse.go      | 16 ++++++++++++++--
+ internal/csrc/types_test.go |  6 ++++++
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/internal/csrc/parse.go b/internal/csrc/parse.go
+index b0f2750..25bbf05 100644
+--- a/internal/csrc/parse.go
++++ b/internal/csrc/parse.go
+@@ -123,15 +123,27 @@ func (p *parser) lex() []string {
+ 	return lead
+ }
+ 
++// castsPointer reports "(Name *)" and "(Name **)" at token i: nothing but a type stands so in an expression.
++func (p *parser) castsPointer(i int) bool {
++	if i == 0 || p.toks[i-1].text != "(" {
++		return false
++	}
++	j := i + 1
++	for j < len(p.toks) && p.toks[j].text == "*" {
++		j++
++	}
++	return j > i+1 && j < len(p.toks) && p.toks[j].text == ")"
++}
++
+ // headerTypes finds the types that an included header defines, which nothing in the file declares: a name with another name
+-// right behind it, and the common ones a pointer is declared with.
++// right behind it, one that a pointer is cast to, and the common ones a pointer is declared with.
+ func (p *parser) headerTypes() {
+ 	for i := 0; i+1 < len(p.toks); i++ {
+ 		a, b := p.toks[i], p.toks[i+1]
+ 		if a.kind != 'n' || p.types[a.text] || storage[a.text] || conventions[a.text] || statementWords[a.text] {
+ 			continue
+ 		}
+-		if b.kind == 'n' && !statementWords[b.text] || headerPointers[a.text] {
++		if b.kind == 'n' && !statementWords[b.text] || headerPointers[a.text] || p.castsPointer(i) {
+ 			p.types[a.text] = true
+ 		}
+ 	}
+diff --git a/internal/csrc/types_test.go b/internal/csrc/types_test.go
+index 24967ee..dbae941 100644
+--- a/internal/csrc/types_test.go
++++ b/internal/csrc/types_test.go
+@@ -64,3 +64,9 @@ func TestTypeOfFollowsTheDeclarations(t *testing.T) {
+ 		t.Errorf("types %s\nwant  %s", strings.Join(got, "|"), want)
+ 	}
+ }
++
++func TestAClassFromAHeaderIsATypeInACast(t *testing.T) {
++	if _, err := Parse("#include <w.h>\nvoid fn_00401000(int a)\n{\n  ((CThing *)(*(CThing **)(a + 4)))->Go();\n}\n"); err != nil {
++		t.Fatal(err)
++	}
++}
+-- 
+2.43.0
+
