@@ -82,3 +82,10 @@ already leaves `fs:[0]` out of a draft; patch 0006 adds the stores of the state 
 - With patch 0008 the kit gate prints `SAME 98 bytes at 0x00419c50 (resolved 6, masked 0)`.
 - Patch: reddington/patches/0008-draft-new-expressions.patch (draft writes `new`, declares operator new and delete from
   the unwind funclet; csrc reads and writes `new`).
+
+## A run of many functions scans the whole tree once per source (patch 0010)
+
+`pick` and `regress` over several thousand sources looked for inline assembly in the whole working tree again for
+every source, so the run time grew with the square of the source count. Patch 0010 scans the tree once per run and
+still refuses the run when any source in it holds inline assembly. On 3000 candidate sources the patched gate
+finished in 242 s; the unpatched build had not finished at 280 s. Both are patched builds, not the kit's gate.

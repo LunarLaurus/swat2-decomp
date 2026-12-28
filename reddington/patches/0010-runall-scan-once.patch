@@ -1,0 +1,83 @@
+From db210943b97e6004327d56775ed156381aff9853 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 00:31:15 +0000
+Subject: [PATCH] perf: RunAll scans the source tree once
+
+Every check scanned the whole tree, so a run over many sources took time
+with the square of their number. RunAll scans it once; a tree that the
+scan refuses is still refused function by function.
+---
+ internal/adapters/x86/gate/compile.go     |  6 ++++--
+ internal/adapters/x86/gate/runall.go      |  3 +++
+ internal/adapters/x86/gate/runall_test.go | 13 +++++++++++++
+ internal/adapters/x86/gate/types.go       |  2 ++
+ 4 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/internal/adapters/x86/gate/compile.go b/internal/adapters/x86/gate/compile.go
+index 7e47054..25999b9 100644
+--- a/internal/adapters/x86/gate/compile.go
++++ b/internal/adapters/x86/gate/compile.go
+@@ -44,8 +44,10 @@ func Compile(ctx context.Context, cfg Config, run Runner) (*object.Object, error
+ 	}
+ 	// Every source and header the compiler could see is scanned, not just the function's source: a patch may add or
+ 	// replace a header the source includes.
+-	if err := ScanTree("."); err != nil {
+-		return nil, err
++	if !cfg.treeScanned {
++		if err := ScanTree("."); err != nil {
++			return nil, err
++		}
+ 	}
+ 
+ 	if checker, ok := fam.(sourceChecker); ok {
+diff --git a/internal/adapters/x86/gate/runall.go b/internal/adapters/x86/gate/runall.go
+index c95414f..b843b96 100644
+--- a/internal/adapters/x86/gate/runall.go
++++ b/internal/adapters/x86/gate/runall.go
+@@ -30,6 +30,9 @@ func RunAll(ctx context.Context, base Config, list []Function, jobs int, run Run
+ 	if jobs > MaxJobs {
+ 		jobs = MaxJobs
+ 	}
++	// One scan of the tree serves the whole list: scanning it again for every function makes a run over many sources
++	// take time with the square of their number. A scan that refuses is left to each check, which reports it.
++	base.treeScanned = ScanTree(".") == nil
+ 	results := make([]Result, len(list))
+ 	slots := make(chan struct{}, jobs)
+ 	var wg sync.WaitGroup
+diff --git a/internal/adapters/x86/gate/runall_test.go b/internal/adapters/x86/gate/runall_test.go
+index f5ff3ec..42548cf 100644
+--- a/internal/adapters/x86/gate/runall_test.go
++++ b/internal/adapters/x86/gate/runall_test.go
+@@ -188,3 +188,16 @@ func TestRunAllRefusesEveryFunctionWhenTheTreeHoldsAForbiddenFile(t *testing.T)
+ 		t.Error("the compiler ran")
+ 	}
+ }
++
++func TestRunAllScansTheTreeOnceAndStillRefuses(t *testing.T) {
++	cfg, list, stub := listWorkspace(t, 3)
++	if err := os.WriteFile("bad.h", []byte("void g() { __asm nop }"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	for _, r := range RunAll(context.Background(), cfg, list, 2, stub) {
++		var refused *RefusedError
++		if !errors.As(r.Err, &refused) {
++			t.Errorf("%s: %+v", r.Function.Name, r)
++		}
++	}
++}
+diff --git a/internal/adapters/x86/gate/types.go b/internal/adapters/x86/gate/types.go
+index 17c0332..0f2e052 100644
+--- a/internal/adapters/x86/gate/types.go
++++ b/internal/adapters/x86/gate/types.go
+@@ -19,6 +19,8 @@ const (
+ 
+ // Config is everything one gate run needs.
+ type Config struct {
++	treeScanned bool // RunAll has scanned the tree this run compiles from
++
+ 	// Target is the path of the PE executable to match.
+ 	Target string
+ 	// Function is the function to match. Its Address must be set (LoadFunctions does that).
+-- 
+2.43.0
+
