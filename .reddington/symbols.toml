@@ -5537,3 +5537,7 @@ address = "0x00547778"
 [[symbol]]
 name = "??_7S0045ded0@@6B@"
 address = "0x00547778"
+
+[[symbol]]
+name = "??_7CBitmap@@6B@"
+address = "0x00546d38"
