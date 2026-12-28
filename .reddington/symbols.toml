@@ -3525,3 +3525,1934 @@ address = "0x004487e0"
 [[symbol]]
 name = "??_7fn_0047cc50@@6B@"
 address = "0x00549b40"
+
+# MFC42 import stubs (jmp [slot]), named from the DLL's public export names by ordinal.
+
+[[symbol]]
+name = '??1CPtrArray@@UAE@XZ'
+address = "0x005275cc"
+
+[[symbol]]
+name = '??0CPtrArray@@QAE@XZ'
+address = "0x005275d2"
+
+[[symbol]]
+name = '?SetAtGrow@CPtrArray@@QAEXHPAX@Z'
+address = "0x005275d8"
+
+[[symbol]]
+name = '??1CString@@QAE@XZ'
+address = "0x005275de"
+
+[[symbol]]
+name = '?Serialize@CObArray@@UAEXAAVCArchive@@@Z'
+address = "0x005275e4"
+
+[[symbol]]
+name = '?GetRuntimeClass@CObArray@@UBEPAUCRuntimeClass@@XZ'
+address = "0x005275ea"
+
+[[symbol]]
+name = '??1CObArray@@UAE@XZ'
+address = "0x005275f0"
+
+[[symbol]]
+name = '?SetSize@CObArray@@QAEXHH@Z'
+address = "0x005275f6"
+
+[[symbol]]
+name = '??0CObArray@@QAE@XZ'
+address = "0x005275fc"
+
+[[symbol]]
+name = '?SetAtGrow@CUIntArray@@QAEXHI@Z'
+address = "0x00527602"
+
+[[symbol]]
+name = '?SetSize@CUIntArray@@QAEXHH@Z'
+address = "0x00527608"
+
+[[symbol]]
+name = '?IsKindOf@CObject@@QBEHPBUCRuntimeClass@@@Z'
+address = "0x0052760e"
+
+[[symbol]]
+name = '?SetAtGrow@CObArray@@QAEXHPAVCObject@@@Z'
+address = "0x00527614"
+
+[[symbol]]
+name = '?Append@CObArray@@QAEHABV1@@Z'
+address = "0x0052761a"
+
+[[symbol]]
+name = '?RemoveAt@CObArray@@QAEXHH@Z'
+address = "0x00527620"
+
+[[symbol]]
+name = '??1CUIntArray@@UAE@XZ'
+address = "0x00527626"
+
+[[symbol]]
+name = '??0CUIntArray@@QAE@XZ'
+address = "0x0052762c"
+
+[[symbol]]
+name = '?GetRuntimeClass@CObject@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527632"
+
+[[symbol]]
+name = '?AddTail@CObList@@QAEPAU__POSITION@@PAVCObject@@@Z'
+address = "0x00527638"
+
+[[symbol]]
+name = '?RemoveTail@CObList@@QAEPAVCObject@@XZ'
+address = "0x0052763e"
+
+[[symbol]]
+name = '?RemoveAt@CWordArray@@QAEXHH@Z'
+address = "0x00527644"
+
+[[symbol]]
+name = '?Find@CObList@@QBEPAU__POSITION@@PAVCObject@@PAU2@@Z'
+address = "0x0052764a"
+
+[[symbol]]
+name = '?AddHead@CObList@@QAEPAU__POSITION@@PAVCObject@@@Z'
+address = "0x00527650"
+
+[[symbol]]
+name = '?RemoveAt@CObList@@QAEXPAU__POSITION@@@Z'
+address = "0x00527656"
+
+[[symbol]]
+name = '?PreInitDialog@CDialog@@MAEXXZ'
+address = "0x0052765c"
+
+[[symbol]]
+name = '?OnCancel@CDialog@@MAEXXZ'
+address = "0x00527662"
+
+[[symbol]]
+name = '?OnOK@CDialog@@MAEXXZ'
+address = "0x00527668"
+
+[[symbol]]
+name = '?OnSetFont@CDialog@@UAEXPAVCFont@@@Z'
+address = "0x0052766e"
+
+[[symbol]]
+name = '?DoModal@CDialog@@UAEHXZ'
+address = "0x00527674"
+
+[[symbol]]
+name = '?SetOccDialogInfo@CDialog@@MAEHPAU_AFX_OCC_DIALOG_INFO@@@Z'
+address = "0x0052767a"
+
+[[symbol]]
+name = '?IsFrameWnd@CWnd@@UBEHXZ'
+address = "0x00527680"
+
+[[symbol]]
+name = '?CheckAutoCenter@CDialog@@UAEHXZ'
+address = "0x00527686"
+
+[[symbol]]
+name = '?OnChildNotify@CWnd@@MAEHIIJPAJ@Z'
+address = "0x0052768c"
+
+[[symbol]]
+name = '?PostNcDestroy@CWnd@@MAEXXZ'
+address = "0x00527692"
+
+[[symbol]]
+name = '?DefWindowProcA@CWnd@@MAEJIIJ@Z'
+address = "0x00527698"
+
+[[symbol]]
+name = '?OnWndMsg@CWnd@@MAEHIIJPAJ@Z'
+address = "0x0052769e"
+
+[[symbol]]
+name = '?WindowProc@CWnd@@MAEJIIJ@Z'
+address = "0x005276a4"
+
+[[symbol]]
+name = '?OnAmbientProperty@CWnd@@UAEHPAVCOleControlSite@@JPAUtagVARIANT@@@Z'
+address = "0x005276aa"
+
+[[symbol]]
+name = '?PreTranslateMessage@CDialog@@UAEHPAUtagMSG@@@Z'
+address = "0x005276b0"
+
+[[symbol]]
+name = '?GetSuperWndProcAddr@CWnd@@MAEPAP6GJPAUHWND__@@IIJ@ZXZ'
+address = "0x005276b6"
+
+[[symbol]]
+name = '?OnNotify@CWnd@@MAEHIJPAJ@Z'
+address = "0x005276bc"
+
+[[symbol]]
+name = '?OnCommand@CWnd@@MAEHIJ@Z'
+address = "0x005276c2"
+
+[[symbol]]
+name = '?EndModalLoop@CWnd@@UAEXH@Z'
+address = "0x005276c8"
+
+[[symbol]]
+name = '?ContinueModal@CWnd@@UAEHXZ'
+address = "0x005276ce"
+
+[[symbol]]
+name = '?WinHelpA@CWnd@@UAEXKI@Z'
+address = "0x005276d4"
+
+[[symbol]]
+name = '?GetScrollBarCtrl@CWnd@@UBEPAVCScrollBar@@H@Z'
+address = "0x005276da"
+
+[[symbol]]
+name = '?OnToolHitTest@CWnd@@UBEHVCPoint@@PAUtagTOOLINFOA@@@Z'
+address = "0x005276e0"
+
+[[symbol]]
+name = '?CalcWindowRect@CWnd@@UAEXPAUtagRECT@@I@Z'
+address = "0x005276e6"
+
+[[symbol]]
+name = '?PreCreateWindow@CWnd@@UAEHAAUtagCREATESTRUCTA@@@Z'
+address = "0x005276ec"
+
+[[symbol]]
+name = '?DestroyWindow@CWnd@@UAEHXZ'
+address = "0x005276f2"
+
+[[symbol]]
+name = '?Create@CWnd@@UAEHPBD0KABUtagRECT@@PAV1@IPAUCCreateContext@@@Z'
+address = "0x005276f8"
+
+[[symbol]]
+name = '?PreSubclassWindow@CWnd@@UAEXXZ'
+address = "0x005276fe"
+
+[[symbol]]
+name = '?GetConnectionHook@CCmdTarget@@MAEPAUIConnectionPoint@@ABU_GUID@@@Z'
+address = "0x00527704"
+
+[[symbol]]
+name = '?GetExtraConnectionPoints@CCmdTarget@@MAEHPAVCPtrArray@@@Z'
+address = "0x0052770a"
+
+[[symbol]]
+name = '?GetInterfaceHook@CCmdTarget@@UAEPAUIUnknown@@PBX@Z'
+address = "0x00527710"
+
+[[symbol]]
+name = '?OnCreateAggregates@CCmdTarget@@UAEHXZ'
+address = "0x00527716"
+
+[[symbol]]
+name = '?GetEventSinkMap@CCmdTarget@@MBEPBUAFX_EVENTSINKMAP@@XZ'
+address = "0x0052771c"
+
+[[symbol]]
+name = '?GetInterfaceMap@CCmdTarget@@MBEPBUAFX_INTERFACEMAP@@XZ'
+address = "0x00527722"
+
+[[symbol]]
+name = '?GetConnectionMap@CCmdTarget@@MBEPBUAFX_CONNECTIONMAP@@XZ'
+address = "0x00527728"
+
+[[symbol]]
+name = '?GetDispatchMap@CCmdTarget@@MBEPBUAFX_DISPMAP@@XZ'
+address = "0x0052772e"
+
+[[symbol]]
+name = '?GetCommandMap@CCmdTarget@@MBEPBUAFX_OLECMDMAP@@XZ'
+address = "0x00527734"
+
+[[symbol]]
+name = '?GetTypeLib@CCmdTarget@@UAEJKPAPAUITypeLib@@@Z'
+address = "0x0052773a"
+
+[[symbol]]
+name = '?GetTypeLibCache@CCmdTarget@@UAEPAVCTypeLibCache@@XZ'
+address = "0x00527740"
+
+[[symbol]]
+name = '?GetTypeInfoCount@CCmdTarget@@UAEIXZ'
+address = "0x00527746"
+
+[[symbol]]
+name = '?GetDispatchIID@CCmdTarget@@UAEHPAU_GUID@@@Z'
+address = "0x0052774c"
+
+[[symbol]]
+name = '?IsInvokeAllowed@CCmdTarget@@UAEHJ@Z'
+address = "0x00527752"
+
+[[symbol]]
+name = '?OnFinalRelease@CWnd@@UAEXXZ'
+address = "0x00527758"
+
+[[symbol]]
+name = '?OnCmdMsg@CDialog@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x0052775e"
+
+[[symbol]]
+name = '?GetRuntimeClass@CDialog@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527764"
+
+[[symbol]]
+name = '?GetWindowTextA@CWnd@@QBEXAAVCString@@@Z'
+address = "0x0052776a"
+
+[[symbol]]
+name = '?GetDlgItem@CWnd@@QBEPAV1@H@Z'
+address = "0x00527770"
+
+[[symbol]]
+name = '??0CString@@QAE@XZ'
+address = "0x00527776"
+
+[[symbol]]
+name = '?SetWindowTextA@CWnd@@QAEXPBD@Z'
+address = "0x0052777c"
+
+[[symbol]]
+name = '?GetText@CListBox@@QBEXHAAVCString@@@Z'
+address = "0x00527782"
+
+[[symbol]]
+name = '?Serialize@CObList@@UAEXAAVCArchive@@@Z'
+address = "0x00527788"
+
+[[symbol]]
+name = '?GetRuntimeClass@CObList@@UBEPAUCRuntimeClass@@XZ'
+address = "0x0052778e"
+
+[[symbol]]
+name = '??1CObList@@UAE@XZ'
+address = "0x00527794"
+
+[[symbol]]
+name = '??0CMapStringToPtr@@QAE@H@Z'
+address = "0x0052779a"
+
+[[symbol]]
+name = '??0CObList@@QAE@H@Z'
+address = "0x005277a0"
+
+[[symbol]]
+name = '??1CMapStringToPtr@@UAE@XZ'
+address = "0x005277a6"
+
+[[symbol]]
+name = '?Lookup@CMapStringToPtr@@QBEHPBDAAPAX@Z'
+address = "0x005277ac"
+
+[[symbol]]
+name = '??ACMapStringToPtr@@QAEAAPAXPBD@Z'
+address = "0x005277b2"
+
+[[symbol]]
+name = '??0CString@@QAE@ABV0@@Z'
+address = "0x005277b8"
+
+[[symbol]]
+name = '?MakeUpper@CString@@QAEXXZ'
+address = "0x005277be"
+
+[[symbol]]
+name = '??0CString@@QAE@PBD@Z'
+address = "0x005277c4"
+
+[[symbol]]
+name = '??0AFX_CLASSINIT@@QAE@PAUCRuntimeClass@@@Z'
+address = "0x005277ca"
+
+[[symbol]]
+name = '?ReadObject@CArchive@@QAEPAVCObject@@PBUCRuntimeClass@@@Z'
+address = "0x005277d0"
+
+[[symbol]]
+name = '??4CString@@QAEABV0@PBD@Z'
+address = "0x005277d6"
+
+[[symbol]]
+name = '?Empty@CString@@QAEXXZ'
+address = "0x005277dc"
+
+[[symbol]]
+name = '?Copy@CUIntArray@@QAEXABV1@@Z'
+address = "0x005277e2"
+
+[[symbol]]
+name = '?RemoveAt@CUIntArray@@QAEXHH@Z'
+address = "0x005277e8"
+
+[[symbol]]
+name = '?InsertAt@CUIntArray@@QAEXHPAV1@@Z'
+address = "0x005277ee"
+
+[[symbol]]
+name = '?RemoveAll@CObList@@QAEXXZ'
+address = "0x005277f4"
+
+[[symbol]]
+name = '??H@YG?AVCString@@ABV0@PBD@Z'
+address = "0x005277fa"
+
+[[symbol]]
+name = '?Format@CString@@QAAXPBDZZ'
+address = "0x00527800"
+
+[[symbol]]
+name = '?SetOccDialogInfo@CWnd@@MAEHPAU_AFX_OCC_DIALOG_INFO@@@Z'
+address = "0x00527806"
+
+[[symbol]]
+name = '?CheckAutoCenter@CWnd@@UAEHXZ'
+address = "0x0052780c"
+
+[[symbol]]
+name = '?PreTranslateMessage@CWnd@@UAEHPAUtagMSG@@@Z'
+address = "0x00527812"
+
+[[symbol]]
+name = '?OnCmdMsg@CCmdTarget@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x00527818"
+
+[[symbol]]
+name = '?GetRuntimeClass@CWnd@@UBEPAUCRuntimeClass@@XZ'
+address = "0x0052781e"
+
+[[symbol]]
+name = '??1CWnd@@UAE@XZ'
+address = "0x00527824"
+
+[[symbol]]
+name = '??0CWnd@@QAE@XZ'
+address = "0x0052782a"
+
+[[symbol]]
+name = '?Default@CWnd@@IAEJXZ'
+address = "0x00527830"
+
+[[symbol]]
+name = '??1CPaintDC@@UAE@XZ'
+address = "0x00527836"
+
+[[symbol]]
+name = '?SelectPalette@CDC@@QAEPAVCPalette@@PAV2@H@Z'
+address = "0x0052783c"
+
+[[symbol]]
+name = '?FromHandle@CGdiObject@@SGPAV1@PAX@Z'
+address = "0x00527842"
+
+[[symbol]]
+name = '??0CPaintDC@@QAE@PAVCWnd@@@Z'
+address = "0x00527848"
+
+[[symbol]]
+name = '?SetWindowPos@CWnd@@QAEHPBV1@HHHHI@Z'
+address = "0x0052784e"
+
+[[symbol]]
+name = '?FillBuffer@CArchive@@QAEXI@Z'
+address = "0x00527854"
+
+[[symbol]]
+name = '?Flush@CArchive@@QAEXXZ'
+address = "0x0052785a"
+
+[[symbol]]
+name = '?WriteObject@CArchive@@QAEXPBVCObject@@@Z'
+address = "0x00527860"
+
+[[symbol]]
+name = '??5@YGAAVCArchive@@AAV0@AAVCString@@@Z'
+address = "0x00527866"
+
+[[symbol]]
+name = '??6@YGAAVCArchive@@AAV0@ABVCString@@@Z'
+address = "0x0052786c"
+
+[[symbol]]
+name = '?CreateObject@CRuntimeClass@@QAEPAVCObject@@XZ'
+address = "0x00527872"
+
+[[symbol]]
+name = '?GetRuntimeClass@CBrush@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527878"
+
+[[symbol]]
+name = '??0CDialog@@QAE@IPAVCWnd@@@Z'
+address = "0x0052787e"
+
+[[symbol]]
+name = '?GetRuntimeClass@CGdiObject@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527884"
+
+[[symbol]]
+name = '??1CDialog@@UAE@XZ'
+address = "0x0052788a"
+
+[[symbol]]
+name = '?DeleteObject@CGdiObject@@QAEHXZ'
+address = "0x00527890"
+
+[[symbol]]
+name = '?SetBkMode@CDC@@QAEHH@Z'
+address = "0x00527896"
+
+[[symbol]]
+name = '?SelectObject@CDC@@QAEPAVCBrush@@PAV2@@Z'
+address = "0x0052789c"
+
+[[symbol]]
+name = '?Attach@CGdiObject@@QAEHPAX@Z'
+address = "0x005278a2"
+
+[[symbol]]
+name = '?OnInitDialog@CDialog@@UAEHXZ'
+address = "0x005278a8"
+
+[[symbol]]
+name = '?GetRuntimeClass@CFont@@UBEPAUCRuntimeClass@@XZ'
+address = "0x005278ae"
+
+[[symbol]]
+name = '?SetFocus@CWnd@@QAEPAV1@XZ'
+address = "0x005278b4"
+
+[[symbol]]
+name = '??YCString@@QAEABV0@ABV0@@Z'
+address = "0x005278ba"
+
+[[symbol]]
+name = '?EnableWindow@CWnd@@QAEHH@Z'
+address = "0x005278c0"
+
+[[symbol]]
+name = '?FormatMessageA@CString@@QAAXIZZ'
+address = "0x005278c6"
+
+[[symbol]]
+name = '??0CMapPtrToPtr@@QAE@H@Z'
+address = "0x005278cc"
+
+[[symbol]]
+name = '??1CMapPtrToPtr@@UAE@XZ'
+address = "0x005278d2"
+
+[[symbol]]
+name = '??ACMapPtrToPtr@@QAEAAPAXPAX@Z'
+address = "0x005278d8"
+
+[[symbol]]
+name = '?GetRuntimeClass@CEdit@@UBEPAUCRuntimeClass@@XZ'
+address = "0x005278de"
+
+[[symbol]]
+name = '??1CEdit@@UAE@XZ'
+address = "0x005278e4"
+
+[[symbol]]
+name = '??YCString@@QAEABV0@PBD@Z'
+address = "0x005278ea"
+
+[[symbol]]
+name = '?OnUpdateFrameMenu@CMDIChildWnd@@UAEXHPAVCWnd@@PAUHMENU__@@@Z'
+address = "0x005278f0"
+
+[[symbol]]
+name = '?Create@CMDIChildWnd@@UAEHPBD0KABUtagRECT@@PAVCMDIFrameWnd@@PAUCCreateContext@@@Z'
+address = "0x005278f6"
+
+[[symbol]]
+name = '?ExitHelpMode@CFrameWnd@@UAEXXZ'
+address = "0x005278fc"
+
+[[symbol]]
+name = '?DelayUpdateFrameMenu@CFrameWnd@@UAEXPAUHMENU__@@@Z'
+address = "0x00527902"
+
+[[symbol]]
+name = '?GetDefaultAccelerator@CFrameWnd@@UAEPAUHACCEL__@@XZ'
+address = "0x00527908"
+
+[[symbol]]
+name = '?OnUpdateFrameMenu@CFrameWnd@@UAEXPAUHMENU__@@@Z'
+address = "0x0052790e"
+
+[[symbol]]
+name = '?OnUpdateFrameTitle@CMDIChildWnd@@MAEXH@Z'
+address = "0x00527914"
+
+[[symbol]]
+name = '?OnCreateClient@CFrameWnd@@MAEHPAUtagCREATESTRUCTA@@PAUCCreateContext@@@Z'
+address = "0x0052791a"
+
+[[symbol]]
+name = '?NegotiateBorderSpace@CFrameWnd@@UAEHIPAUtagRECT@@@Z'
+address = "0x00527920"
+
+[[symbol]]
+name = '?GetMessageBar@CMDIChildWnd@@MAEPAVCWnd@@XZ'
+address = "0x00527926"
+
+[[symbol]]
+name = '?OnSetPreviewMode@CFrameWnd@@UAEXHPAUCPrintPreviewState@@@Z'
+address = "0x0052792c"
+
+[[symbol]]
+name = '?ActivateFrame@CMDIChildWnd@@UAEXH@Z'
+address = "0x00527932"
+
+[[symbol]]
+name = '?RecalcLayout@CFrameWnd@@UAEXH@Z'
+address = "0x00527938"
+
+[[symbol]]
+name = '?GetMessageString@CFrameWnd@@UBEXIAAVCString@@@Z'
+address = "0x0052793e"
+
+[[symbol]]
+name = '?GetActiveFrame@CFrameWnd@@UAEPAV1@XZ'
+address = "0x00527944"
+
+[[symbol]]
+name = '?GetActiveDocument@CFrameWnd@@UAEPAVCDocument@@XZ'
+address = "0x0052794a"
+
+[[symbol]]
+name = '?LoadFrame@CMDIChildWnd@@UAEHIKPAVCWnd@@PAUCCreateContext@@@Z'
+address = "0x00527950"
+
+[[symbol]]
+name = '?IsFrameWnd@CFrameWnd@@UBEHXZ'
+address = "0x00527956"
+
+[[symbol]]
+name = '?PostNcDestroy@CFrameWnd@@MAEXXZ'
+address = "0x0052795c"
+
+[[symbol]]
+name = '?DefWindowProcA@CMDIChildWnd@@MAEJIIJ@Z'
+address = "0x00527962"
+
+[[symbol]]
+name = '?PreTranslateMessage@CMDIChildWnd@@UAEHPAUtagMSG@@@Z'
+address = "0x00527968"
+
+[[symbol]]
+name = '?EndModalState@CFrameWnd@@UAEXXZ'
+address = "0x0052796e"
+
+[[symbol]]
+name = '?BeginModalState@CFrameWnd@@UAEXXZ'
+address = "0x00527974"
+
+[[symbol]]
+name = '?OnCommand@CFrameWnd@@MAEHIJ@Z'
+address = "0x0052797a"
+
+[[symbol]]
+name = '?DestroyWindow@CMDIChildWnd@@UAEHXZ'
+address = "0x00527980"
+
+[[symbol]]
+name = '?OnCmdMsg@CFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x00527986"
+
+[[symbol]]
+name = '?PreCreateWindow@CMDIChildWnd@@UAEHAAUtagCREATESTRUCTA@@@Z'
+address = "0x0052798c"
+
+[[symbol]]
+name = '?OnCreate@CMDIChildWnd@@IAEHPAUtagCREATESTRUCTA@@@Z'
+address = "0x00527992"
+
+[[symbol]]
+name = '?GetActiveView@CFrameWnd@@QBEPAVCView@@XZ'
+address = "0x00527998"
+
+[[symbol]]
+name = '?SetAtGrow@CWordArray@@QAEXHG@Z'
+address = "0x0052799e"
+
+[[symbol]]
+name = '?WriteString@CArchive@@QAEXPBD@Z'
+address = "0x005279a4"
+
+[[symbol]]
+name = '?Write@CArchive@@QAEXPBXI@Z'
+address = "0x005279aa"
+
+[[symbol]]
+name = '??4CString@@QAEABV0@ABV0@@Z'
+address = "0x005279b0"
+
+[[symbol]]
+name = '?Mid@CString@@QBE?AV1@H@Z'
+address = "0x005279b6"
+
+[[symbol]]
+name = '?Find@CString@@QBEHD@Z'
+address = "0x005279bc"
+
+[[symbol]]
+name = '?TrimRight@CString@@QAEXXZ'
+address = "0x005279c2"
+
+[[symbol]]
+name = '?TrimLeft@CString@@QAEXXZ'
+address = "0x005279c8"
+
+[[symbol]]
+name = '?LineTo@CDC@@QAEHHH@Z'
+address = "0x005279ce"
+
+[[symbol]]
+name = '?MoveTo@CDC@@QAE?AVCPoint@@HH@Z'
+address = "0x005279d4"
+
+[[symbol]]
+name = '?SelectObject@CDC@@QAEPAVCPen@@PAV2@@Z'
+address = "0x005279da"
+
+[[symbol]]
+name = '??0CPen@@QAE@HHK@Z'
+address = "0x005279e0"
+
+[[symbol]]
+name = '?OnChildNotify@CButton@@MAEHIIJPAJ@Z'
+address = "0x005279e6"
+
+[[symbol]]
+name = '?GetRuntimeClass@CButton@@UBEPAUCRuntimeClass@@XZ'
+address = "0x005279ec"
+
+[[symbol]]
+name = '??1CButton@@UAE@XZ'
+address = "0x005279f2"
+
+[[symbol]]
+name = '?Create@CButton@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x005279f8"
+
+[[symbol]]
+name = '?FromHandle@CDC@@SGPAV1@PAUHDC__@@@Z'
+address = "0x005279fe"
+
+[[symbol]]
+name = '??0CBrush@@QAE@K@Z'
+address = "0x00527a04"
+
+[[symbol]]
+name = '?GetRuntimeClass@CBitmapButton@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527a0a"
+
+[[symbol]]
+name = '?SizeToContent@CBitmapButton@@QAEXXZ'
+address = "0x00527a10"
+
+[[symbol]]
+name = '?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ'
+address = "0x00527a16"
+
+[[symbol]]
+name = '??1CDC@@UAE@XZ'
+address = "0x00527a1c"
+
+[[symbol]]
+name = '?SelectGdiObject@CDC@@KGPAVCGdiObject@@PAUHDC__@@PAX@Z'
+address = "0x00527a22"
+
+[[symbol]]
+name = '?Attach@CDC@@QAEHPAUHDC__@@@Z'
+address = "0x00527a28"
+
+[[symbol]]
+name = '??0CDC@@QAE@XZ'
+address = "0x00527a2e"
+
+[[symbol]]
+name = '?FromHandle@CWnd@@SGPAV1@PAUHWND__@@@Z'
+address = "0x00527a34"
+
+[[symbol]]
+name = '?ShowWindow@CWnd@@QAEHH@Z'
+address = "0x00527a3a"
+
+[[symbol]]
+name = '??1CWindowDC@@UAE@XZ'
+address = "0x00527a40"
+
+[[symbol]]
+name = '?SelectStockObject@CDC@@UAEPAVCGdiObject@@H@Z'
+address = "0x00527a46"
+
+[[symbol]]
+name = '??0CWindowDC@@QAE@PAVCWnd@@@Z'
+address = "0x00527a4c"
+
+[[symbol]]
+name = '?GetRuntimeClass@CBitmap@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527a52"
+
+[[symbol]]
+name = '??0CBrush@@QAE@PAVCBitmap@@@Z'
+address = "0x00527a58"
+
+[[symbol]]
+name = '?AfxFindResourceHandle@@YGPAUHINSTANCE__@@PBD0@Z'
+address = "0x00527a5e"
+
+[[symbol]]
+name = '?AfxGetThread@@YGPAVCWinThread@@XZ'
+address = "0x00527a64"
+
+[[symbol]]
+name = '?OnEndPrintPreview@CView@@MAEXPAVCDC@@PAUCPrintInfo@@UtagPOINT@@PAVCPreviewView@@@Z'
+address = "0x00527a6a"
+
+[[symbol]]
+name = '?OnEndPrinting@CView@@MAEXPAVCDC@@PAUCPrintInfo@@@Z'
+address = "0x00527a70"
+
+[[symbol]]
+name = '?OnPrint@CView@@MAEXPAVCDC@@PAUCPrintInfo@@@Z'
+address = "0x00527a76"
+
+[[symbol]]
+name = '?OnBeginPrinting@CView@@MAEXPAVCDC@@PAUCPrintInfo@@@Z'
+address = "0x00527a7c"
+
+[[symbol]]
+name = '?OnPreparePrinting@CView@@MAEHPAUCPrintInfo@@@Z'
+address = "0x00527a82"
+
+[[symbol]]
+name = '?OnUpdate@CView@@MAEXPAV1@JPAVCObject@@@Z'
+address = "0x00527a88"
+
+[[symbol]]
+name = '?OnActivateFrame@CView@@MAEXIPAVCFrameWnd@@@Z'
+address = "0x00527a8e"
+
+[[symbol]]
+name = '?OnActivateView@CView@@MAEXHPAV1@0@Z'
+address = "0x00527a94"
+
+[[symbol]]
+name = '?OnPrepareDC@CScrollView@@UAEXPAVCDC@@PAUCPrintInfo@@@Z'
+address = "0x00527a9a"
+
+[[symbol]]
+name = '?OnDragScroll@CView@@UAEKKVCPoint@@@Z'
+address = "0x00527aa0"
+
+[[symbol]]
+name = '?OnDropEx@CView@@UAEKPAVCOleDataObject@@KKVCPoint@@@Z'
+address = "0x00527aa6"
+
+[[symbol]]
+name = '?OnDrop@CView@@UAEHPAVCOleDataObject@@KVCPoint@@@Z'
+address = "0x00527aac"
+
+[[symbol]]
+name = '?OnDragLeave@CView@@UAEXXZ'
+address = "0x00527ab2"
+
+[[symbol]]
+name = '?OnDragOver@CView@@UAEKPAVCOleDataObject@@KVCPoint@@@Z'
+address = "0x00527ab8"
+
+[[symbol]]
+name = '?OnDragEnter@CView@@UAEKPAVCOleDataObject@@KVCPoint@@@Z'
+address = "0x00527abe"
+
+[[symbol]]
+name = '?OnScrollBy@CScrollView@@UAEHVCSize@@H@Z'
+address = "0x00527ac4"
+
+[[symbol]]
+name = '?OnScroll@CScrollView@@UAEHIIH@Z'
+address = "0x00527aca"
+
+[[symbol]]
+name = '?IsSelected@CView@@UBEHPBVCObject@@@Z'
+address = "0x00527ad0"
+
+[[symbol]]
+name = '?PostNcDestroy@CView@@MAEXXZ'
+address = "0x00527ad6"
+
+[[symbol]]
+name = '?GetScrollBarCtrl@CView@@UBEPAVCScrollBar@@H@Z'
+address = "0x00527adc"
+
+[[symbol]]
+name = '?CalcWindowRect@CScrollView@@UAEXPAUtagRECT@@I@Z'
+address = "0x00527ae2"
+
+[[symbol]]
+name = '?PreCreateWindow@CView@@MAEHAAUtagCREATESTRUCTA@@@Z'
+address = "0x00527ae8"
+
+[[symbol]]
+name = '?OnCmdMsg@CView@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x00527aee"
+
+[[symbol]]
+name = '??1CScrollView@@UAE@XZ'
+address = "0x00527af4"
+
+[[symbol]]
+name = '??0CScrollView@@IAE@XZ'
+address = "0x00527afa"
+
+[[symbol]]
+name = '?GetNextAssoc@CMapPtrToPtr@@QBEXAAPAU__POSITION@@AAPAX1@Z'
+address = "0x00527b00"
+
+[[symbol]]
+name = '?SetScrollSizes@CScrollView@@QAEXHUtagSIZE@@ABU2@1@Z'
+address = "0x00527b06"
+
+[[symbol]]
+name = '?OnInitialUpdate@CView@@UAEXXZ'
+address = "0x00527b0c"
+
+[[symbol]]
+name = '?RemoveAll@CMapPtrToPtr@@QAEXXZ'
+address = "0x00527b12"
+
+[[symbol]]
+name = '?Lookup@CMapPtrToPtr@@QBEHPAXAAPAX@Z'
+address = "0x00527b18"
+
+[[symbol]]
+name = '?OnDestroy@CView@@IAEXXZ'
+address = "0x00527b1e"
+
+[[symbol]]
+name = '?Create@CDialog@@QAEHPBDPAVCWnd@@@Z'
+address = "0x00527b24"
+
+[[symbol]]
+name = '?AfxRegisterWndClass@@YGPBDIPAUHICON__@@PAUHBRUSH__@@0@Z'
+address = "0x00527b2a"
+
+[[symbol]]
+name = '?LoadStringA@CString@@QAEHI@Z'
+address = "0x00527b30"
+
+[[symbol]]
+name = '?GetParentFrame@CWnd@@QBEPAVCFrameWnd@@XZ'
+address = "0x00527b36"
+
+[[symbol]]
+name = '?EndDialog@CDialog@@QAEXH@Z'
+address = "0x00527b3c"
+
+[[symbol]]
+name = '?PreTranslateInput@CWnd@@QAEHPAUtagMSG@@@Z'
+address = "0x00527b42"
+
+[[symbol]]
+name = '?OnDestroy@CWnd@@IAEXXZ'
+address = "0x00527b48"
+
+[[symbol]]
+name = '?GetMessageMap@CWnd@@MBEPBUAFX_MSGMAP@@XZ'
+address = "0x00527b4e"
+
+[[symbol]]
+name = '?GetRuntimeClass@CStatic@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527b54"
+
+[[symbol]]
+name = '??1CStatic@@UAE@XZ'
+address = "0x00527b5a"
+
+[[symbol]]
+name = '?CenterWindow@CWnd@@QAEXPAV1@@Z'
+address = "0x00527b60"
+
+[[symbol]]
+name = '?SetTextColor@CDC@@UAEKK@Z'
+address = "0x00527b66"
+
+[[symbol]]
+name = '?SelectObject@CDC@@UAEPAVCFont@@PAV2@@Z'
+address = "0x00527b6c"
+
+[[symbol]]
+name = '?OnCtlColor@CWnd@@IAEPAUHBRUSH__@@PAVCDC@@PAV1@I@Z'
+address = "0x00527b72"
+
+[[symbol]]
+name = '?RemoveHead@CObList@@QAEPAVCObject@@XZ'
+address = "0x00527b78"
+
+[[symbol]]
+name = '?OnPrepareDC@CView@@UAEXPAVCDC@@PAUCPrintInfo@@@Z'
+address = "0x00527b7e"
+
+[[symbol]]
+name = '?OnScrollBy@CView@@UAEHVCSize@@H@Z'
+address = "0x00527b84"
+
+[[symbol]]
+name = '?OnScroll@CView@@UAEHIIH@Z'
+address = "0x00527b8a"
+
+[[symbol]]
+name = '?CalcWindowRect@CView@@UAEXPAUtagRECT@@I@Z'
+address = "0x00527b90"
+
+[[symbol]]
+name = '??1CView@@UAE@XZ'
+address = "0x00527b96"
+
+[[symbol]]
+name = '??0CView@@IAE@XZ'
+address = "0x00527b9c"
+
+[[symbol]]
+name = '?SetSize@CPtrArray@@QAEXHH@Z'
+address = "0x00527ba2"
+
+[[symbol]]
+name = '?DeleteDC@CDC@@QAEHXZ'
+address = "0x00527ba8"
+
+[[symbol]]
+name = '??YCString@@QAEABV0@D@Z'
+address = "0x00527bae"
+
+[[symbol]]
+name = '??0CStringArray@@QAE@XZ'
+address = "0x00527bb4"
+
+[[symbol]]
+name = '?SetAtGrow@CStringArray@@QAEXHPBD@Z'
+address = "0x00527bba"
+
+[[symbol]]
+name = '?Format@CTime@@QBE?AVCString@@PBD@Z'
+address = "0x00527bc0"
+
+[[symbol]]
+name = '??0CTime@@QAE@HHHHHHH@Z'
+address = "0x00527bc6"
+
+[[symbol]]
+name = '?GetLocalTm@CTime@@QBEPAUtm@@PAU2@@Z'
+address = "0x00527bcc"
+
+[[symbol]]
+name = '??1CByteArray@@UAE@XZ'
+address = "0x00527bd2"
+
+[[symbol]]
+name = '?SetSize@CByteArray@@QAEXHH@Z'
+address = "0x00527bd8"
+
+[[symbol]]
+name = '?SetAtGrow@CByteArray@@QAEXHE@Z'
+address = "0x00527bde"
+
+[[symbol]]
+name = '??0CByteArray@@QAE@XZ'
+address = "0x00527be4"
+
+[[symbol]]
+name = '?FillSolidRect@CDC@@QAEXPBUtagRECT@@K@Z'
+address = "0x00527bea"
+
+[[symbol]]
+name = '?SetSize@CStringArray@@QAEXHH@Z'
+address = "0x00527bf0"
+
+[[symbol]]
+name = '?OnIdle@CDocument@@UAEXXZ'
+address = "0x00527bf6"
+
+[[symbol]]
+name = '?GetDefaultAccelerator@CDocument@@UAEPAUHACCEL__@@XZ'
+address = "0x00527bfc"
+
+[[symbol]]
+name = '?GetDefaultMenu@CDocument@@UAEPAUHMENU__@@XZ'
+address = "0x00527c02"
+
+[[symbol]]
+name = '?UpdateFrameCounts@CDocument@@UAEXXZ'
+address = "0x00527c08"
+
+[[symbol]]
+name = '?DoFileSave@CDocument@@UAEHXZ'
+address = "0x00527c0e"
+
+[[symbol]]
+name = '?DoSave@CDocument@@UAEHPBDH@Z'
+address = "0x00527c14"
+
+[[symbol]]
+name = '?PreCloseFrame@CDocument@@UAEXPAVCFrameWnd@@@Z'
+address = "0x00527c1a"
+
+[[symbol]]
+name = '?SaveModified@CDocument@@UAEHXZ'
+address = "0x00527c20"
+
+[[symbol]]
+name = '?ReleaseFile@CDocument@@UAEXPAVCFile@@H@Z'
+address = "0x00527c26"
+
+[[symbol]]
+name = '?GetFile@CDocument@@UAEPAVCFile@@PBDIPAVCFileException@@@Z'
+address = "0x00527c2c"
+
+[[symbol]]
+name = '?ReportSaveLoadException@CDocument@@UAEXPBDPAVCException@@HI@Z'
+address = "0x00527c32"
+
+[[symbol]]
+name = '?OnCloseDocument@CDocument@@UAEXXZ'
+address = "0x00527c38"
+
+[[symbol]]
+name = '?OnSaveDocument@CDocument@@UAEHPBD@Z'
+address = "0x00527c3e"
+
+[[symbol]]
+name = '?OnOpenDocument@CDocument@@UAEHPBD@Z'
+address = "0x00527c44"
+
+[[symbol]]
+name = '?DeleteContents@CDocument@@UAEXXZ'
+address = "0x00527c4a"
+
+[[symbol]]
+name = '?OnChangedViewList@CDocument@@UAEXXZ'
+address = "0x00527c50"
+
+[[symbol]]
+name = '?GetNextView@CDocument@@UBEPAVCView@@AAPAU__POSITION@@@Z'
+address = "0x00527c56"
+
+[[symbol]]
+name = '?GetFirstViewPosition@CDocument@@UBEPAU__POSITION@@XZ'
+address = "0x00527c5c"
+
+[[symbol]]
+name = '?SetPathName@CDocument@@UAEXPBDH@Z'
+address = "0x00527c62"
+
+[[symbol]]
+name = '?SetTitle@CDocument@@UAEXPBD@Z'
+address = "0x00527c68"
+
+[[symbol]]
+name = '?OnFinalRelease@CDocument@@UAEXXZ'
+address = "0x00527c6e"
+
+[[symbol]]
+name = '?OnCmdMsg@CDocument@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x00527c74"
+
+[[symbol]]
+name = '??0CDocument@@QAE@XZ'
+address = "0x00527c7a"
+
+[[symbol]]
+name = '?OnNewDocument@CDocument@@UAEHXZ'
+address = "0x00527c80"
+
+[[symbol]]
+name = '??1CDocument@@UAE@XZ'
+address = "0x00527c86"
+
+[[symbol]]
+name = '?CanCloseFrame@CDocument@@UAEHPAVCFrameWnd@@@Z'
+address = "0x00527c8c"
+
+[[symbol]]
+name = '?UpdateAllViews@CDocument@@QAEXPAVCView@@JPAVCObject@@@Z'
+address = "0x00527c92"
+
+[[symbol]]
+name = '??0CMDIChildWnd@@QAE@XZ'
+address = "0x00527c98"
+
+[[symbol]]
+name = '??1CFrameWnd@@UAE@XZ'
+address = "0x00527c9e"
+
+[[symbol]]
+name = '??0CWordArray@@QAE@XZ'
+address = "0x00527ca4"
+
+[[symbol]]
+name = '??1CWordArray@@UAE@XZ'
+address = "0x00527caa"
+
+[[symbol]]
+name = '?ScrollToPosition@CScrollView@@QAEXUtagPOINT@@@Z'
+address = "0x00527cb0"
+
+[[symbol]]
+name = '?OnSize@CScrollView@@QAEXIHH@Z'
+address = "0x00527cb6"
+
+[[symbol]]
+name = '?MoveWindow@CWnd@@QAEXHHHHH@Z'
+address = "0x00527cbc"
+
+[[symbol]]
+name = '??0CDataExchange@@QAE@PAVCWnd@@H@Z'
+address = "0x00527cc2"
+
+[[symbol]]
+name = '?SetDlgItemTextA@CWnd@@QAEXHPBD@Z'
+address = "0x00527cc8"
+
+[[symbol]]
+name = '?CheckDlgButton@CWnd@@QAEXHI@Z'
+address = "0x00527cce"
+
+[[symbol]]
+name = '?UpdateData@CWnd@@QAEHH@Z'
+address = "0x00527cd4"
+
+[[symbol]]
+name = '?DDX_Text@@YGXPAVCDataExchange@@HAAVCString@@@Z'
+address = "0x00527cda"
+
+[[symbol]]
+name = '?Serialize@CWordArray@@UAEXAAVCArchive@@@Z'
+address = "0x00527ce0"
+
+[[symbol]]
+name = '?Copy@CObArray@@QAEXABV1@@Z'
+address = "0x00527ce6"
+
+[[symbol]]
+name = '??0CPtrList@@QAE@H@Z'
+address = "0x00527cec"
+
+[[symbol]]
+name = '??1CPtrList@@UAE@XZ'
+address = "0x00527cf2"
+
+[[symbol]]
+name = '?ResizeParentToFit@CScrollView@@QAEXH@Z'
+address = "0x00527cf8"
+
+[[symbol]]
+name = '?AddTail@CPtrList@@QAEPAU__POSITION@@PAX@Z'
+address = "0x00527cfe"
+
+[[symbol]]
+name = '?GetRuntimeClass@CMapPtrToPtr@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527d04"
+
+[[symbol]]
+name = '?RemoveKey@CMapPtrToPtr@@QAEHPAX@Z'
+address = "0x00527d0a"
+
+[[symbol]]
+name = '?ReverseFind@CString@@QBEHD@Z'
+address = "0x00527d10"
+
+[[symbol]]
+name = '??0CString@@QAE@PBDH@Z'
+address = "0x00527d16"
+
+[[symbol]]
+name = '?SetSize@CWordArray@@QAEXHH@Z'
+address = "0x00527d1c"
+
+[[symbol]]
+name = '?Mid@CString@@QBE?AV1@HH@Z'
+address = "0x00527d22"
+
+[[symbol]]
+name = '?InsertAt@CObArray@@QAEXHPAVCObject@@H@Z'
+address = "0x00527d28"
+
+[[symbol]]
+name = '?CharToItem@CListBox@@UAEHII@Z'
+address = "0x00527d2e"
+
+[[symbol]]
+name = '?VKeyToItem@CListBox@@UAEHII@Z'
+address = "0x00527d34"
+
+[[symbol]]
+name = '?DeleteItem@CListBox@@UAEXPAUtagDELETEITEMSTRUCT@@@Z'
+address = "0x00527d3a"
+
+[[symbol]]
+name = '?CompareItem@CListBox@@UAEHPAUtagCOMPAREITEMSTRUCT@@@Z'
+address = "0x00527d40"
+
+[[symbol]]
+name = '?MeasureItem@CListBox@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z'
+address = "0x00527d46"
+
+[[symbol]]
+name = '?DrawItem@CListBox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z'
+address = "0x00527d4c"
+
+[[symbol]]
+name = '?OnChildNotify@CListBox@@MAEHIIJPAJ@Z'
+address = "0x00527d52"
+
+[[symbol]]
+name = '?GetRuntimeClass@CListBox@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527d58"
+
+[[symbol]]
+name = '??1CListBox@@UAE@XZ'
+address = "0x00527d5e"
+
+[[symbol]]
+name = '?Detach@CDC@@QAEPAUHDC__@@XZ'
+address = "0x00527d64"
+
+[[symbol]]
+name = '?SetBkColor@CDC@@UAEKK@Z'
+address = "0x00527d6a"
+
+[[symbol]]
+name = '?SetScrollInfo@CWnd@@QAEHHPAUtagSCROLLINFO@@H@Z'
+address = "0x00527d70"
+
+[[symbol]]
+name = '?GetRuntimeClass@CScrollBar@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527d76"
+
+[[symbol]]
+name = '?Create@CScrollBar@@QAEHKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x00527d7c"
+
+[[symbol]]
+name = '?IsWindowEnabled@CWnd@@QBEHXZ'
+address = "0x00527d82"
+
+[[symbol]]
+name = '??1CScrollBar@@UAE@XZ'
+address = "0x00527d88"
+
+[[symbol]]
+name = '?OnHelpFinder@CWnd@@QAEXXZ'
+address = "0x00527d8e"
+
+[[symbol]]
+name = '?OnEraseBkgnd@CFrameWnd@@IAEHPAVCDC@@@Z'
+address = "0x00527d94"
+
+[[symbol]]
+name = '?GetWindowMenuPopup@CMDIFrameWnd@@UAEPAUHMENU__@@PAU2@@Z'
+address = "0x00527d9a"
+
+[[symbol]]
+name = '?CreateClient@CMDIFrameWnd@@UAEHPAUtagCREATESTRUCTA@@PAVCMenu@@@Z'
+address = "0x00527da0"
+
+[[symbol]]
+name = '?DelayUpdateFrameMenu@CMDIFrameWnd@@UAEXPAUHMENU__@@@Z'
+address = "0x00527da6"
+
+[[symbol]]
+name = '?OnUpdateFrameMenu@CMDIFrameWnd@@UAEXPAUHMENU__@@@Z'
+address = "0x00527dac"
+
+[[symbol]]
+name = '?OnUpdateFrameTitle@CMDIFrameWnd@@UAEXH@Z'
+address = "0x00527db2"
+
+[[symbol]]
+name = '?OnCreateClient@CMDIFrameWnd@@UAEHPAUtagCREATESTRUCTA@@PAUCCreateContext@@@Z'
+address = "0x00527db8"
+
+[[symbol]]
+name = '?GetMessageBar@CFrameWnd@@UAEPAVCWnd@@XZ'
+address = "0x00527dbe"
+
+[[symbol]]
+name = '?ActivateFrame@CFrameWnd@@UAEXH@Z'
+address = "0x00527dc4"
+
+[[symbol]]
+name = '?GetActiveFrame@CMDIFrameWnd@@UAEPAVCFrameWnd@@XZ'
+address = "0x00527dca"
+
+[[symbol]]
+name = '?LoadFrame@CMDIFrameWnd@@UAEHIKPAVCWnd@@PAUCCreateContext@@@Z'
+address = "0x00527dd0"
+
+[[symbol]]
+name = '?DefWindowProcA@CMDIFrameWnd@@MAEJIIJ@Z'
+address = "0x00527dd6"
+
+[[symbol]]
+name = '?PreTranslateMessage@CMDIFrameWnd@@UAEHPAUtagMSG@@@Z'
+address = "0x00527ddc"
+
+[[symbol]]
+name = '?OnCommand@CMDIFrameWnd@@MAEHIJ@Z'
+address = "0x00527de2"
+
+[[symbol]]
+name = '?OnCmdMsg@CMDIFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z'
+address = "0x00527de8"
+
+[[symbol]]
+name = '??1CToolBar@@UAE@XZ'
+address = "0x00527dee"
+
+[[symbol]]
+name = '??1CStatusBar@@UAE@XZ'
+address = "0x00527df4"
+
+[[symbol]]
+name = '??0CToolBar@@QAE@XZ'
+address = "0x00527dfa"
+
+[[symbol]]
+name = '??0CStatusBar@@QAE@XZ'
+address = "0x00527e00"
+
+[[symbol]]
+name = '??0CMDIFrameWnd@@QAE@XZ'
+address = "0x00527e06"
+
+[[symbol]]
+name = '?ModifyStyleEx@CWnd@@QAEHKKI@Z'
+address = "0x00527e0c"
+
+[[symbol]]
+name = '?DockControlBar@CFrameWnd@@QAEXPAVCControlBar@@IPBUtagRECT@@@Z'
+address = "0x00527e12"
+
+[[symbol]]
+name = '?EnableDocking@CFrameWnd@@QAEXK@Z'
+address = "0x00527e18"
+
+[[symbol]]
+name = '?EnableDocking@CControlBar@@QAEXK@Z'
+address = "0x00527e1e"
+
+[[symbol]]
+name = '?SetBarStyle@CControlBar@@QAEXK@Z'
+address = "0x00527e24"
+
+[[symbol]]
+name = '?SetIndicators@CStatusBar@@QAEHPBIH@Z'
+address = "0x00527e2a"
+
+[[symbol]]
+name = '?Create@CStatusBar@@QAEHPAVCWnd@@KI@Z'
+address = "0x00527e30"
+
+[[symbol]]
+name = '?LoadToolBar@CToolBar@@QAEHPBD@Z'
+address = "0x00527e36"
+
+[[symbol]]
+name = '?Create@CToolBar@@QAEHPAVCWnd@@KI@Z'
+address = "0x00527e3c"
+
+[[symbol]]
+name = '?OnCreate@CFrameWnd@@IAEHPAUtagCREATESTRUCTA@@@Z'
+address = "0x00527e42"
+
+[[symbol]]
+name = '?OnDestroy@CMDIFrameWnd@@IAEXXZ'
+address = "0x00527e48"
+
+[[symbol]]
+name = '?PreCreateWindow@CMDIFrameWnd@@UAEHAAUtagCREATESTRUCTA@@@Z'
+address = "0x00527e4e"
+
+[[symbol]]
+name = '?OnSize@CMDIFrameWnd@@IAEXIHH@Z'
+address = "0x00527e54"
+
+[[symbol]]
+name = '?BeginWaitCursor@CCmdTarget@@QAEXXZ'
+address = "0x00527e5a"
+
+[[symbol]]
+name = '?EndWaitCursor@CCmdTarget@@QAEXXZ'
+address = "0x00527e60"
+
+[[symbol]]
+name = '?OnSetCursor@CFrameWnd@@IAEHPAVCWnd@@II@Z'
+address = "0x00527e66"
+
+[[symbol]]
+name = '?ProcessShellCommand@CWinApp@@QAEHAAVCCommandLineInfo@@@Z'
+address = "0x00527e6c"
+
+[[symbol]]
+name = '?OnClose@CFrameWnd@@IAEXXZ'
+address = "0x00527e72"
+
+[[symbol]]
+name = '?Left@CString@@QBE?AV1@H@Z'
+address = "0x00527e78"
+
+[[symbol]]
+name = '?OnSettingChange@CWnd@@IAEXIPBD@Z'
+address = "0x00527e7e"
+
+[[symbol]]
+name = '?GetExStyle@CWnd@@QBEKXZ'
+address = "0x00527e84"
+
+[[symbol]]
+name = '?GetStyle@CWnd@@QBEKXZ'
+address = "0x00527e8a"
+
+[[symbol]]
+name = '?OnPaletteChanged@CFrameWnd@@IAEXPAVCWnd@@@Z'
+address = "0x00527e90"
+
+[[symbol]]
+name = '?OnDraw@CFormView@@MAEXPAVCDC@@@Z'
+address = "0x00527e96"
+
+[[symbol]]
+name = '?OnActivateFrame@CFormView@@MAEXIPAVCFrameWnd@@@Z'
+address = "0x00527e9c"
+
+[[symbol]]
+name = '?OnActivateView@CFormView@@MAEXHPAVCView@@0@Z'
+address = "0x00527ea2"
+
+[[symbol]]
+name = '?SetOccDialogInfo@CFormView@@MAEHPAU_AFX_OCC_DIALOG_INFO@@@Z'
+address = "0x00527ea8"
+
+[[symbol]]
+name = '?Create@CFormView@@MAEHPBD0KABUtagRECT@@PAVCWnd@@IPAUCCreateContext@@@Z'
+address = "0x00527eae"
+
+[[symbol]]
+name = '??0CFormView@@IAE@I@Z'
+address = "0x00527eb4"
+
+[[symbol]]
+name = '?GetDlgItemTextA@CWnd@@QBEHHPADH@Z'
+address = "0x00527eba"
+
+[[symbol]]
+name = '?OnInitialUpdate@CFormView@@UAEXXZ'
+address = "0x00527ec0"
+
+[[symbol]]
+name = '?PreTranslateMessage@CFormView@@MAEHPAUtagMSG@@@Z'
+address = "0x00527ec6"
+
+[[symbol]]
+name = '?GetWindowPlacement@CWnd@@QBEHPAUtagWINDOWPLACEMENT@@@Z'
+address = "0x00527ecc"
+
+[[symbol]]
+name = '?RemoveAll@CPtrList@@QAEXXZ'
+address = "0x00527ed2"
+
+[[symbol]]
+name = '?RemoveTail@CPtrList@@QAEPAXXZ'
+address = "0x00527ed8"
+
+[[symbol]]
+name = '?AddHead@CPtrList@@QAEPAU__POSITION@@PAX@Z'
+address = "0x00527ede"
+
+[[symbol]]
+name = '?RemoveAt@CPtrList@@QAEXPAU__POSITION@@@Z'
+address = "0x00527ee4"
+
+[[symbol]]
+name = '?GetDlgItemTextA@CWnd@@QBEHHAAVCString@@@Z'
+address = "0x00527eea"
+
+[[symbol]]
+name = '?OnChildNotify@CComboBox@@MAEHIIJPAJ@Z'
+address = "0x00527ef0"
+
+[[symbol]]
+name = '?GetRuntimeClass@CComboBox@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527ef6"
+
+[[symbol]]
+name = '??1CComboBox@@UAE@XZ'
+address = "0x00527efc"
+
+[[symbol]]
+name = '?GetLBText@CComboBox@@QBEXHAAVCString@@@Z'
+address = "0x00527f02"
+
+[[symbol]]
+name = '?DeleteItem@CComboBox@@UAEXPAUtagDELETEITEMSTRUCT@@@Z'
+address = "0x00527f08"
+
+[[symbol]]
+name = '?SetStretchBltMode@CDC@@QAEHH@Z'
+address = "0x00527f0e"
+
+[[symbol]]
+name = '?OnNcActivate@CMDIChildWnd@@IAEHH@Z'
+address = "0x00527f14"
+
+[[symbol]]
+name = '?DrawItem@CButton@@UAEXPAUtagDRAWITEMSTRUCT@@@Z'
+address = "0x00527f1a"
+
+[[symbol]]
+name = '?CompareItem@CComboBox@@UAEHPAUtagCOMPAREITEMSTRUCT@@@Z'
+address = "0x00527f20"
+
+[[symbol]]
+name = '?MeasureItem@CComboBox@@UAEXPAUtagMEASUREITEMSTRUCT@@@Z'
+address = "0x00527f26"
+
+[[symbol]]
+name = '?DrawItem@CComboBox@@UAEXPAUtagDRAWITEMSTRUCT@@@Z'
+address = "0x00527f2c"
+
+[[symbol]]
+name = '??1CStringArray@@UAE@XZ'
+address = "0x00527f32"
+
+[[symbol]]
+name = '?Create@CComboBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x00527f38"
+
+[[symbol]]
+name = '??1CFile@@UAE@XZ'
+address = "0x00527f3e"
+
+[[symbol]]
+name = '??1CArchive@@QAE@XZ'
+address = "0x00527f44"
+
+[[symbol]]
+name = '??0CArchive@@QAE@PAVCFile@@IHPAX@Z'
+address = "0x00527f4a"
+
+[[symbol]]
+name = '??0CFile@@QAE@PBDI@Z'
+address = "0x00527f50"
+
+[[symbol]]
+name = '?GetDeviceScrollPosition@CScrollView@@QBE?AVCPoint@@XZ'
+address = "0x00527f56"
+
+[[symbol]]
+name = '?Create@CStatic@@QAEHPBDKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x00527f5c"
+
+[[symbol]]
+name = '?Create@CListBox@@QAEHKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x00527f62"
+
+[[symbol]]
+name = '?GetRuntimeClass@CPen@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527f68"
+
+[[symbol]]
+name = '??1CDWordArray@@UAE@XZ'
+address = "0x00527f6e"
+
+[[symbol]]
+name = '??0CDWordArray@@QAE@XZ'
+address = "0x00527f74"
+
+[[symbol]]
+name = '?SetAtGrow@CDWordArray@@QAEXHK@Z'
+address = "0x00527f7a"
+
+[[symbol]]
+name = '?SetSize@CDWordArray@@QAEXHH@Z'
+address = "0x00527f80"
+
+[[symbol]]
+name = '?GetRuntimeClass@CPalette@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527f86"
+
+[[symbol]]
+name = '?SpanExcluding@CString@@QBE?AV1@PBD@Z'
+address = "0x00527f8c"
+
+[[symbol]]
+name = '?GetTickCount@CTime@@SG?AV1@XZ'
+address = "0x00527f92"
+
+[[symbol]]
+name = '??5@YGAAVCArchive@@AAV0@AAVCTime@@@Z'
+address = "0x00527f98"
+
+[[symbol]]
+name = '??6@YGAAVCArchive@@AAV0@VCTime@@@Z'
+address = "0x00527f9e"
+
+[[symbol]]
+name = '?ReportError@CException@@UAEHII@Z'
+address = "0x00527fa4"
+
+[[symbol]]
+name = '?GetErrorMessage@CFileException@@UAEHPADIPAI@Z'
+address = "0x00527faa"
+
+[[symbol]]
+name = '?GetRuntimeClass@CFileException@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00527fb0"
+
+[[symbol]]
+name = '?GetLength@CFile@@UBEKXZ'
+address = "0x00527fb6"
+
+[[symbol]]
+name = '?Open@CFile@@UAEHPBDIPAVCFileException@@@Z'
+address = "0x00527fbc"
+
+[[symbol]]
+name = '??0CFile@@QAE@XZ'
+address = "0x00527fc2"
+
+[[symbol]]
+name = '??0CException@@QAE@XZ'
+address = "0x00527fc8"
+
+[[symbol]]
+name = '?GetScrollInfo@CWnd@@QAEHHPAUtagSCROLLINFO@@I@Z'
+address = "0x00527fce"
+
+[[symbol]]
+name = '??1CClientDC@@UAE@XZ'
+address = "0x00527fd4"
+
+[[symbol]]
+name = '??0CClientDC@@QAE@PAVCWnd@@@Z'
+address = "0x00527fda"
+
+[[symbol]]
+name = '?DrawItem@CBitmapButton@@MAEXPAUtagDRAWITEMSTRUCT@@@Z'
+address = "0x00527fe0"
+
+[[symbol]]
+name = '?LoadBitmaps@CBitmapButton@@QAEHPBD000@Z'
+address = "0x00527fe6"
+
+[[symbol]]
+name = '?CreateEx@CWnd@@QAEHKPBD0KHHHHPAUHWND__@@PAUHMENU__@@PAX@Z'
+address = "0x00527fec"
+
+[[symbol]]
+name = '?MakeLower@CString@@QAEXXZ'
+address = "0x00527ff2"
+
+[[symbol]]
+name = '?Create@CEdit@@QAEHKABUtagRECT@@PAVCWnd@@I@Z'
+address = "0x00527ff8"
+
+[[symbol]]
+name = '?Right@CString@@QBE?AV1@H@Z'
+address = "0x00527ffe"
+
+[[symbol]]
+name = '?RemoveAt@CDWordArray@@QAEXHH@Z'
+address = "0x00528004"
+
+[[symbol]]
+name = '?RemoveAt@CPtrArray@@QAEXHH@Z'
+address = "0x0052800a"
+
+[[symbol]]
+name = '?AfxGetThreadState@@YGPAV_AFX_THREAD_STATE@@XZ'
+address = "0x00528010"
+
+[[symbol]]
+name = '?OnFileOpen@CWinApp@@IAEXXZ'
+address = "0x00528016"
+
+[[symbol]]
+name = '?OnFileNew@CWinApp@@IAEXXZ'
+address = "0x0052801c"
+
+[[symbol]]
+name = '?WinHelpA@CWinApp@@UAEXKI@Z'
+address = "0x00528022"
+
+[[symbol]]
+name = '?OnDDECommand@CWinApp@@UAEHPAD@Z'
+address = "0x00528028"
+
+[[symbol]]
+name = '?DoWaitCursor@CWinApp@@UAEXH@Z'
+address = "0x0052802e"
+
+[[symbol]]
+name = '?DoMessageBox@CWinApp@@UAEHPBDII@Z'
+address = "0x00528034"
+
+[[symbol]]
+name = '?SaveAllModified@CWinApp@@UAEHXZ'
+address = "0x0052803a"
+
+[[symbol]]
+name = '?AddToRecentFileList@CWinApp@@UAEXPBD@Z'
+address = "0x00528040"
+
+[[symbol]]
+name = '?OpenDocumentFile@CWinApp@@UAEPAVCDocument@@PBD@Z'
+address = "0x00528046"
+
+[[symbol]]
+name = '?Delete@CWinThread@@UAEXXZ'
+address = "0x0052804c"
+
+[[symbol]]
+name = '?GetMainWnd@CWinThread@@UAEPAVCWnd@@XZ'
+address = "0x00528052"
+
+[[symbol]]
+name = '?ProcessMessageFilter@CWinThread@@UAEHHPAUtagMSG@@@Z'
+address = "0x00528058"
+
+[[symbol]]
+name = '?ProcessWndProcException@CWinApp@@UAEJPAVCException@@PBUtagMSG@@@Z'
+address = "0x0052805e"
+
+[[symbol]]
+name = '?IsIdleMessage@CWinThread@@UAEHPAUtagMSG@@@Z'
+address = "0x00528064"
+
+[[symbol]]
+name = '?PumpMessage@CWinThread@@UAEHXZ'
+address = "0x0052806a"
+
+[[symbol]]
+name = '?OnFinalRelease@CCmdTarget@@UAEXXZ'
+address = "0x00528070"
+
+[[symbol]]
+name = '?GetRuntimeClass@CWinApp@@UBEPAUCRuntimeClass@@XZ'
+address = "0x00528076"
+
+[[symbol]]
+name = '??1CWinApp@@UAE@XZ'
+address = "0x0052807c"
+
+[[symbol]]
+name = '??0CCommandLineInfo@@QAE@XZ'
+address = "0x00528082"
+
+[[symbol]]
+name = '??0CWinApp@@QAE@PBD@Z'
+address = "0x00528088"
+
+[[symbol]]
+name = '??1CCommandLineInfo@@UAE@XZ'
+address = "0x0052808e"
+
+[[symbol]]
+name = '?AfxMessageBox@@YGHPBDII@Z'
+address = "0x00528094"
+
+[[symbol]]
+name = '?AddDocTemplate@CWinApp@@QAEXPAVCDocTemplate@@@Z'
+address = "0x0052809a"
+
+[[symbol]]
+name = '??0CMultiDocTemplate@@QAE@IPAUCRuntimeClass@@00@Z'
+address = "0x005280a0"
+
+[[symbol]]
+name = '?LoadStdProfileSettings@CWinApp@@IAEXI@Z'
+address = "0x005280a6"
+
+[[symbol]]
+name = '?Enable3dControls@CWinApp@@IAEHXZ'
+address = "0x005280ac"
+
+[[symbol]]
+name = '?ParseCommandLine@CWinApp@@QAEXAAVCCommandLineInfo@@@Z'
+address = "0x005280b2"
+
+[[symbol]]
+name = '?ExitInstance@CWinApp@@UAEHXZ'
+address = "0x005280b8"
+
+[[symbol]]
+name = '?AfxPostQuitMessage@@YGXH@Z'
+address = "0x005280be"
+
+[[symbol]]
+name = '?AfxOleGetUserCtrl@@YGHXZ'
+address = "0x005280c4"
+
+[[symbol]]
+name = '?PreTranslateMessage@CWinThread@@UAEHPAUtagMSG@@@Z'
+address = "0x005280ca"
+
+[[symbol]]
+name = '??0CDialog@@QAE@XZ'
+address = "0x005280d0"
+
+[[symbol]]
+name = '?OnVScroll@CWnd@@IAEXIIPAVCScrollBar@@@Z'
+address = "0x005280d6"
+
+[[symbol]]
+name = '??1CMapPtrToWord@@UAE@XZ'
+address = "0x005280dc"
+
+[[symbol]]
+name = '??ACMapPtrToWord@@QAEAAGPAX@Z'
+address = "0x005280e2"
+
+[[symbol]]
+name = '?Lookup@CMapPtrToWord@@QBEHPAXAAG@Z'
+address = "0x005280e8"
+
+[[symbol]]
+name = '??0CMapPtrToWord@@QAE@H@Z'
+address = "0x005280ee"
+
+[[symbol]]
+name = '?InsertBefore@CPtrList@@QAEPAU__POSITION@@PAU2@PAX@Z'
+address = "0x005280f4"
+
+[[symbol]]
+name = '?InsertBefore@CObList@@QAEPAU__POSITION@@PAU2@PAVCObject@@@Z'
+address = "0x005280fa"
+
+[[symbol]]
+name = '?GetDlgCtrlID@CWnd@@QBEHXZ'
+address = "0x00528100"
+
+[[symbol]]
+name = '??4CString@@QAEABV0@D@Z'
+address = "0x00528106"
+
+[[symbol]]
+name = '?AfxWinMain@@YGHPAUHINSTANCE__@@0PADH@Z'
+address = "0x00528614"
+
+# operator delete's stub.
+[[symbol]]
+name = '??3@YAXPAX@Z'
+address = "0x005273d0"

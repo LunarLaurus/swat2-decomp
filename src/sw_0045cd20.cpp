@@ -1,22 +1,22 @@
-// 0x0045cd20 OPEN flags=/O2 size=63
-// OPEN: DIFFERENT size differs: the object's function "?fn_0045cd20@S1@@QAEPAU1@XZ" is 64 bytes, declared 63 (if the 1 extra bytes are the file's own static init and exit code, declare behind=1 on the header line); DISTANCE order=7 size=1 slots=0 regs_local=0 regs_eval=0 bytes=12
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-struct S1 { int unk0[172]; int f2b0; int f2b4; S1 *fn_0045cd20(void); };
-int fn_005273d0(int);
-int __stdcall fn_00527ba2(int, int);
+// 0x0045cd20 MATCH flags=/O2 /MD size=63
+#define _AFXDLL
+#include <afxwin.h>
+#include <afxcoll.h>
 
-S1 *S1::fn_0045cd20(void)
+// The class and member names are guesses. CPtrArray and its calls are MFC's.
+struct C_0045cd20 {
+    // STAND-IN: C_0045cd20, members before the array at +0x0, unknown
+    char unknown0[0x2ac];
+    CPtrArray items;
+    void fn_0045cd20();
+};
+
+void C_0045cd20::fn_0045cd20()
 {
-    int v0;
-    int v1;
-
-    if (v0 = this->f2b4) {
-        v1 = 0;
-        while (v0 > v1) {
-            fn_005273d0(((int *)this->f2b0)[v1]), v1 = v1 + 1;
-        }
-        fn_00527ba2(0, -1);
+    int n = items.GetSize();
+    if (n != 0) {
+        for (int i = 0; i < n; i++)
+            delete items[i];
+        items.RemoveAll();
     }
-    return this;
 }
