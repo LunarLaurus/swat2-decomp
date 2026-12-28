@@ -5597,3 +5597,19 @@ address = "0x00545e68"
 [[symbol]]
 name = "??_7S0043df60@@6BIOwner@@@"
 address = "0x00545e60"
+
+[[symbol]]
+name = "??_7S0042cd20@@6BB0043edd0@@@"
+address = "0x005445d8"
+
+[[symbol]]
+name = "??_7S0042cd20@@6BIOwner@@@"
+address = "0x005445d0"
+
+[[symbol]]
+name = "??0C00407530@@QAE@PBDHHHHHHH@Z"
+address = "0x00407530"
+
+[[symbol]]
+name = "?g_005d2090@@3UChoice@@A"
+address = "0x005d2090"
