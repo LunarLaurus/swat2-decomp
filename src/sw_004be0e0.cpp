@@ -1,5 +1,5 @@
 // 0x004be0e0 OPEN flags=/O2 size=318
-// OPEN: DIFFERENT size differs: the object's function "?fn_004be0e0@S2@@QAEHHPAUS3@@@Z" is 224 bytes, declared 318; DISTANCE order=84 size=94 slots=0 regs_local=8 regs_eval=5 bytes=156
+// OPEN: DIFFERENT size differs: the object's function "?fn_004be0e0@S2@@QAEHHPAUS3@@@Z" is 224 bytes, declared 318; DISTANCE order=76 size=94 slots=16 regs_local=8 regs_eval=5 bytes=156
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -44,26 +44,25 @@ int S2::fn_004be0e0(int p1, S3 *p2)
     if (!(char)!v1) {
         if (((int (*)(void))g_00541ac8)()) {
             if (!((class CGame *)g_005d2fa0)->IsPlayerHost()) {
-                goto L004be1f4;
+                return 0;
             }
         }
         fn_0048f670(p2, 0x14);
-L004be1f4:
         return 0;
     }
     if (!((int (*)(void))g_00541ac8)()) {
         v2 = p2->f24;
         v3 = 0;
         v4 = 0xe;
-L004be1a6:
+L004b89a6:
         fn_0048f8c0(p2, (int)&g_005861ec, (int)&g_005861f8, v2, v3, v4);
         return 0;
     }
     if (!((class CGame *)g_005d2fa0)->IsPlayerHost()) {
-        goto L004be1f4;
+        return 0;
     }
     v2 = p2->f24;
     v3 = 0;
     v4 = 0xe;
-    goto L004be1a6;
+    goto L004b89a6;
 }

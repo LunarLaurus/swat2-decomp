@@ -1,30 +1,24 @@
-// 0x004029e0 OPEN flags=/O2 size=113
-// OPEN: DIFFERENT byte 69 (address 0x00402a25) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=1
-typedef struct S1 S1;
+// 0x004029e0 MATCH flags=/O2 size=113
 class CAtomServer;
 class CDataObject;
 class CGraphicalObject;
+__declspec(dllimport) class CAtomServer *GetAtomServer(void);
 class __declspec(dllimport) CAtomServer { public: class CGraphicalObject * GetGraphicalObject(unsigned long, unsigned long); };
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); unsigned long GetDWordProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int f0; };
-extern int g_00541d28;
-extern int g_00541d30;
-extern int g_00541d98;
 
-int fn_004029e0(int p1)
+int fn_004029e0(CDataObject *param_1, int *param_2)
 {
-    class CDataObject *v1;
-    int v0;
-    S1 *v3;
-    int v2;
+    CGraphicalObject *v0;
+    unsigned int uVar2;
+    CDataObject *this_01;
 
-    if ((int)((class CDataObject *)p1)->GetByteProperty(0x2c, 0)) {
-        v2 = (int)((class CAtomServer *)((int (*)(void))g_00541d30)())->GetGraphicalObject((unsigned long)(v0 = (int)((class CDataObject *)p1)->GetDWordProperty(0x34, 0)), (unsigned long)(int)((class CDataObject *)p1)->GetDWordProperty(0x35, 0));
-        if (v3) {
-            v3->f0 = v2;
+    if (((CDataObject *)param_1)->GetByteProperty(0x2c, 0) != 0) {
+        v0 = (CGraphicalObject *)((CAtomServer *)(CAtomServer *)GetAtomServer())->GetGraphicalObject(uVar2 = ((CDataObject *)param_1)->GetDWordProperty(0x34, 0), ((CDataObject *)param_1)->GetDWordProperty(0x35, 0));
+        if (param_2 != (int *)0x0) {
+            *param_2 = (int)v0;
         }
-        if ((int)(v1 = (class CDataObject *)(int)((class CGraphicalObject *)v2)->GetProperties())->GetByteProperty(0x2d, 0) == 0) {
+        if (((CDataObject *)(this_01 = (CDataObject *)((CGraphicalObject *)v0)->GetProperties()))->GetByteProperty(0x2d, 0) == 0) {
             return 1;
         }
     }

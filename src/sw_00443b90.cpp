@@ -1,10 +1,9 @@
 // 0x00443b90 OPEN flags=/O2 size=220
-// OPEN: DIFFERENT size differs: the object's function "?fn_00443b90@S1@@QAEHXZ" is 160 bytes, declared 220; DISTANCE order=21 size=60 slots=0 regs_local=7 regs_eval=0 bytes=107
-// OPEN: tried: Reddington draft or search.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00443b90@S1@@QAEXXZ" is 160 bytes, declared 220; DISTANCE order=19 size=60 slots=6 regs_local=3 regs_eval=0 bytes=107
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-struct S1 { int unk0[88]; int f160; int fn_00443b90(void); };
+struct S1 { int unk0[88]; int f160; void fn_00443b90(void); };
 struct S2 { int f0; };
 struct S3 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int unk20; int unk24; };
 extern int g_00541be4;
@@ -21,11 +20,10 @@ int fn_005275de(void);
 int __stdcall fn_005277b8(int);
 int __stdcall fn_005278ea(int);
 
-int S1::fn_00443b90(void)
+void S1::fn_00443b90(void)
 {
     int v0;
     int v1;
-    int v2;
     S2 loc44;
     S3 loc40;
 
@@ -44,8 +42,7 @@ int S1::fn_00443b90(void)
         fn_005278ea(*(int *)((int)&loc40 + v1));
         ((int (__stdcall *)(int, int, int))g_00541be4)(loc44.f0, 0, 0);
         *(int *)(this->f160 + v1) = ((int (*)(void))v0)();
-        v2 = fn_005275de();
-        v1 = v1 + 4;
+        fn_005275de();
+        v1 += 4;
     } while (v1 < 0x1c);
-    return v2;
 }

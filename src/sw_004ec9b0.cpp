@@ -1,5 +1,5 @@
 // 0x004ec9b0 OPEN flags=/O2 size=191
-// OPEN: DIFFERENT size differs: the object's function "?fn_004ec9b0@S1@@QAEHXZ" is 144 bytes, declared 191; DISTANCE order=22 size=47 slots=0 regs_local=10 regs_eval=0 bytes=116
+// OPEN: DIFFERENT size differs: the object's function "?fn_004ec9b0@S1@@QAEHXZ" is 144 bytes, declared 191; DISTANCE order=20 size=47 slots=5 regs_local=9 regs_eval=0 bytes=116
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -32,16 +32,12 @@ int S1::fn_004ec9b0(void)
     fn_005275d2();
     if (g_005d2fa0->f458->fn_004d1420(this->f2c, &loc32)) {
         v1 = g_005d2fa0->f15c;
-        if (this->f30 == this->fc->f1b0) {
-            v1->f10c = 0;
-            goto L004eca32;
-        }
-        v1->f110 = 0;
-L004eca32:
+        this->f30 == this->fc->f1b0 ? v1->f10c = 0 : (v1->f110 = 0);
         this->f8 = 1;
     }
-    if ((unsigned int)(g_00541c28->f0 - this->f28) > 10000) {
-        this->f8 = 1;
+    if ((unsigned int)(g_00541c28->f0 - this->f28) <= 10000) {
+        return fn_005275cc();
     }
+    this->f8 = 1;
     return fn_005275cc();
 }
