@@ -4,9 +4,7 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; int unk18; int f1c; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0[277]; S3 *f454; S4 *f458; };
 struct S3 { int fn_004d13a0(int, S1 *); };
 struct S4 { int fn_004d1420(int, S1 *); };

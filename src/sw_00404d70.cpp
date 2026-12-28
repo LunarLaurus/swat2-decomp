@@ -8,7 +8,6 @@ class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { S2 *fn_004433c0(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int f4; int f8; };
 struct S3 { int f0; };
 extern int g_00541d98;

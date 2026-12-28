@@ -4,7 +4,6 @@ typedef struct S1 S1;
 class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int unk4; int unk8; int unkc; int unk10; int f14; int f18; int unk1c; int f20; unsigned char f24; char unk25; short unk26; int f28; void fn_0040feb0(int, int, char, int); int fn_0043f0a0(int); };
 extern int g_00542548;
 

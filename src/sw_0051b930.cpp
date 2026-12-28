@@ -4,7 +4,6 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; int f4; int f8; int fc; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int f4; int f8; void fn_0051b930(int, int, int, int); };
 struct S3 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; };
 extern "C" __declspec(dllimport) unsigned char __stdcall OffsetRect(S3 *, int, int);

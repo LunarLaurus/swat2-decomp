@@ -16,12 +16,10 @@ char S1::fn_004a8e40(int p1, int p2)
     char v9;
 
     fn_005277be();
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     p2 = (v0 = *(int *)((char *)p1 - 8)) > p2 ? (char)(((char)v1 | -1) - ((char *)p2)[p1]) : 0;
     p2 = p2;
     v5 = p2 + 1;
     if (v0 > v5) {
-        // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
         v2 = (char)((char)(v5 | 0xff) - ((char *)p2)[p1 + 1]);
         goto L004a8e9e;
     }
@@ -32,7 +30,6 @@ L004a8e9e:
             v9 = 0;
             goto L004a8ec6;
         }
-        // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
         v9 = (char)(0 | 0xff) - ((char *)p2)[p1 + 3];
         goto L004a8ec6;
     }
@@ -41,7 +38,6 @@ L004a8e9e:
         v9 = 0;
         goto L004a8ec6;
     }
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     v9 = (char)(0 | 0xff) - ((char *)p2)[p1 + 3];
 L004a8ec6:
     fn_005275de();

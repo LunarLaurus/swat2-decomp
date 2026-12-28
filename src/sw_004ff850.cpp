@@ -10,22 +10,15 @@ typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
 typedef struct S10 S10;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[89]; int f164; };
 struct S2 { int f0; };
 struct S3 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; unsigned int f4; };
 struct S5 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0[92]; int f170; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S7 { int unk0[92]; int f170; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S8 { int f0; int unk4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S9 { int unk0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S10 { int f0; int unk4; int unk8; int fc; int unk10; int f14; };
 extern int g_00541d18;
 extern unsigned int g_00541d1c;

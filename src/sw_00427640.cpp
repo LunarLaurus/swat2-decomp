@@ -3,10 +3,8 @@
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; int unk8[15]; int f44; int fn_00425590(int, int, int, int, int, int, int); S1 *fn_00427640(int, S2 *, int, int, int, int, int); };
 struct S2 { virtual void vf0(void); virtual int vf1(int); S3 *f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { S3 *f0; int unk4; int f8; };
 extern int g_00544090;
 extern int g_00544098;

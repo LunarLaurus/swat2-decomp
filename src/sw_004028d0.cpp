@@ -5,14 +5,10 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[101]; S2 *f194; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int f4; int f8; };
 struct S3 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); int unk4; int unk8; int unkc; int f10; int f14; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int f0; int f4; int f8; int unkc; int unk10; int f14; int unk18; int f1c; };
 extern int g_00541d1c;
 extern int g_00541ea0;

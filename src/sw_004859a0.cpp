@@ -7,11 +7,8 @@ typedef struct S4 S4;
 class CGame;
 class __declspec(dllimport) CGame { public: unsigned long GetPlayerID(void); };
 struct S1 { S4 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; S1 *f4; int f8; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[244]; int f3d0; int f3d4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
 extern int g_00541ac4;
 extern S3 *g_005d2fa0;

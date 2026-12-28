@@ -5,11 +5,8 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 struct S1 { int fn_00442980(S2 *); void fn_00524240(int, int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[85]; S4 *f154; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0[12]; int f30; };
 extern int g_00541c04;
 extern int g_00542428;

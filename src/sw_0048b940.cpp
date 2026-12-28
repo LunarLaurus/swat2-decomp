@@ -4,7 +4,6 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 class CMap;
 class __declspec(dllimport) CMap { public: unsigned int GetXSize(void); unsigned int GetYSize(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[11]; int f2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int f44; int f48; };
 struct S2 { int f0; int f4; };
 extern int g_00541cdc;

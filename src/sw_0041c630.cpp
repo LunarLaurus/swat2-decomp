@@ -3,7 +3,6 @@
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int unk8[24]; int f68; int f6c; int f70; unsigned char f74; char unk75; short unk76; int unk78[24]; int fd8; int fdc; int fe0; int fe4; int fe8; int fec; int ff0; int ff4; unsigned char ff8; char unkf9; short unkfa; int ffc; S2 *fn_0041c630(int, int, int, int, int); int fn_004248f0(int, int, int, int, int, int); };
 extern int g_00541ce8;
 extern int g_00543450;

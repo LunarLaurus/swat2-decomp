@@ -3,7 +3,6 @@
 typedef struct S1 S1;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: void GetID(unsigned long *, unsigned long *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int unk4; int unk8; int fc; int unk10; int unk14; int unk18; int f1c; S1 *fn_00411070(int, int, int); int fn_00520e70(int, int, int); };
 extern int g_00542638;
 

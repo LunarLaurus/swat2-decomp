@@ -10,16 +10,11 @@ class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: void AssignProperty(int, unsigned char); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[71]; S4 *f11c; int fn_00442980(S3 *); void fn_00523d60(S2 *, int, int, S3 *, char, int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; S5 *f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int f0; S4 *f4; int f8; int fc; int f10; int unk14; int unk18; S4 *f1c; S4 *f20; int f24; };
 struct S4 { virtual void vf0(void); virtual int vf1(int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { S5 *f0; int unk4; int f8; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0[60]; char ff0; };
 extern int g_005526e8;
 extern S6 *g_005d23dc;

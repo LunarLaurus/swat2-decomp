@@ -10,16 +10,13 @@ typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
 struct S1 { S3 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int unk4[51]; int fd0; int unkd4; int unkd8; int unkdc; S4 *fe0; void fn_004498e0(void); };
 struct S3 { virtual void vf0(void); virtual int vf1(int); };
 struct S4 { virtual void vf0(void); virtual int vf1(int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; S6 *f18; };
 struct S6 { virtual void vf0(void); virtual int vf1(int); };
 struct S7 { int f0; };
 struct S8 { S5 *f0; S2 *f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S9 { int unk0; int f4; int unk8; int unkc; };
 extern int g_00547590;
 int fn_0047a6e0(void);

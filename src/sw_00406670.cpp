@@ -10,9 +10,7 @@ class __declspec(dllimport) CGraphicalObject { public: void GetID(unsigned long 
 struct S1 { int f0; };
 struct S2 { S5 *f0; };
 struct S3 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0; int f4; };
 extern int g_00541d80;
 

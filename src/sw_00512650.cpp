@@ -11,7 +11,6 @@ class __declspec(dllimport) CMap { public: int GetScenarioObjCnt(void); class CS
 class __declspec(dllimport) CMapView { public: class CMapSurface * GetMapSurface(void); };
 struct S1 { S2 *fn_00512650(int, int); };
 struct S2 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual int vf6(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[11]; int f2c; };
 extern int g_00541d48;
 int __stdcall fn_0052760e(int);

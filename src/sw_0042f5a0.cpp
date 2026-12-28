@@ -6,9 +6,7 @@ class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; char fn_0042f5a0(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int f8; int unkc; int f10; };
 extern int g_00541914;
 extern int g_00574df0;

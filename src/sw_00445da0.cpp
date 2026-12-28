@@ -26,7 +26,6 @@ L00445dbb:
     fn_005277d6(p1->f0);
     fn_005279c8();
     fn_005279c2();
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     if ((*(int *)((char *)p2->f0 - 8) > 0) && (p2->f0->f0 != 0x3b)) {
         v0 = 0;
     }

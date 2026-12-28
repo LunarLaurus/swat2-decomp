@@ -7,7 +7,6 @@ class CDataObject;
 class __declspec(dllimport) CDataObject { public: char * GetStrProperty(int, int); void SetProperty(int, unsigned char); };
 struct S1 { void fn_004a2590(S2 *); int fn_004a7110(int, int, int); };
 struct S2 { int fn_005219a0(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[114]; int f1c8; int unk1cc[228]; int f55c; };
 extern int g_00541d9c;
 extern int g_0057770c;
@@ -34,7 +33,6 @@ void S1::fn_004a2590(S2 *p1)
         }
     }
     this->fn_004a7110((int)v1->GetStrProperty(4, 0), 1, (int)&p1);
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     if (*(int *)((char *)p1 - 8)) {
         g_005d2fa0->f55c += 1;
         fn_005278ba((int)&p1);

@@ -11,19 +11,14 @@ typedef struct S8 S8;
 typedef struct S9 S9;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: unsigned long GetID(void); void GetID(unsigned long *, unsigned long *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { unsigned short f0; short unk2; unsigned short f4; short unk6; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { unsigned short f0; short unk2; unsigned short f4; short unk6; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int f0; int f4; int f8; unsigned short fc; unsigned short fe; unsigned char f10; char unk11; unsigned short f12; unsigned short f14; short unk16; int f18; };
 struct S4 { S9 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0[83]; S6 *f14c; };
 struct S6 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual int vf6(void); };
 struct S7 { int f0; };
 struct S8 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S9 { int unk0; int f4; };
 extern int g_00541d18;
 extern int g_00541d80;

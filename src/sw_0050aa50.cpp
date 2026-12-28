@@ -8,14 +8,10 @@ typedef struct S5 S5;
 typedef struct S6 S6;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { virtual void vf0(void); virtual int vf1(int); S5 *f4; int unk8; int fc; };
 struct S2 { S3 *fn_0050aa50(S3 *, S4 *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[17]; int f44; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int f4; int f8; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { S5 *f0; int unk4; S3 *f8; };
 struct S6 { int fn_00507310(short); };
 extern unsigned int g_00541d98;

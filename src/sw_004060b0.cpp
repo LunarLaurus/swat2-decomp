@@ -8,15 +8,11 @@ typedef struct S5 S5;
 typedef struct S6 S6;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: void GetID(unsigned long *, int *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; unsigned char f4; char f5; short unk6; };
 struct S2 { S6 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[9]; char unk24; unsigned char f25; };
 struct S4 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0; int f4; };
 extern int g_00541d80;
 

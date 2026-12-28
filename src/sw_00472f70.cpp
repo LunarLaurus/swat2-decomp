@@ -7,7 +7,6 @@ typedef struct S4 S4;
 struct S1 { int f0; };
 struct S2 { int f0; };
 struct S3 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int f4; int unk8[107]; int f1b4; int fn_00472f70(int, int, int); };
 
 int S4::fn_00472f70(int p1, int p2, int p3)

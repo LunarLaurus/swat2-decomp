@@ -11,7 +11,6 @@ struct S2 { int f0; };
 struct S3 { int f0; };
 struct S4 { int f0; };
 struct S5 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0; int f4; int unk8; int unkc; };
 int fn_004b67f0(S1 *);
 int fn_005275de(void);

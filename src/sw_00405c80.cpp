@@ -10,15 +10,11 @@ typedef struct S7 S7;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: unsigned long GetID(void); };
 struct S1 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int f8; short unkc; unsigned char fe; char unkf; unsigned short f10; short unk12; int f14; int f18; int f1c; int f20; int f24; };
 struct S3 { S7 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0[83]; S5 *f14c; };
 struct S5 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual int vf6(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int f0; int unk4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S7 { int unk0; int f4; };
 extern int g_00541d18;
 extern int g_00541d80;

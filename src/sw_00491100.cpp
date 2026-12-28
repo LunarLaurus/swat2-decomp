@@ -5,10 +5,8 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: char * GetStrProperty(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[16]; S3 *f40; int unk44[16]; int f84; void fn_00491100(int); };
 struct S2 { int fn_00507310(int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; };
 extern int g_00586244;
 extern S2 *g_005d2fa0;

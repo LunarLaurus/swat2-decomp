@@ -13,9 +13,7 @@ class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: void SetProperty(int, unsigned char); };
 class __declspec(dllimport) CGraphicalObject { public: void ChangeLoop(int); class CDataObject * GetProperties(void); };
 struct S1 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; S8 *f4; int unk8; S6 *fc; int unk10; int unk14; S5 *f18; int f1c; int f20; int f24; int fn_00417110(void); };
 struct S4 { S5 *fn_00407530(int, int, int, int, int, int, int, int); S6 *fn_00411710(S8 *, int, int, int, int); };
 struct S5 { int fn_00407b70(int); };

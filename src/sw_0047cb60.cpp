@@ -2,7 +2,6 @@
 // OPEN: DIFFERENT size differs: the object's function "?fn_0047cb60@S1@@QAEPAU1@HHHHHHHHHHPAUS2@@@Z" is 144 bytes, declared 197; DISTANCE order=39 size=53 slots=0 regs_local=1 regs_eval=0 bytes=114
 typedef struct S1 S1;
 typedef struct S2 S2;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int unk4[38]; int f9c; int fa0; int fn_00448510(int, int, int, int, int, int, int, int, int, int, S2 *); S1 *fn_0047cb60(int, int, int, int, int, int, int, int, int, int, S2 *); };
 struct S2 { int fn_00407530(int, int, int, int, int, int, int, int); };
 extern int g_00549b40;

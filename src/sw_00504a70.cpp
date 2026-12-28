@@ -4,7 +4,6 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int unk4[23]; S3 *f60; void fn_00504a70(void); };
 struct S3 { virtual void vf0(void); virtual int vf1(int); };
 extern int g_00541ed0;

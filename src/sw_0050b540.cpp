@@ -5,7 +5,6 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { int f0; };
 struct S2 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int f0; int f4; int unk8; int fc; };
 extern int g_0057aa40;
 int fn_005275de(void);
@@ -36,15 +35,12 @@ void __stdcall fn_0050b540(int p1, int p2)
     fn_005277dc();
     fn_005277dc();
     fn_005277dc();
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     v5 = *(int *)((char *)(v0 = loc24.f0) - 8);
     if (v5 <= 0) {
         goto L0050b60e;
     }
     for (v2 = 0, v3 = 0; 1; v3 = v6 + 1, v2 = v2) {
-        // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
         p2 = ((char *)v3)[loc24.f0];
-        // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
         if (v1 = *(loc24.f0 + (char *)v3) != 0x2c) {
             v7 = 0;
             if (v2 == v7) {
@@ -52,7 +48,6 @@ void __stdcall fn_0050b540(int p1, int p2)
                 fn_00527bae(p2);
                 goto L0050b609;
             }
-            // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
             if ((v4 = ((char *)v3)[loc24.f0]) == 0x2c) {
                 goto L0050b5ee;
             }

@@ -13,9 +13,7 @@ class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int f0; };
 struct S2 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; S4 *f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { S4 *f0; int unk4; unsigned int f8; };
 extern int g_00541d30;
 extern int g_00541d94;

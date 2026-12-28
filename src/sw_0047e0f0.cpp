@@ -4,7 +4,6 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: void AssignProperty(int, unsigned char); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int unk8; int fc; void fn_0047e0f0(int, int, int, int, int, int, int); };
 struct S2 { int fn_0047d3f0(int, int, int, int, int, int, int); };
 S2 *fn_005272b0(int);

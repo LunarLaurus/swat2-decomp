@@ -5,13 +5,9 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { char f0; char unk1; short unk2; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int unk4; int unk8; int unkc; int f10; int unk14; int unk18; unsigned char f1c; char unk1d; short unk1e; int f20; unsigned char f24; char unk25; short unk26; S3 *f28; int f2c; void fn_00446c90(int); int fn_00447050(char, int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[11]; unsigned char f2c; char unk2d; short unk2e; int f30; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0[87]; S5 *f15c; };
 struct S5 { int fn_0050cff0(void); };
 extern S4 *g_005d2fa0;
@@ -50,7 +46,6 @@ void S2::fn_00446c90(int p1)
     v4 = 0;
     v3 = v0->f30;
     do {
-        // STAND-IN: unknown type, value read or written at +0x8, the structure is unknown
         v2 = v6 == (unsigned char)*(char *)((char *)(v3 + (0 & 0xff) * 3 * 4) + 8);
         if (v2) {
             v13 = 0;
@@ -64,7 +59,6 @@ L00446d10:
         goto L00446d69;
     }
     for (v9 = 0; (unsigned char)this->f1c > (unsigned char)v9; v9 = v9 + 1) {
-        // STAND-IN: unknown type, value read or written at +0x8, the structure is unknown
         if (v6 == (unsigned char)*(char *)((char *)(this->f20 + (0 & 0xff) * 3 * 4) + 8)) {
             v13 = 0;
             goto L00446d4d;

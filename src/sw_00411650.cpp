@@ -3,7 +3,6 @@
 typedef struct S1 S1;
 class CActor;
 class __declspec(dllimport) CActor { public: int GetCel(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int f28; int f2c; int fn_004115e0(int, int); S1 *fn_00411650(int, int, int); };
 extern int g_0054267c;
 extern int g_00542680;

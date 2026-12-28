@@ -6,12 +6,9 @@ typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int unk8; S5 *fc; };
 struct S2 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int f0; int unk4[63]; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0[100]; int f190; int unk194; int unk198; };
 struct S5 { S6 *f0; };
 struct S6 { int f0; };

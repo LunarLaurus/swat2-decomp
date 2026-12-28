@@ -6,14 +6,11 @@ typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; void fn_004513c0(S2 *, int); };
 struct S2 { S3 *fn_00407530(int, int, int, int, int, int, int, int); };
 struct S3 { int fn_00407b70(int); };
 struct S4 { int f0; int f4; int f8; int fc; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int f0; int f4; int f8; int fc; int f10; int unk14; int unk18; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0[302]; int f4b8; };
 extern int g_00541e64;
 extern int g_005777ac;

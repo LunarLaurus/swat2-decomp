@@ -6,11 +6,8 @@ typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 struct S1 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int unk4[23]; int f60; S2 *fn_005049a0(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int f0; int unk4; int unk8; int unkc; int f10; short unk14; char unk16; char f17; int unk18; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24; int f28; };
 extern int g_00546548;
 extern int g_00550b90;
@@ -39,7 +36,6 @@ S2 *S2::fn_005049a0(int p1, int p2)
     loc72.f17 = 1;
     loc72.f10 = 0x2bc;
     loc72.f0 = 0x10;
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     strcpy((char *)&loc44, (char *)(v1->f4 - (v4 = 1 + strlen((const char *)&g_00575ca4))));
     fn_005278a2(CreateFontIndirectA(&loc72));
     return this;

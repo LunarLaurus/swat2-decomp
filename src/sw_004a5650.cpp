@@ -4,9 +4,7 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: char * GetStrProperty(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[196]; unsigned int f310; int f314; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int f8; int unkc; int f10; };
 extern int g_00541914;
 extern int g_00541d2c;
@@ -24,7 +22,6 @@ void __stdcall fn_004a5650(int p1)
     loc20.f4 = g_005d2fa0->f314;
     for (v2 = 0; v2 < loc20.f4; fn_005275de(), v2 += 1) {
         fn_005277c4((int)((class CDataObject *)((int *)g_005d2fa0->f310)[v2])->GetStrProperty(4, 0));
-        // STAND-IN: unknown type, value read or written at +0x10, the structure is unknown
         *(char *)((char *)&loc20 + 16) = 1;
         if ((char)!_mbscmp(loc20.f0, p1) != 0) {
             fn_005275de();

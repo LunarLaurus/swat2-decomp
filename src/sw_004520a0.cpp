@@ -4,11 +4,9 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[92]; int f170; int f174; int f178; int fn_004520a0(void); };
 struct S2 { int f0; };
 struct S3 { int f0; int f4; int f8; int fc; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0; int f4; int unk8[19]; int f54; int unk58; int unk5c; };
 extern int g_005779dc;
 int fn_005275de(void);
@@ -36,7 +34,6 @@ int S1::fn_004520a0(void)
     loc112.fc = this->f174 + 0x31;
     loc112.f8 = this->f178;
     loc112.f4 = this->f174 + 0x1e;
-    // STAND-IN: unknown type, value reached by a byte offset from a pointer, the structure is unknown
     DrawTextA(loc96.f4, loc116.f0, *(int *)((char *)loc116.f0 - 8), &loc112, 0x25);
     fn_00527b6c(v0);
     fn_005275de();

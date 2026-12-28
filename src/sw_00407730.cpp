@@ -1,7 +1,6 @@
 // 0x00407730 OPEN flags=/O2 size=188
 // OPEN: DIFFERENT size differs: the object's function "?fn_00407730@S1@@QAEPAU1@HHHHHHHH@Z" is 160 bytes, declared 188; DISTANCE order=43 size=28 slots=0 regs_local=2 regs_eval=5 bytes=133
 typedef struct S1 S1;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int unk24; int f28; int unk2c; int unk30; int f34; int unk38; int unk3c; int unk40; int unk44; int unk48; int f4c; int f50; int unk54; int unk58; int f5c; int f60; int f64; int unk68; int unk6c; int unk70; int unk74; int f78; S1 *fn_00407730(int, int, int, int, int, int, int, int); int fn_004078a0(int, int); int fn_00407dd0(int); };
 extern int g_00541f88;
 extern int g_005d2090;

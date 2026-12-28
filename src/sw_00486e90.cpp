@@ -7,11 +7,8 @@ typedef struct S3 S3;
 class CMapView;
 class CViewPort;
 class __declspec(dllimport) CMapView { public: class CViewPort * GetViewPort(void); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[58]; int fe8; int unkec[28]; S3 *f15c; int unk160[214]; int f4b8; int unk4bc; int unk4c0; int unk4c4; int f4c8; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0[217]; S1 *f364; S1 *fn_00486e90(int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[75]; int f12c; };
 extern int g_00541a6c;
 extern unsigned int g_00541b20;

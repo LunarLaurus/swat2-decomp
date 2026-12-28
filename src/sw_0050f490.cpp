@@ -11,15 +11,10 @@ class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 struct S1 { int f0; int f4; };
 struct S2 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[15]; int f3c; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S4 { int unk0[244]; int f3d0; S3 *fn_00507310(short); int fn_00507d60(S3 *); int fn_005086e0(void); S3 *fn_005086f0(void); int fn_00508710(S3 *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0; int f4; int f8; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int f0; int unk4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S7 { int f0; int unk4; };
 extern int g_00541d18;
 extern int g_00541d1c;

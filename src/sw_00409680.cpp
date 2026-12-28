@@ -4,7 +4,6 @@ typedef struct S1 S1;
 class CSprite;
 struct tagPOINT;
 class __declspec(dllimport) CSprite { public: void GetPosition(struct tagPOINT *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; int unk8[11]; int f34; int f38; int unk3c; int unk40; int f44; int f48; unsigned char f4c; char unk4d; short unk4e; int f50; void fn_00409680(int, int, int, int); int fn_0043f0a0(int); };
 extern int g_00542118;
 int fn_0052762c(void);

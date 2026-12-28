@@ -3,11 +3,8 @@
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; void fn_0051a9b0(int, int, S2 *); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; int unk4; int unk8; int fc; };
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(int, S3 *);
 extern "C" __declspec(dllimport) int __stdcall GetScrollPos(int, int);

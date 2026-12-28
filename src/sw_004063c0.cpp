@@ -10,12 +10,9 @@ class CDataObject;
 class __declspec(dllimport) CDataObject { public: void GetID(unsigned long *, int *); };
 struct S1 { int f0; int f4; };
 struct S2 { S6 *f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[9]; char unk24; unsigned char f25; short unk26; int unk28; int f2c; };
 struct S4 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int f0; unsigned char f4; char unk5; short unk6; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S6 { int unk0; int f4; };
 extern int g_00541c44;
 extern int g_00541d80;

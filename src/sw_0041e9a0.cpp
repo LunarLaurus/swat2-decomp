@@ -7,12 +7,9 @@ typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
 struct S1 { int f0; int f4; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int unk4; int f8; int unkc; S6 *f10; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; int f4; int unk8; S6 *fc; int unk10; int unk14; S5 *f18; void fn_0041e9a0(void); };
 struct S4 { S6 *fn_0041f6d0(int, int, int, int, int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S5 { int unk0; int unk4; int unk8; int fc; int f10; };
 struct S6 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); };
 extern int g_00541d18;

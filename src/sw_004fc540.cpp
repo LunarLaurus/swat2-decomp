@@ -9,7 +9,6 @@ class __declspec(dllimport) CDataObject { public: char * GetStrProperty(int, int
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int f0; };
 struct S2 { int f0; };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; int f4; int f8; int unkc; int unk10; int f14; int unk18; int f1c; };
 extern int g_005b9a40;
 int fn_00401250(S3 *, int);

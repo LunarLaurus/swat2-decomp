@@ -4,9 +4,7 @@ typedef struct S1 S1;
 typedef struct S2 S2;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: void ChangeDirection(int); void ChangeLoop(int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; S2 *f8; int unkc; int unk10; int unk14; int unk18; int unk1c; int unk20; int f24; int f28; int f2c; int f30; int f34; int f38; S1 *fn_0043bf80(int, int); int fn_0043eda0(int); };
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0[28]; int f70; int fn_005253e0(int, int, int, int); };
 extern int g_00545ca8;
 extern int g_00545cb0;
