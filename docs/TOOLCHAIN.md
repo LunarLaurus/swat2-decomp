@@ -27,3 +27,11 @@ other optimisation level before anything else.
   with `msvc-5.0-sp3`.
 - Switches of the matched functions (2026-12-27), from their header lines: `/O2` 1425, `/O2 /GX` 636.
   `/GX` (C++ exception handling) is needed wherever the function has an exception frame.
+
+## MFC headers
+
+The program is linked to `MFC42.DLL`, so sources that use MFC classes include the Visual C++ 5.0 SP3 MFC headers
+(`mfc/include`), which the maintainer supplies. Copy the toolset to a folder of your own outside the repository, put
+the headers into its `INCLUDE` folder and pass that folder to the gate as `--compiler-dir`. Such a source defines
+`_AFXDLL` before its includes and is built with `/MD`. Never commit the headers. `.reddington/symbols.toml` names the
+MFC import stubs the program calls.
