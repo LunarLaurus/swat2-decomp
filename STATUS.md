@@ -2,6 +2,8 @@
 
 Keep this to one page.
 
+Matching is paused since 2026-12-28. Start with `docs/HANDOVER.md`.
+
 ## Count
 
 Matched functions: 2940, 182,117 bytes of at most 1,306,456 (13.94 percent)
