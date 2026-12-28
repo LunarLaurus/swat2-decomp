@@ -1,4 +1,4 @@
-// 0x0048e620 OPEN flags=/O2 /GX size=103
+// 0x0048e620 OPEN flags=/O2 size=103
 // OPEN: DIFFERENT size differs: the object's function "?fn_0048e620@S1@@QAEPAU1@H@Z" is 64 bytes, declared 103; DISTANCE order=24 size=39 slots=0 regs_local=1 regs_eval=0 bytes=42
 typedef struct S1 S1;
 class CDataObject;

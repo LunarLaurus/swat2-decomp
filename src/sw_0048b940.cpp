@@ -1,5 +1,5 @@
 // 0x0048b940 OPEN flags=/O2 size=114
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048b940@@YGXPAUS2@@@Z" is 112 bytes, declared 114; DISTANCE order=19 size=2 slots=0 regs_local=1 regs_eval=6 bytes=87
+// OPEN: DIFFERENT byte 21 (address 0x0048b955) differs; DISTANCE order=16 size=0 slots=0 regs_local=3 regs_eval=6 bytes=79
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CMap;
@@ -11,13 +11,13 @@ extern int g_00541cdc;
 
 void __stdcall fn_0048b940(S2 *p1)
 {
+    int v2;
+    int v4;
     S1 *v0;
-    int v1;
 
-L0048b940:
     v0 = ((S1 * (*)(void))g_00541cdc)();
-    v1 = (int)((class CMap *)v0->f2c)->GetXSize();
-    p1->f0 = ((v0->f44 * 5 * 5) << 2) / 0x64 * v1;
-    p1->f4 = ((v0->f48 * 5 * 5) << 2) / 0x64 * (int)((class CMap *)v0->f2c)->GetYSize();
-    return;
+    v2 = v0->f44 * 5 * 5 * 4 / 0x64 * (int)((class CMap *)v0->f2c)->GetXSize();
+    v4 = ((v0->f48 * 5 * 5) << 2) / 0x64;
+    p1->f4 = v4 * (int)((class CMap *)v0->f2c)->GetYSize();
+    p1->f0 = v2;
 }

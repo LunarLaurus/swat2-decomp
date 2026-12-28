@@ -1,44 +1,22 @@
-// 0x004a7900 OPEN flags=/O2 /GX size=116
-// OPEN: DIFFERENT size differs: the object's function "??1fn_004a7900@@QAE@XZ" is 128 bytes, declared 116 (if the 12 extra bytes are the file's own static init and exit code, declare behind=12 on the header line); DISTANCE order=38 size=12 slots=0 regs_local=0 regs_eval=1 bytes=56
-struct G005d313c
-{
-    void fn_005279b0(void*);
-};
-extern G005d313c* g_005d313c;
+// 0x004a7900 OPEN flags=/O2 size=116
+// OPEN: DIFFERENT size differs: the object's function "?fn_004a7900@S1@@QAEXH@Z" is 80 bytes, declared 116; DISTANCE order=26 size=36 slots=0 regs_local=1 regs_eval=0 bytes=53
+typedef struct S1 S1;
+typedef struct S2 S2;
+typedef struct S3 S3;
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S1 { int unk0[1184]; S3 *f1280; void fn_004a7900(int); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S2 { int unk0; int f4; int unk8; int unkc; int fn_005275de(void); int fn_00527776(void); int fn_005277dc(void); };
+struct S3 { int fn_00491da0(S2 *); };
+int __stdcall fn_005279b0(int);
 
-struct G005d23e8
+void S1::fn_004a7900(int p1)
 {
-    void fn_00491da0(void*);
-};
-extern G005d23e8* g_005d23e8;
+    S2 loc16;
 
-struct fn_005275de
-{
-    ~fn_005275de();
-    virtual void v0();
-    // STAND-IN: fn_005275de, 16 bytes, members unknown
-    char pad[16];
-};
-
-struct M1_00544390
-{
-    virtual void v1();
-    // STAND-IN: M1_00544390, 8 bytes, members unknown
-    char pad[8];
-};
-
-struct fn_004a7900 : public fn_005275de, public M1_00544390
-{
-    void* f_20;
-    void* f_24;
-    ~fn_004a7900();
-    virtual void v0();
-};
-
-fn_004a7900::~fn_004a7900()
-{
-    if (f_20)
-        g_005d313c->fn_005279b0(f_20);
-    if (f_24)
-        g_005d23e8->fn_00491da0(f_24);
+    (&loc16)->fn_00527776();
+    (&loc16)->fn_005277dc();
+    fn_005279b0(p1);
+    this->f1280->fn_00491da0(&loc16);
+    (&loc16)->fn_005275de();
 }

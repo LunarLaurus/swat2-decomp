@@ -1,23 +1,49 @@
 // 0x00427540 OPEN flags=/O2 size=129
-// OPEN: DIFFERENT size differs: the object's function "?fn_00427540@@YAPAUS1@@PAUS2@@HH@Z" is 96 bytes, declared 129; DISTANCE order=39 size=33 slots=0 regs_local=2 regs_eval=1 bytes=96
+// OPEN: DIFFERENT size differs: the object's function "?fn_00427540@@YAPAUS1@@HH@Z" is 128 bytes, declared 129; DISTANCE order=23 size=1 slots=0 regs_local=0 regs_eval=0 bytes=89
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-struct S1 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); virtual int vf6(int, int); };
-struct S2 { int unk0[101]; S3 *f194; };
-struct S3 { int unk0; int f4; int f8; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S1 { int unk0[19]; int f4c; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S2 { int unk0[87]; S3 *f15c; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S3 { int unk0[233]; int f3a4; S1 *fn_0050f370(int); };
+extern int g_00541cec;
+extern S2 *g_005d2fa0;
 
-S1 *fn_00427540(S2 *p1, int p2, int p3)
+S1 *fn_00427540(int p1, int p2)
 {
-    S1 *v4;
-    int v2 = 0;
+    int v3;
+    S3 *v5;
+    S1 *v2;
+    int v8;
+    int v0;
+    int v4;
+    int v1;
+    S1 *v7;
 
-    for (; v2 < p1->f194->f8; v2++) {
-        if ((v4 = (S1 *)((int *)p1->f194->f4)[v2])->vf5() == 9) {
-            if (v4->vf6(p2, p3) != 0) {
-                return v4;
-            }
-        }
+    v4 = (v5 = g_005d2fa0->f15c)->f3a4;
+    v8 = v4 > 0;
+    if (v8) {
+        v0 = 0;
+        goto L00427574;
     }
-    return 0;
+    v2 = 0;
+    return v2;
+L00427570:
+L00427574:
+    v7 = v5->fn_0050f370(v0);
+    if (v7->f4c != 0) {
+        goto L0042759a;
+    }
+    v1 = ((int (__stdcall *)(int, int))v3)(p1, p2);
+    if (v1 == 0) {
+L0042759a:
+        if (++v0 >= v4) {
+            return 0;
+        }
+        goto L00427570;
+    }
+    return v7;
 }

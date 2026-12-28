@@ -1,7 +1,7 @@
 // 0x00470590 OPEN flags=/O2 size=102
 // OPEN: DIFFERENT size differs: the object's function "?fn_00470590@S1@@QAEHH@Z" is 96 bytes, declared 102; DISTANCE order=15 size=6 slots=0 regs_local=5 regs_eval=2 bytes=74
-// OPEN: tried: Reddington search over spellings.
 typedef struct S1 S1;
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int f4; int f8; int fn_00470590(int); int fn_00470620(void); };
 int __stdcall fn_00470760(int);
 int __stdcall fn_00470790(int, int, int);

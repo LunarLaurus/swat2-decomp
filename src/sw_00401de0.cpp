@@ -1,5 +1,5 @@
 // 0x00401de0 OPEN flags=/O2 size=136
-// OPEN: DIFFERENT size differs: the object's function "?fn_00401de0@@YAHPAUS2@@H@Z" is 112 bytes, declared 136; DISTANCE order=43 size=24 slots=0 regs_local=6 regs_eval=3 bytes=105
+// OPEN: DIFFERENT size differs: the object's function "?fn_00401de0@@YAHPAUS2@@H@Z" is 128 bytes, declared 136; DISTANCE order=35 size=8 slots=0 regs_local=8 regs_eval=2 bytes=102
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -17,29 +17,27 @@ extern int g_00541d18;
 
 int fn_00401de0(S2 *p1, int p2)
 {
-    S3 *v0;
+    int v1;
     int v2;
     int v3;
     S4 *v4;
     S1 *v5;
     S5 loc8;
 
-    v0 = p1->f194;
-    if (v0->f8 <= 0) {
+    if (p1->f194->f8 <= 0) {
         return 0;
     }
     v2 = 0;
     do {
-        v3 = v0->f4;
-        v4 = (S4 *)((int *)v3)[v2];
-        if (v4->vf5() == 0xb) {
+        v4 = (S4 *)((int *)(v3 = p1->f194->f4))[v2];
+        v1 = v5->f4;
+        if (((S4 *)((int *)(v3 = p1->f194->f4))[v2])->vf5() == 0xb) {
             v5 = ((S1 * (__stdcall *)(int))g_00541d18)((int)&loc8);
-            if (v4->vf6(v5->f0, v5->f4) != 0) {
+            if (v4->vf6(v5->f0, v1) != 0) {
                 return 1;
             }
         }
-        v2 = v2 + 1;
-        v0 = p1->f194;
-    } while (v2 < v0->f8);
+        v2++;
+    } while (v2 < p1->f194->f8);
     return 0;
 }

@@ -1,53 +1,38 @@
 // 0x0047bc70 OPEN flags=/O2 size=112
-// OPEN: DIFFERENT byte 5 (address 0x0047bc75) differs; DISTANCE order=30 size=0 slots=0 regs_local=1 regs_eval=3 bytes=98
-// OPEN: tried: Reddington draft or search.
+// OPEN: DIFFERENT size differs: the object's function "?fn_0047bc70@S2@@QAEHPAUS3@@@Z" is 128 bytes, declared 112 (if the 16 extra bytes are the file's own static init and exit code, declare behind=16 on the header line); DISTANCE order=26 size=16 slots=0 regs_local=4 regs_eval=0 bytes=80
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 struct S1 { S3 *f0; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0[164]; S1 *f290; int f294; int fn_0047bc70(S3 *); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0[88]; int f160; int f164; };
 int fn_004051f0(int);
 
 int S2::fn_0047bc70(S3 *p1)
 {
-    int v0;
+    int v5;
+    int v4;
     int v1;
     S1 *v2;
-    int v3;
+    int v0;
 
-    if (p1->f164 != 0) {
-        v0 = this->f294;
-        if (v0 <= 0) {
-            v3 = 0;
-            goto L0047bcad;
-        }
-        v1 = 0;
-        v2 = this->f290;
-        for (;;) {
-            if (p1 == v2->f0) {
-                v3 = 1;
-L0047bcad:
-                if (!v3) {
-                    goto L0047bcd9;
-                }
-                if (fn_004051f0(6)) {
-                    if (p1->f164 != p1->f160) {
-                        goto L0047bcd9;
-                    }
-                }
-                return 1;
-            }
-            if ((v1 + 1) >= v0) {
-                break;
-            }
-            v1 = v1 + 1;
-            v2 = (S1 *)((int)v2 + 4);
-        }
-        v3 = 0;
+    if (p1->f164 == 0) {
+        return 0;
+    }
+    if ((v0 = this->f294) <= 0) {
+        v4 = 0;
         goto L0047bcad;
     }
-    return 0;
-L0047bcd9:
-    return 0;
+    for (v2 = this->f290, v1 = 0; v1 < v0; v1 += 1, v2 = (S1 *)(4 + (int)v2)) {
+        if (p1 == v2->f0) {
+            v4 = 1;
+L0047bcad:
+            v5 = fn_004051f0(6);
+            return !(unsigned char)v4 || (v5 && (p1->f164 != p1->f160)) ? 0 : 1;
+        }
+    }
+    v4 = 0;
+    goto L0047bcad;
 }
