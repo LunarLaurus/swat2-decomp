@@ -1,48 +1,23 @@
 // 0x00427540 OPEN flags=/O2 size=129
-// OPEN: DIFFERENT size differs: the object's function "?fn_00427540@@YAPAUS1@@HH@Z" is 96 bytes, declared 129; DISTANCE order=43 size=33 slots=0 regs_local=8 regs_eval=1 bytes=81
-// OPEN: tried: Reddington search over spellings.
+// OPEN: DIFFERENT size differs: the object's function "?fn_00427540@@YAPAUS1@@PAUS2@@HH@Z" is 96 bytes, declared 129; DISTANCE order=39 size=33 slots=0 regs_local=2 regs_eval=1 bytes=96
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
-struct S1 { int unk0[19]; int f4c; };
-struct S2 { int unk0[87]; S3 *f15c; };
-struct S3 { int unk0[233]; int f3a4; S1 *fn_0050f370(int); };
-extern int g_00541cec;
-extern S2 *g_005d2fa0;
+struct S1 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); virtual int vf6(int, int); };
+struct S2 { int unk0[101]; S3 *f194; };
+struct S3 { int unk0; int f4; int f8; };
 
-S1 *fn_00427540(int p1, int p2)
+S1 *fn_00427540(S2 *p1, int p2, int p3)
 {
-    S2 *v0;
-    int v4;
-    S3 *v5;
-    int v6;
-    S1 *v7;
+    S1 *v4;
+    int v2 = 0;
 
-    v0 = g_005d2fa0;
-    v5 = v0->f15c;
-    v4 = v5->f3a4;
-    if (v4 <= 0) {
-        goto L004275b7;
+    for (; v2 < p1->f194->f8; v2++) {
+        if ((v4 = (S1 *)((int *)p1->f194->f4)[v2])->vf5() == 9) {
+            if (v4->vf6(p2, p3) != 0) {
+                return v4;
+            }
+        }
     }
-    v6 = 0;
-    goto L00427574;
-L00427570:
-L00427574:
-    v7 = v5->fn_0050f370(v6);
-    if (v7->f4c != 0) {
-        goto L0042759a;
-    }
-    if (((int (__stdcall *)(int, int))g_00541cec)(p1, p2) != 0) {
-        goto L004275ad;
-    }
-L0042759a:
-    v6 += 1;
-    if (v6 < v4) {
-        goto L00427570;
-    }
-    return 0;
-L004275ad:
-    return v7;
-L004275b7:
     return 0;
 }

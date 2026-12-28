@@ -1,24 +1,26 @@
-// 0x004cb700 OPEN flags=/O2 size=134
-// OPEN: DIFFERENT size differs: the object's function "?fn_004cb700@S1@@QAEPAU1@H@Z" is 64 bytes, declared 134; DISTANCE order=34 size=70 slots=0 regs_local=2 regs_eval=0 bytes=40
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-struct S1 { int f0; int unk4; int f8; S1 *fn_004cb700(int); };
-extern int g_00541ed0;
-extern int g_0054e2c0;
-int fn_005275de(void);
-int fn_00527776(void);
-int fn_005277dc(void);
-int __stdcall fn_005279b0(int);
-
-S1 *S1::fn_004cb700(int p1)
+// 0x004cb700 OPEN flags=/O2 /GX size=134
+// OPEN: DIFFERENT size differs: the object's function "??0fn_004cb700@@QAE@H@Z" is 96 bytes, declared 134; DISTANCE order=31 size=38 slots=0 regs_local=3 regs_eval=1 bytes=54
+struct C00527b24
 {
-L004cb700:
-    this->f0 = (int)&g_00541ed0;
-    fn_00527776();
-    this->f0 = (int)&g_0054e2c0;
-    fn_005277dc();
-    fn_005279b0((int)&p1);
-    this->f8 = 1;
-    fn_005275de();
-    return this;
+    int fn_005275de(int, int);
+};
+
+
+struct B00504a70
+{
+    B00504a70(int, int);
+    ~B00504a70();
+    virtual void v0();
+};
+
+struct fn_004cb700 : public B00504a70
+{
+    fn_004cb700(int a0);
+    virtual void v0();
+};
+
+fn_004cb700::fn_004cb700(int a0)
+    : B00504a70(610, a0)
+{
+    ((C00527b24*)(int)this)->fn_005275de(610, a0);
 }

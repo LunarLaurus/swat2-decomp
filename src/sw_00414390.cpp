@@ -1,40 +1,49 @@
-// 0x00414390 OPEN flags=/O2 size=202
-// OPEN: DIFFERENT size differs: the object's function "?fn_00414390@S1@@QAEHXZ" is 144 bytes, declared 202; DISTANCE order=70 size=58 slots=0 regs_local=6 regs_eval=4 bytes=121
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-typedef struct S5 S5;
-struct S1 { int unk0; S4 *f4; int unk8; S3 *fc; int unk10; int f14; S5 *f18; int fn_00414390(void); };
-struct S2 { S3 *fn_00414460(S4 *, int); };
-struct S3 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); };
-struct S4 { int fn_00525000(void); };
-struct S5 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; };
-S2 *fn_005272b0(int);
-
-int S1::fn_00414390(void)
+// 0x00414390 OPEN flags=/O2 /GX size=202
+// OPEN: DIFFERENT size differs: the object's function "?fn_00414390@Self0040e180@@QAEXXZ" is 128 bytes, declared 202; DISTANCE order=51 size=74 slots=0 regs_local=1 regs_eval=0 bytes=90
+struct fn_005272b0
 {
-    S2 *v0;
-    S3 *v2;
+    void* operator new(unsigned int);
+};
 
-    this->f14 = this->f18->f8;
-    if (!this->f18->f1c) {
-        v0 = fn_005272b0(0x28);
-        if (!v0) {
-            v2 = 0;
-L00414436:
-            this->fc = v2;
-            return this->fc->vf5();
-        }
-        v2 = v0->fn_00414460(this->f4, this->f4->fn_00525000());
-        goto L00414436;
-    }
-    v0 = fn_005272b0(0x28);
-    if (!v0) {
-        this->fc = 0;
-        return this->fc->vf5();
-    }
-    this->fc = v0->fn_00414460(this->f4, this->f18->f1c);
-    return this->fc->vf5();
+struct fn_00404670 : fn_005272b0
+{
+    void __stdcall operator delete(void*);
+};
+
+struct K0040e200 : fn_00404670
+{
+    // STAND-IN: K0040e200, 36 bytes, members and their offsets unknown
+    char pad[36];
+    K0040e200(int, int);
+};
+
+struct V5_0
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual int v5();
+};
+
+
+struct Self0040e180
+{
+    void fn_00414390();
+};
+
+void Self0040e180::fn_00414390()
+{
+    // STAND-IN: unknown type, value read or written at +0x14, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x18, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x8, the structure is unknown
+    *(int*)((int)this + 20) = *(int*)(*(int*)((int)this + 24) + 8);
+    // STAND-IN: unknown type, value read or written at +0x4, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x18, the structure is unknown
+    // STAND-IN: unknown type, value read or written at +0x1c, the structure is unknown
+    int t1 = (int)new K0040e200(*(int*)((int)this + 4), *(int*)(*(int*)((int)this + 24) + 28));
+    // STAND-IN: unknown type, value read or written at +0xc, the structure is unknown
+    *(int*)((int)this + 12) = t1;
+    ((V5_0*)t1)->v5();
 }
