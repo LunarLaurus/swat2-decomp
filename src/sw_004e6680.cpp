@@ -1,5 +1,5 @@
 // 0x004e6680 OPEN flags=/O2 size=138
-// OPEN: DIFFERENT size differs: the object's function "?fn_004e6680@S1@@QAEXXZ" is 96 bytes, declared 138; DISTANCE order=25 size=42 slots=5 regs_local=0 regs_eval=0 bytes=76
+// OPEN: DIFFERENT size differs: the object's function "?fn_004e6680@S1@@QAEXXZ" is 96 bytes, declared 138; DISTANCE order=27 size=42 slots=0 regs_local=1 regs_eval=0 bytes=76
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
