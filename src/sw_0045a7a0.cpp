@@ -1,29 +1,35 @@
-// 0x0045a7a0 OPEN flags=/O2 size=136
-// OPEN: DIFFERENT size differs: the object's function "?fn_0045a7a0@S1@@QAEHXZ" is 80 bytes, declared 136; DISTANCE order=35 size=56 slots=0 regs_local=1 regs_eval=0 bytes=60
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; int unk4; int unk8; int unkc; int f10; int fn_0045a7a0(void); int fn_00470490(void); };
-struct S2 { virtual void vf0(void); virtual int vf1(int); };
-extern int g_00547be0;
-extern int g_005d23e8;
-int fn_00527794(void);
-S2 *fn_00527b78(void);
-
-int S1::fn_0045a7a0(void)
+// 0x0045a7a0 OPEN flags=/O2 /GX size=136
+// OPEN: DIFFERENT size differs: the object's function "??1fn_0045a7a0@@QAE@XZ" is 112 bytes, declared 136; DISTANCE order=33 size=24 slots=0 regs_local=0 regs_eval=3 bytes=54
+struct D40
 {
-    S2 *v0;
+    virtual void v0();
+    virtual ~D40();
+};
 
-    this->f0 = (int)&g_00547be0;
-    if (this->f10) {
-        do {
-            v0 = fn_00527b78();
-            if (v0) {
-                v0->vf1(1);
-            }
-        } while (this->f10 != 0);
-    }
-    g_005d23e8 = 0;
-    fn_00527794();
-    return this->fn_00470490();
+struct fn_00527794
+{
+    ~fn_00527794();
+    // STAND-IN: fn_00527794, 4 bytes, members and their offsets unknown
+    char pad[4];
+};
+
+struct fn_00470490
+{
+    ~fn_00470490();
+    virtual void v0();
+    // STAND-IN: fn_00470490, 60 bytes at +0x4, members unknown
+    char pad[60];
+};
+
+struct fn_0045a7a0 : public fn_00470490
+{
+    D40* f_40;
+    fn_00527794 f_44;
+    ~fn_0045a7a0();
+    virtual void v0();
+};
+
+fn_0045a7a0::~fn_0045a7a0()
+{
+    delete f_40;
 }

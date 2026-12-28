@@ -1,16 +1,33 @@
-// 0x00472f20 OPEN flags=/O2 size=80
-// OPEN: DIFFERENT size differs: the object's function "?fn_00472f20@S1@@QAEPAU1@XZ" is 48 bytes, declared 80; DISTANCE order=23 size=32 slots=0 regs_local=1 regs_eval=0 bytes=34
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-struct S1 { int f0; int f4; int unk8[107]; int f1b4; S1 *fn_00472f20(void); int fn_004730c0(void); int fn_004730d0(void); };
-extern int g_00549580;
-
-S1 *S1::fn_00472f20(void)
+// 0x00472f20 OPEN flags=/O2 /GX size=80
+// OPEN: DIFFERENT byte 23 (address 0x00472f37) differs; DISTANCE order=18 size=0 slots=0 regs_local=0 regs_eval=2 bytes=36
+struct fn_005272b0
 {
-    this->f0 = (int)&g_00549580;
-    this->f4 = 0;
-    this->f1b4 = 0;
-    this->fn_004730c0();
-    this->fn_004730d0();
-    return this;
+    void* operator new(unsigned int);
+};
+
+struct fn_00404670 : fn_005272b0
+{
+    void __stdcall operator delete(void*);
+};
+
+struct b0_00542028
+{
+    virtual void v0();
+    // STAND-IN: b0_00542028, 24 bytes, members and their offsets unknown
+    char pad[24];
+};
+
+struct fn_004730d0 : public fn_00404670, public b0_00542028
+{
+    fn_004730d0();
+};
+
+struct T005164b0_00542028 : public fn_004730d0
+{
+    virtual void v0();
+};
+
+fn_004730d0* fn_00472f20()
+{
+    return new T005164b0_00542028;
 }

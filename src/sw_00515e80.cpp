@@ -1,16 +1,16 @@
 // 0x00515e80 OPEN flags=/O2 size=50
-// OPEN: DIFFERENT size differs: the object's function "?fn_00515e80@@YGHHPAUS1@@@Z" is 48 bytes, declared 50; DISTANCE order=16 size=2 slots=0 regs_local=0 regs_eval=0 bytes=39
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-struct S1 { int f0; };
-extern int g_005cb420;
-int __stdcall fn_005277d0(int);
-
-int __stdcall fn_00515e80(int p1, S1 *p2)
+// OPEN: DIFFERENT size differs: the object's function "?fn_00515e80@@YGHHH@Z" is 32 bytes, declared 50; DISTANCE order=12 size=18 slots=0 regs_local=0 regs_eval=0 bytes=15
+struct C005277d0
 {
-    int v0;
+    int fn_005277d0(int);
+};
 
-    v0 = fn_005277d0((int)&g_005cb420);
-    p2->f0 = v0 ? v0 - 4 : 0;
-    return p1;
+extern char g_005cb420[];
+
+int __stdcall fn_00515e80(int a0, int a1)
+{
+    int t1 = ((C005277d0*)a0)->fn_005277d0((int)g_005cb420);
+    // STAND-IN: unknown type, value read or written at +0x0, the structure is unknown
+    *(int*)(a1 + 0) = t1;
+    return a0;
 }

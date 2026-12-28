@@ -1,51 +1,62 @@
-// 0x0044bd40 OPEN flags=/O2 size=218
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044bd40@S1@@QAEHXZ" is 160 bytes, declared 218; DISTANCE order=55 size=58 slots=0 regs_local=1 regs_eval=2 bytes=98
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-typedef struct S5 S5;
-struct S1 { int fn_0044bd40(void); };
-struct S2 { S3 *fn_00407530(int, int, int, int, int, int, int, int); int fn_0044d780(int, int); };
-struct S3 { int fn_00407b70(int); };
-struct S4 { S5 *f0; };
-struct S5 { int unk0[31]; int f7c; };
-extern int g_0057769c;
-extern int g_005d23e0;
-S2 *fn_005272b0(int);
-int fn_005278b4(void);
-S4 *fn_00527a64(void);
-
-int S1::fn_0044bd40(void)
+// 0x0044bd40 OPEN flags=/O2 /GX size=218
+// OPEN: DIFFERENT size differs: the object's function "?fn_0044bd40@Self0046e7c0@@QAEXXZ" is 176 bytes, declared 218; DISTANCE order=53 size=42 slots=0 regs_local=3 regs_eval=1 bytes=110
+struct fn_005272b0
 {
-    S2 *v0;
-    S3 *v1;
-    S2 *v2;
-    int v3;
+    void* operator new(unsigned int);
+};
 
-    v0 = fn_005272b0(0x80);
-    if (v0) {
-        v1 = v0->fn_00407530((int)&g_0057769c, 0, 1, 0, 0, 0, 0, 1);
-    } else {
-        v1 = 0;
-    }
-    v1->fn_00407b70(1);
-    v2 = fn_005272b0(0x2b8);
-    if (!v2) {
-        goto L0044bdf3;
-    }
-    if (!fn_00527a64()) {
-        goto L0044bde6;
-    }
-    v3 = v2->fn_0044d780(((int (*)(void))fn_00527a64()->f0->f7c)(), 0);
-    goto L0044bdf5;
-L0044bde6:
-    v3 = v2->fn_0044d780(0, 0);
-    goto L0044bdf5;
-L0044bdf3:
-    v3 = 0;
-L0044bdf5:
-    g_005d23e0 = v3;
-    return fn_005278b4();
+struct fn_00404670 : fn_005272b0
+{
+    void __stdcall operator delete(void*);
+};
+
+struct K00407530 : fn_00404670
+{
+    // STAND-IN: K00407530, 128 bytes, members and their offsets unknown
+    char pad[128];
+    K00407530(int, int, int, int, int, int, int, int);
+};
+
+struct C00407b70
+{
+    int fn_005272b0(int);
+};
+
+struct C005278c0
+{
+    int fn_00527a64(int);
+};
+
+struct C004a7db0
+{
+    int fn_0044d780();
+};
+
+struct C00527668
+{
+    int fn_005278b4();
+};
+
+extern char g_0057769c[];
+
+struct Self0046e7c0
+{
+    void fn_0044bd40();
+};
+
+void Self0046e7c0::fn_0044bd40()
+{
+    int t1 = (int)new K00407530((int)g_0057769c, 0, 1, 0, 0, 0, 0, 1);
+    ((C00407b70*)t1)->fn_005272b0(1);
+    // STAND-IN: unknown type, value read or written at +0x80, the structure is unknown
+    *(int*)((int)this + 128) = 3;
+    // STAND-IN: unknown type, value read or written at +0x84, the structure is unknown
+    *(int*)((int)this + 132) = 0;
+    // STAND-IN: unknown type, value read or written at +0x88, the structure is unknown
+    *(int*)((int)this + 136) = 0;
+    // STAND-IN: unknown type, value read or written at +0x70, the structure is unknown
+    ((C005278c0*)*(int*)((int)this + 112))->fn_00527a64(1);
+    // STAND-IN: unknown type, value read or written at +0x70, the structure is unknown
+    ((C004a7db0*)*(int*)((int)this + 112))->fn_0044d780();
+    ((C00527668*)(int)this)->fn_005278b4();
 }
