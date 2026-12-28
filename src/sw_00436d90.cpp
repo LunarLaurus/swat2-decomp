@@ -1,5 +1,6 @@
 // 0x00436d90 MATCH flags=/O2 size=45
 typedef struct S1 S1;
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int f0; int f4; int unk8; int unkc; int unk10; int f14; int f18; int unk1c; char unk20; unsigned char f21; S1 *fn_00436d90(int, int, char); int fn_0043f0a0(int); };
 extern unsigned int g_00545780;
 

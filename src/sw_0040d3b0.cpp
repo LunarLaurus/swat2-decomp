@@ -5,8 +5,11 @@ typedef struct S3 S3;
 class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0; int unk4; int f8; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0; int f4; int unk8; int unkc; int unk10; S3 *f14; int f18; void fn_0040d3b0(void); int fn_0043f180(void); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; };
 
 void S2::fn_0040d3b0(void)

@@ -2,6 +2,7 @@
 typedef struct S1 S1;
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, unsigned char); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[188]; int f2f0; void fn_0050a760(int); };
 
 void S1::fn_0050a760(int p1)
