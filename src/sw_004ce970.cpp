@@ -1,32 +1,26 @@
-// 0x004ce970 OPEN flags=/O2 size=91
-// OPEN: DIFFERENT size differs: the object's function "?fn_004ce970@@YAHHH@Z" is 96 bytes, declared 91 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=3 size=5 slots=0 regs_local=0 regs_eval=0 bytes=4
-// OPEN: tried: Reddington draft or search.
+// 0x004ce970 MATCH flags=/O2 size=91
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[150]; S2 *f258; };
 struct S2 { int fn_0047cfa0(int); };
 extern int g_00541d98;
 extern S1 *g_005d2fa0;
 
-int fn_004ce970(int p1, int p2)
+void fn_004ce970(int p1, int p2)
 {
-    int v0;
+    int v0 = (int)((class CGraphicalObject *)p2)->GetProperties();
 
-    v0 = (int)((class CGraphicalObject *)p2)->GetProperties();
     if (!v0) {
-    } else {
-        if ((int)((class CDataObject *)v0)->GetByteProperty(0, 0) == 2) {
-            if (!(int)((class CDataObject *)v0)->GetByteProperty(0x2b, 0)) {
-                goto L004ce9b5;
-            }
-            return g_005d2fa0->f258->fn_0047cfa0(4);
-        }
-L004ce9b5:
-        v0 = g_005d2fa0->f258->fn_0047cfa0(5);
+        return;
     }
-    return v0;
+    if ((((class CDataObject *)v0)->GetByteProperty(0, 0) == 2) && (int)((class CDataObject *)v0)->GetByteProperty(0x2b, 0)) {
+        g_005d2fa0->f258->fn_0047cfa0(4);
+        return;
+    }
+    g_005d2fa0->f258->fn_0047cfa0(5);
 }

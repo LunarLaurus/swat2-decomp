@@ -1,29 +1,24 @@
-// 0x004c5c10 OPEN flags=/O2 size=100
-// OPEN: DIFFERENT byte 1 (address 0x004c5c11) differs; DISTANCE order=4 size=0 slots=0 regs_local=6 regs_eval=0 bytes=13
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// 0x004c5c10 MATCH flags=/O2 size=100
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 class CMap;
 class __declspec(dllimport) CMap { public: unsigned int GetXSize(void); unsigned int GetYSize(void); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S1 { int unk0[86]; int f158; };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int unk0[86]; int f158; };
 struct S3 { int f0; int f4; };
 extern int g_00541cfc;
 
 char __stdcall fn_004c5c10(S3 *p1)
 {
-    int v0;
-    int v1;
-    int v2;
     int v3;
-    int v4;
+    int v2;
+    int v0;
 
-    v0 = g_00541cfc;
-    v1 = (int)((class CMap *)((S1 * (*)(void))v0)()->f158)->GetXSize();
-    v2 = v1 << 5;
-    v3 = (int)((class CMap *)((S2 * (*)(void))v0)()->f158)->GetYSize();
-    v4 = v3 << 5;
+    v2 = (int)((class CMap *)((S1 * (*)(void))(v0 = g_00541cfc))()->f158)->GetXSize() << 5;
+    v3 = (int)((class CMap *)((S2 * (*)(void))v0)()->f158)->GetYSize() << 5;
     if (p1->f0 < 0) {
         p1->f0 = 0x20;
     }
@@ -33,8 +28,8 @@ char __stdcall fn_004c5c10(S3 *p1)
     if (p1->f4 < 0) {
         p1->f4 = 0x20;
     }
-    if (p1->f4 > v4) {
-        p1->f4 = v4 - 0x20;
+    if (p1->f4 > v3) {
+        p1->f4 = v3 - 0x20;
     }
     return 0;
 }

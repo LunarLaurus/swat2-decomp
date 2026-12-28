@@ -1,38 +1,35 @@
-// 0x0043fca0 OPEN flags=/O2 size=101
-// OPEN: DIFFERENT byte 3 (address 0x0043fca3) differs; DISTANCE order=4 size=0 slots=0 regs_local=0 regs_eval=0 bytes=13
-// OPEN: tried: Reddington draft or search.
+// 0x0043fca0 MATCH flags=/O2 size=101
 typedef struct S1 S1;
 typedef struct S2 S2;
 class CDataObject;
 class CGraphicalObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int unk0[86]; unsigned char f158; char fn_0043fca0(void); int fn_00442980(S2 *); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S1 { int unk0[86]; char f158; void fn_0043fca0(void); int fn_00442980(S2 *); };
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
 struct S2 { int f0; int f4; int f8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; };
 extern int g_00542428;
 S2 *fn_005272b0(int);
 
-char S1::fn_0043fca0(void)
+void S1::fn_0043fca0(void)
 {
-    unsigned char v0;
-    S2 *v1;
+    int v1;
+    S2 *v0;
 
     this->f158 = 1;
-    v0 = (int)((class CDataObject *)(int)((class CGraphicalObject *)this)->GetProperties())->GetByteProperty(0x18, 0);
-    if (v0 != 0) {
-    } else {
-        v1 = fn_005272b0(0x28);
-        if (v1) {
-            v1->f4 = 0;
-            v1->f1c = 0;
-            v1->f20 = 0;
-            v1->f0 = (int)&g_00542428;
+    v1 = (int)((class CGraphicalObject *)this)->GetProperties();
+    if ((int)((class CDataObject *)v1)->GetByteProperty(0x18, 0) == 0) {
+        if (v0 = fn_005272b0(0x28)) {
+            v0->f4 = 0;
+            v0->f1c = 0;
+            v0->f20 = 0;
+            v0->f0 = (int)&g_00542428;
         } else {
-            v1 = 0;
+            v0 = 0;
         }
-        v1->f4 = 0x2e;
-        v1->f8 = 0xff;
-        v0 = (char)this->fn_00442980(v1);
+        v0->f4 = 0x2e;
+        v0->f8 = 0xff;
+        this->fn_00442980(v0);
     }
-    return v0;
 }
