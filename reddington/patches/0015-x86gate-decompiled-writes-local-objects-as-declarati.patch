@@ -1,0 +1,179 @@
+From bedb6f67962ab255d952acc0d7d1bffd2ebf6a80 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 04:22:08 +0000
+Subject: [PATCH] x86gate: decompiled writes local objects as declarations
+
+A function with local objects that have destructors was refused for its
+exception frame. The frame is removed, each constructor becomes the
+declaration it came from, the destructor calls go, and /GX is added so
+that the compiler builds the frame again.
+---
+ .../adapters/x86/decompiled/decompiled.go     | 10 ++-
+ .../x86/decompiled/decompiled_test.go         | 38 +++++++++
+ internal/adapters/x86/decompiled/frames.go    | 80 +++++++++++++++++++
+ 3 files changed, 125 insertions(+), 3 deletions(-)
+ create mode 100644 internal/adapters/x86/decompiled/frames.go
+
+diff --git a/internal/adapters/x86/decompiled/decompiled.go b/internal/adapters/x86/decompiled/decompiled.go
+index 2e8c2a1..62cf6d2 100644
+--- a/internal/adapters/x86/decompiled/decompiled.go
++++ b/internal/adapters/x86/decompiled/decompiled.go
+@@ -92,9 +92,6 @@ var mfcHeaders = []string{"afxwin.h", "afxext.h", "afxcoll.h", "afxcmn.h", "afxd
+ // without it every callee takes any arguments.
+ func (l *Learned) Convert(text string, address uint32, size int, flags string, typed bool) (string, error) {
+ 	text = strings.TrimSpace(commentRe.ReplaceAllString(text, ""))
+-	if strings.Contains(text, "ExceptionList") {
+-		return "", fmt.Errorf("an exception frame")
+-	}
+ 	text = thisRe.ReplaceAllString(text, "self")
+ 	name := fmt.Sprintf("%08x", address)
+ 	head := regexp.MustCompile(`(?s)^([\w \*]+?)\s*(__thiscall|__fastcall|__stdcall|__cdecl)?\s*FUN_` + name + `\((.*?)\)\s*\n\s*\{(.*)\}\s*$`)
+@@ -109,6 +106,13 @@ func (l *Learned) Convert(text string, address uint32, size int, flags string, t
+ 			params = append(params, strings.TrimSpace(s))
+ 		}
+ 	}
++	if strings.Contains(body, "ExceptionList") {
++		var err error
++		if body, err = localObjects(body); err != nil {
++			return "", err
++		}
++		flags += " /GX"
++	}
+ 	body, ok := l.memberCalls(body)
+ 	if !ok {
+ 		return "", fmt.Errorf("a constructor or destructor call")
+diff --git a/internal/adapters/x86/decompiled/decompiled_test.go b/internal/adapters/x86/decompiled/decompiled_test.go
+index 3919841..58e51c1 100644
+--- a/internal/adapters/x86/decompiled/decompiled_test.go
++++ b/internal/adapters/x86/decompiled/decompiled_test.go
+@@ -43,3 +43,41 @@ func TestRepairCastsWhatTheCompilerNames(t *testing.T) {
+ 		t.Fatalf("%v\n%s", ok, got)
+ 	}
+ }
++
++func TestConvertWritesLocalObjectsAsDeclarations(t *testing.T) {
++	text := `void FUN_00400000(void)
++
++{
++  int local_10;
++  void *local_c;
++  undefined1 *puStack_8;
++  undefined4 local_4;
++  
++  local_4 = 0xffffffff;
++  puStack_8 = &LAB_00401000;
++  local_c = ExceptionList;
++  ExceptionList = &local_c;
++  CString::CString((CString *)&local_10);
++  local_4 = 0;
++  FUN_00402000(local_10);
++  local_4 = 0xffffffff;
++  CString::~CString((CString *)&local_10);
++  ExceptionList = local_c;
++  return;
++}`
++	learned := Learned{Classes: map[string]bool{"CString": true}}
++	got, err := learned.Convert(text, 0x400000, 64, "/O2", false)
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, want := range []string{"  CString local_10;\n", "fn_00402000((int)(LPCTSTR)local_10);", "/GX"} {
++		if !strings.Contains(got, want) {
++			t.Fatalf("missing %q in\n%s", want, got)
++		}
++	}
++	for _, gone := range []string{"ExceptionList", "~CString", "local_4", "int local_10;"} {
++		if strings.Contains(got, gone) {
++			t.Fatalf("still has %q in\n%s", gone, got)
++		}
++	}
++}
+diff --git a/internal/adapters/x86/decompiled/frames.go b/internal/adapters/x86/decompiled/frames.go
+new file mode 100644
+index 0000000..f4fda88
+--- /dev/null
++++ b/internal/adapters/x86/decompiled/frames.go
+@@ -0,0 +1,80 @@
++package decompiled
++
++import (
++	"fmt"
++	"regexp"
++	"strings"
++)
++
++// A function with local objects that have destructors is shown with the frame
++// the compiler built for unwinding, and with each constructor and destructor as
++// a call. localObjects writes them as the declarations they came from, so that
++// the compiler builds the frame again.
++
++var (
++	savedRe   = regexp.MustCompile(`(?m)^\s*(\w+) = ExceptionList;\n`)
++	listRe    = regexp.MustCompile(`(?m)^\s*ExceptionList = &?\w+;\n`)
++	handlerRe = regexp.MustCompile(`(?m)^\s*(\w+) = (?:\(\w+ \*\))?&LAB_[0-9a-f]+;\n`)
++	stateRe   = regexp.MustCompile(`(?m)^\s*(\w+) = (?:\(\w+ \*\))?0xffffffff;\n`)
++	builtRe   = regexp.MustCompile(`(?m)^([ \t]*)(C\w+)::(C\w+)\(\((C\w+) \*\)&(\w+)((?:,[^;\n]*)?)\);\n`)
++)
++
++// declaration matches the line that declares a local of that name.
++func declaration(name string) *regexp.Regexp {
++	return regexp.MustCompile(`(?m)^[ \t]*\w+(?: \w+)? \*?` + regexp.QuoteMeta(name) + `(?: \[\d+\])?;\n`)
++}
++
++func localObjects(body string) (string, error) {
++	drop := map[string]bool{}
++	for _, re := range []*regexp.Regexp{savedRe, handlerRe, stateRe} {
++		for _, m := range re.FindAllStringSubmatch(body, -1) {
++			drop[m[1]] = true
++		}
++	}
++	body = savedRe.ReplaceAllString(body, "")
++	body = listRe.ReplaceAllString(body, "")
++	for name := range drop {
++		q := regexp.QuoteMeta(name)
++		body = regexp.MustCompile(`(?m)^\s*`+q+` = [^;\n]*;\n`).ReplaceAllString(body, "")
++		body = declaration(name).ReplaceAllString(body, "")
++		if regexp.MustCompile(`\b` + q + `\b`).MatchString(body) {
++			return "", fmt.Errorf("an exception frame whose variables are used")
++		}
++	}
++	objects := 0
++	for {
++		m := builtRe.FindStringSubmatchIndex(body)
++		if m == nil {
++			break
++		}
++		part := func(i int) string { return body[m[2*i]:m[2*i+1]] }
++		indent, class, name := part(1), part(2), part(5)
++		args := strings.TrimPrefix(part(6), ",")
++		if part(3) != class || part(4) != class {
++			return "", fmt.Errorf("an exception frame around a call that is not understood")
++		}
++		destroyed := regexp.MustCompile(`(?m)^[ \t]*` + class + `::~` + class + `\(\(` + class + ` \*\)&` + name + `\);\n`)
++		if !destroyed.MatchString(body) {
++			return "", fmt.Errorf("an exception frame around an object that is never destroyed")
++		}
++		line := indent + class + " " + name + ";\n"
++		if args != "" {
++			line = indent + class + " " + name + "(" + args + ");\n"
++		}
++		// The body is cut at the constructor so that only its own line changes.
++		head, tail := body[:m[0]], body[m[1]:]
++		head = declaration(name).ReplaceAllString(head, "")
++		tail = destroyed.ReplaceAllString(tail, "")
++		if class == "CString" {
++			// A string read as a value is the pointer it holds.
++			bare := regexp.MustCompile(`([^&\w])` + name + `\b([^.\w])`)
++			tail = bare.ReplaceAllString(tail, "${1}(int)(LPCTSTR)"+name+"${2}")
++		}
++		body = head + line + tail
++		objects++
++	}
++	if objects == 0 {
++		return "", fmt.Errorf("an exception frame with no local object")
++	}
++	return body, nil
++}
+-- 
+2.43.0
+

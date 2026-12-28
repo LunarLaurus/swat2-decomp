@@ -1,0 +1,66 @@
+From 16c35a94c1cc07cff0991077517ea00855a7b3f5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 02:54:00 +0000
+Subject: [PATCH] x86gate: decompiled takes one folder with --from
+
+---
+ cmd/reddington-x86gate/decompiled.go      |  6 +++---
+ cmd/reddington-x86gate/decompiled_test.go | 15 +++++++++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+ create mode 100644 cmd/reddington-x86gate/decompiled_test.go
+
+diff --git a/cmd/reddington-x86gate/decompiled.go b/cmd/reddington-x86gate/decompiled.go
+index af36836..83076d5 100644
+--- a/cmd/reddington-x86gate/decompiled.go
++++ b/cmd/reddington-x86gate/decompiled.go
+@@ -40,7 +40,7 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 	fs.SetOutput(io.Discard)
+ 	c := addCommon(fs)
+ 	jobs := c.set.Int(settings.X86Jobs)
+-	from := c.set.List(settings.X86From)
++	from := c.set.String(settings.X86From)
+ 	out := c.set.String(settings.X86Out)
+ 	table := c.set.String(settings.X86Table)
+ 	switches := c.set.List(settings.X86SwitchSets)
+@@ -48,7 +48,7 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 	if err := c.set.Parse(args); err != nil {
+ 		return fail(err)
+ 	}
+-	if len(*from) == 0 || *out == "" || *table == "" || *c.functions == "" || *c.target == "" || *c.compilerDir == "" {
++	if *from == "" || *out == "" || *table == "" || *c.functions == "" || *c.target == "" || *c.compilerDir == "" {
+ 		return fail(fmt.Errorf("needs --target, --compiler-dir, --table, --functions, --from and --out"))
+ 	}
+ 	flags := "/O2"
+@@ -93,7 +93,7 @@ func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner)
+ 	}
+ 	var all []*adopting
+ 	skipped := map[string]int{}
+-	for _, dir := range *from {
++	for _, dir := range []string{*from} {
+ 		entries, err := os.ReadDir(dir)
+ 		if err != nil {
+ 			return fail(err)
+diff --git a/cmd/reddington-x86gate/decompiled_test.go b/cmd/reddington-x86gate/decompiled_test.go
+new file mode 100644
+index 0000000..e2abef2
+--- /dev/null
++++ b/cmd/reddington-x86gate/decompiled_test.go
+@@ -0,0 +1,15 @@
++package main
++
++import (
++	"bytes"
++	"strings"
++	"testing"
++)
++
++// The command declares its own flags: a clash with a setting of another kind must show here, not in a run.
++func TestDecompiledDeclaresItsFlagsAndNamesWhatItNeeds(t *testing.T) {
++	var stdout, stderr bytes.Buffer
++	if code := runDecompiled(nil, &stdout, &stderr, nil); code == 0 || !strings.Contains(stderr.String(), "needs --target") {
++		t.Fatalf("code %d, %s", code, stderr.String())
++	}
++}
+-- 
+2.43.0
+

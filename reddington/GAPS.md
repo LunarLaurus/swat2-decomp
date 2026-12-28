@@ -108,3 +108,8 @@ Upstream's `adopt` takes another project's decompiled C together with a header o
 over this program has neither. Patch 0013 adds `decompiled`: it turns that output into candidate sources, takes callee
 signatures from the matched sources and adds the casts the compiler's errors ask for. Its output is a candidate only,
 and stays out of this repository. Since v0.98.0 `pick` takes its folders with `--pick-from`.
+
+Two follow-ups. 0014: `decompiled --from` takes one folder, because upstream already declares `--from` as one string and
+the command failed at start-up. 0015: functions with an exception frame were refused (875 of them in one run). Where
+the frame belongs to local objects, they are now written as declarations, with `/GX`. Frames of constructors and
+destructors of the program's own classes are still refused: they need the class layouts.
