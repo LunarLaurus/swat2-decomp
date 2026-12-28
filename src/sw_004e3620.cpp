@@ -1,18 +1,18 @@
-// 0x004e3620 OPEN flags=/O2 size=69
-// OPEN: DIFFERENT size differs: the object's function "?fn_004e3620@S1@@QAEXXZ" is 64 bytes, declared 69; DISTANCE order=4 size=5 slots=0 regs_local=0 regs_eval=0 bytes=22
-// OPEN: tried: Reddington search over spellings.
+// 0x004e3620 MATCH flags=/O2 size=69
 typedef struct S1 S1;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[515]; int f830; void fn_004e3620(void); };
-int __stdcall fn_00527770(int);
-int __stdcall fn_005278c0(int);
+typedef struct S2 S2;
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[515]; int f830; int fn_004e3620(void); S2 *fn_00527770(int); };
+struct S2 { int fn_005278c0(int); };
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(int, int, int);
 
-void S1::fn_004e3620(void)
+int S1::fn_004e3620(void)
 {
+    S2 *v1;
+    S2 *v0;
+
     this->f830 = 7;
-    fn_00527770(0x8b);
-    fn_005278c0(0);
-    fn_00527770(0x8c);
-    fn_005278c0(1);
-    InvalidateRect(this->f20, 0, 1);
+    (v1 = this->fn_00527770(0x8b))->fn_005278c0(0);
+    (v0 = this->fn_00527770(0x8c))->fn_005278c0(1);
+    return InvalidateRect(this->f20, 0, 1);
 }

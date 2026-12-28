@@ -1,21 +1,21 @@
-// 0x004cffd0 OPEN flags=/O2 size=43
-// OPEN: DIFFERENT size differs: the object's function "?fn_004cffd0@S1@@QAEHXZ" is 48 bytes, declared 43 (if the 5 extra bytes are the file's own static init and exit code, declare behind=5 on the header line); DISTANCE order=10 size=5 slots=0 regs_local=0 regs_eval=2 bytes=26
-// OPEN: tried: Reddington search over spellings.
+// 0x004cffd0 MATCH flags=/O2 size=43
 typedef struct S1 S1;
 typedef struct S2 S2;
-struct S1 { int unk0; int f4; int fn_004cffd0(void); };
+typedef struct S3 S3;
+// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
+struct S1 { int unk0; S3 *f4; int fn_004cffd0(void); };
 struct S2 { int f0; };
+struct S3 { int fn_00503d00(int); };
 extern S2 *g_00541c28;
-extern int g_005d2aa0;
-int __stdcall fn_00503d00(int);
+extern unsigned int g_005d2aa0;
 
 int S1::fn_004cffd0(void)
 {
-    S2 *v1;
+    int v1 = g_00541c28->f0;
 
-    if ((unsigned int)(g_00541c28->f0 - g_005d2aa0) <= 15000) {
-        return g_00541c28->f0;
+    if ((v1 - g_005d2aa0) > 15000) {
+        g_005d2aa0 = v1;
+        v1 = this->f4->fn_00503d00(5);
     }
-    g_005d2aa0 = (v1 = g_00541c28)->f0;
-    return fn_00503d00(5);
+    return v1;
 }
