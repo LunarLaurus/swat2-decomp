@@ -153,3 +153,10 @@ used 15 (`CString` passed by value is one shape), `FILD` 9, stack slot without a
 `similar` compared whole functions only. Patches 0024 (`--runs`) and 0025 (`--graft`) come from the True Love
 project's patch stack (its 0058 and 0059), applied unchanged. A grafted source that gates nearer can still have wrong
 logic, for example a reversed loop, so read it against the original before keeping it.
+
+## A missing symbol did not say which address to add (patch 0026)
+
+The gate named the symbol the map lacked, not the address the target refers to there, so each one needed a second
+disassembly. Matching families of near-identical functions hits this constantly. Patch 0026 appends
+`(the target refers to 0x........ there)` to the masked-fixup reason for fixups in a function's code. It is a hint only:
+the fixup stays masked until someone adds the symbol. Data-table and exception-table fixups do not yet say it.

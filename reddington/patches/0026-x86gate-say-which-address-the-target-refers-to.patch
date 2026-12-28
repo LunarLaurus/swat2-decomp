@@ -1,0 +1,85 @@
+From 123c006dd1b31d8caa79a7eaf312b409364ae322 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 14:37:22 +0000
+Subject: [PATCH] x86gate: say which address the target refers to when the
+ symbol map lacks a name
+
+---
+ internal/adapters/x86/gate/compare.go      | 17 +++++++++++++
+ internal/adapters/x86/gate/implied_test.go | 29 ++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 internal/adapters/x86/gate/implied_test.go
+
+diff --git a/internal/adapters/x86/gate/compare.go b/internal/adapters/x86/gate/compare.go
+index 9fe86fb..303f29e 100644
+--- a/internal/adapters/x86/gate/compare.go
++++ b/internal/adapters/x86/gate/compare.go
+@@ -20,6 +20,20 @@ func maskedNote(first string) string {
+ 	return "; the first masked is " + first
+ }
+ 
++// impliedAddress says which address the target refers to at a fixup whose symbol the map does not hold, so that the
++// reader can decide whether to add it. It is a hint for a person or a tool and never settles the fixup: the fixup stays
++// masked. object holds the four bytes the compiler left, target the four bytes of the function under test.
++func impliedAddress(fx object.Fixup, object, target []byte, at uint32) string {
++	if fx.Symbol == "" || fx.Width != 4 || len(object) < 4 || len(target) < 4 {
++		return ""
++	}
++	addr := binary.LittleEndian.Uint32(target) - binary.LittleEndian.Uint32(object) - fx.Displacement
++	if fx.Relative {
++		addr += at + 4
++	}
++	return fmt.Sprintf(" (the target refers to 0x%08x there)", addr)
++}
++
+ // skippedFixup describes a fixup of the function's code that the gate leaves masked.
+ func skippedFixup(obj *object.Object, fx object.Fixup, base uint32, known bool) string {
+ 	at := base + fx.Offset
+@@ -186,6 +200,9 @@ func compareFunction(obj *object.Object, f object.Function, fn Function, img ima
+ 			if outcome == selfSkip {
+ 				if firstMask == "" {
+ 					firstMask = skippedFixup(obj, fx, fn.Address, known)
++					if off := int(fx.Offset); !known && off+4 <= len(f.Bytes) && off+4 <= len(target) {
++						firstMask += impliedAddress(fx, f.Bytes[off:], target[off:], fn.Address+fx.Offset)
++					}
+ 				}
+ 				continue
+ 			}
+diff --git a/internal/adapters/x86/gate/implied_test.go b/internal/adapters/x86/gate/implied_test.go
+new file mode 100644
+index 0000000..c6d236c
+--- /dev/null
++++ b/internal/adapters/x86/gate/implied_test.go
+@@ -0,0 +1,29 @@
++package gate
++
++import (
++	"testing"
++
++	"reddington/internal/adapters/x86/object"
++)
++
++func TestImpliedAddress(t *testing.T) {
++	const at = 0x00401000
++	cases := []struct {
++		name           string
++		fx             object.Fixup
++		object, target []byte
++		want           string
++	}{
++		{"absolute", object.Fixup{Symbol: "_g", Width: 4}, []byte{4, 0, 0, 0}, []byte{0x14, 0x20, 0x40, 0},
++			" (the target refers to 0x00402010 there)"},
++		{"relative", object.Fixup{Symbol: "_f", Width: 4, Relative: true}, []byte{0, 0, 0, 0}, []byte{0xfc, 0x0f, 0, 0},
++			" (the target refers to 0x00402000 there)"},
++		{"no symbol", object.Fixup{Width: 4}, []byte{0, 0, 0, 0}, []byte{0, 0, 0, 0}, ""},
++		{"short", object.Fixup{Symbol: "_g", Width: 4}, []byte{0, 0}, []byte{0, 0, 0, 0}, ""},
++	}
++	for _, c := range cases {
++		if got := impliedAddress(c.fx, c.object, c.target, at); got != c.want {
++			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
++		}
++	}
++}
+-- 
+2.43.0
+
