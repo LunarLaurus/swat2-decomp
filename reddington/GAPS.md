@@ -120,3 +120,6 @@ imported C++ names now give their declarations. On the exception-frame functions
 0017: `adopt` refused sources for want of a type the project already knows, and wrote engine calls no compiler takes.
 It now reads the project headers, declares the class names it meets and declares engine calls from the import names.
 Over the decompiled program: sources written went from 918 to 1106, open functions found from 419 to 505.
+
+0018: `pick` wrote a first attempt only when a tenth of its bytes were right. Hard functions then start from nothing
+every time. `--pick-least` sets the floor; the maintainer asked for 5 here.

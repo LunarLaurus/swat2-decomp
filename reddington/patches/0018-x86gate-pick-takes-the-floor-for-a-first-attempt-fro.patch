@@ -1,0 +1,98 @@
+From 844ccd08789c1acd6e854df01daabac773c6c0e1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 07:42:40 +0000
+Subject: [PATCH] x86gate: pick takes the floor for a first attempt from
+ --pick-least
+
+A tenth of the compiled bytes is the default. A project that wants any
+start at all for its hard functions can lower it.
+---
+ cmd/reddington-x86gate/pick.go       | 9 +++++----
+ docs/X86-GATE.md                     | 2 ++
+ docs/settings.md                     | 1 +
+ internal/settings/catalog_x86gate.go | 3 +++
+ 4 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/cmd/reddington-x86gate/pick.go b/cmd/reddington-x86gate/pick.go
+index 464ce8e..2aa0311 100644
+--- a/cmd/reddington-x86gate/pick.go
++++ b/cmd/reddington-x86gate/pick.go
+@@ -42,8 +42,8 @@ func (a *candidate) nearer(b *candidate) bool {
+ 	return !a.same && a.distance.Packed() < b.distance.Packed()
+ }
+ 
+-// worth reports whether a first attempt is worth keeping: a match, or at least a tenth of its compiled bytes right.
+-func (a *candidate) worth() bool {
++// worth reports whether a first attempt is worth keeping: a match, or at least least percent of its compiled bytes right.
++func (a *candidate) worth(least int) bool {
+ 	if a.same {
+ 		return true
+ 	}
+@@ -51,7 +51,7 @@ func (a *candidate) worth() bool {
+ 	if m := compiledAt.FindStringSubmatch(a.line); m != nil {
+ 		compiled, _ = strconv.Atoi(m[1])
+ 	}
+-	return 10*(min(compiled, a.size)-a.distance.Bytes) >= compiled
++	return 100*(min(compiled, a.size)-a.distance.Bytes) >= least*compiled
+ }
+ 
+ // kept is what a source that is already there says of itself; ok is false when it must not be replaced.
+@@ -93,6 +93,7 @@ func runPick(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
+ 	c := addCommon(fs)
+ 	jobs := c.set.Int(settings.X86Jobs)
+ 	from := c.set.List(settings.X86PickFrom)
++	least := c.set.Int(settings.X86PickLeast)
+ 	out := c.set.String(settings.X86Out)
+ 	fail := func(err error) int { return usageError(stderr, "pick: "+err.Error()) }
+ 	if err := c.set.Parse(args); err != nil {
+@@ -183,7 +184,7 @@ func runPick(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
+ 			if was, ok = kept(string(old)); !ok || !a.nearer(was) {
+ 				continue
+ 			}
+-		} else if !a.worth() {
++		} else if !a.worth(*least) {
+ 			continue
+ 		}
+ 		data, err := os.ReadFile(a.path)
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index a8f59af..f235cc3 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -780,6 +780,8 @@ The assembler cannot write 16-bit absolute addresses, so functions that use them
+ 
+ ## pick
+ 
++`pick` writes a first attempt only when at least `--pick-least` percent (default 10) of its compiled bytes are right.
++
+ `pick` gates every source in the `--pick-from` folders (repeatable; inside the current folder) in one run and writes the
+ nearest one of each function to `--out/sw_<address>.cpp`. It never replaces a `MATCH`, replaces an `OPEN` source only
+ with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right. Run it from a small
+diff --git a/docs/settings.md b/docs/settings.md
+index b174341..9c968eb 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -353,6 +353,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.ordinal_names | --ordinal-names | flag only: it selects what the gate resolves against | empty | list | a .def or XML export list that names a program's imports by ordinal; repeat for several |
+ | x86gate.out | --out | flag only: a per-run output path | empty | string | where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md) |
+ | x86gate.pick_from | --pick-from | flag only: a per-run argument | empty | list | pick: a folder of candidate sources; repeat for several |
++| x86gate.pick_least | --pick-least | REDDINGTON_X86GATE_PICK_LEAST | 10 | integer | pick: the percent of a first attempt's compiled bytes that must be right for it to be written |
+ | x86gate.record | --record | flag only: a per-run argument | .reddington/scaffold.toml | string | open: the scaffold record to read prefix and code_end from, when the flags are not given |
+ | x86gate.refresh | --refresh | flag only: a per-run argument | empty | string | a scaffolded project: write the template's own files again from its record |
+ | x86gate.report | --report | flag only: a per-run output path | empty | string | also write the report to this file |
+diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
+index ba1a86c..41ccf7c 100644
+--- a/internal/settings/catalog_x86gate.go
++++ b/internal/settings/catalog_x86gate.go
+@@ -151,6 +151,9 @@ var (
+ 	// X86PickFrom are the folders pick takes candidate sources from.
+ 	X86PickFrom = define(Spec{Key: "x86gate.pick_from", Command: "reddington-x86gate", Flag: "pick-from", Kind: KindList,
+ 		FlagOnly: "a per-run argument", Help: "pick: a folder of candidate sources; repeat for several"})
++	// X86PickLeast is how much of a first attempt must be right for pick to write it.
++	X86PickLeast = define(Spec{Key: "x86gate.pick_least", Command: "reddington-x86gate", Flag: "pick-least", Env: "REDDINGTON_X86GATE_PICK_LEAST",
++		Kind: KindInt, Default: "10", Help: "pick: the percent of a first attempt's compiled bytes that must be right for it to be written"})
+ 	// X86Check writes nothing and reports whether files are current.
+ 	X86Check = define(Spec{Key: "x86gate.check", Command: "reddington-x86gate", Flag: "check", Kind: KindBool, FlagOnly: "a per-run mode",
+ 		Help: "write nothing; exit 1 when the files are not current"})
+-- 
+2.43.0
+
