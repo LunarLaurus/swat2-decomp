@@ -1,7 +1,7 @@
-From 9cff24c414d866059125ad89d08ecbd509e0e7b3 Mon Sep 17 00:00:00 2001
+From 5b928fd455f1d19e82e4e964cbe5142adb0cc978 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:03:05 +0000
-Subject: [PATCH 5/7] feat: a goto behind a switch or a loop is a break
+Subject: [PATCH 05/13] feat: a goto behind a switch or a loop is a break
 
 A first draft leaves a switch's default as a goto to the statement behind
 it. Structure now writes it as break, and search can do the same.
@@ -15,7 +15,7 @@ it. Structure now writes it as break, and search can do the same.
  create mode 100644 internal/permute/gotobreak_test.go
 
 diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
-index 13d76f4..fc986f1 100644
+index 2018085..6b2ef4a 100644
 --- a/docs/GENERATORS.md
 +++ b/docs/GENERATORS.md
 @@ -84,6 +84,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
@@ -52,7 +52,7 @@ index 0000000..79320a6
 +	}
 +}
 diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
-index 85d8bc3..31e5a88 100644
+index c103aed..6e581fb 100644
 --- a/internal/permute/rewrites_test.go
 +++ b/internal/permute/rewrites_test.go
 @@ -38,6 +38,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
@@ -135,7 +135,7 @@ index 851360c..12c47ed 100644
  	best := f.Clone()
  	tidy(best)
 diff --git a/internal/permute/table.go b/internal/permute/table.go
-index 84c5d75..792a598 100644
+index 8841c6f..e9aacba 100644
 --- a/internal/permute/table.go
 +++ b/internal/permute/table.go
 @@ -51,6 +51,7 @@ var table = []rewrite{

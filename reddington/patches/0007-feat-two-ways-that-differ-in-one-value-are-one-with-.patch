@@ -1,7 +1,7 @@
-From 5b108e90d23e5b42f6f644eaa12ef561349704f2 Mon Sep 17 00:00:00 2001
+From b588b05063e075704370cbe37f92a4d753d3c4ec Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 22:20:08 +0000
-Subject: [PATCH 7/7] feat: two ways that differ in one value are one, with a
+Subject: [PATCH 07/13] feat: two ways that differ in one value are one, with a
  ternary
 
 The compiler gives both ways of a conditional expression their own copy of
@@ -18,7 +18,7 @@ one value. arms-to-ternary writes them once.
  create mode 100644 internal/permute/ternary_test.go
 
 diff --git a/docs/GENERATORS.md b/docs/GENERATORS.md
-index fc986f1..4fddf6c 100644
+index 6b2ef4a..e32f463 100644
 --- a/docs/GENERATORS.md
 +++ b/docs/GENERATORS.md
 @@ -85,6 +85,7 @@ the project's `verify_command` allows masked bytes (`--max-masked` above 0).
@@ -30,7 +30,7 @@ index fc986f1..4fddf6c 100644
  | `split-condition` | the other way round |
  | `flip-if` | an `if` with its arms exchanged |
 diff --git a/internal/permute/rewrites_test.go b/internal/permute/rewrites_test.go
-index 31e5a88..05e6d35 100644
+index 6e581fb..759aa4d 100644
 --- a/internal/permute/rewrites_test.go
 +++ b/internal/permute/rewrites_test.go
 @@ -39,6 +39,7 @@ func TestEachRewriteDoesWhatItsNameSays(t *testing.T) {
@@ -42,7 +42,7 @@ index 31e5a88..05e6d35 100644
  		"split-condition":   {"if (a && p) { return 1; } return 0;", "if (a) { if (p) { return 1; } } return 0;"},
  		"flip-if":           {"if (a) { return 1; } return 0;", "if (!a) { return 0; } return 1;"},
 diff --git a/internal/permute/table.go b/internal/permute/table.go
-index 792a598..f2e3efd 100644
+index e9aacba..509bc8a 100644
 --- a/internal/permute/table.go
 +++ b/internal/permute/table.go
 @@ -52,6 +52,7 @@ var table = []rewrite{

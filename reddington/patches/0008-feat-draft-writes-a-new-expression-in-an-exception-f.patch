@@ -1,8 +1,8 @@
-From 38ef9eb5d22ba46e92e01dbbb9af039cd60d840f Mon Sep 17 00:00:00 2001
+From 462ba6def4a7ea5e3093bc8cd66855c42d88226d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 23:13:00 +0000
-Subject: [PATCH] feat: draft writes a new expression in an exception frame
- back
+Subject: [PATCH 08/13] feat: draft writes a new expression in an exception
+ frame back
 
 Operator new, the test, the constructor call and the unwind funclet that
 deletes the memory are one "new" in the source. draft writes it, declares
@@ -274,7 +274,7 @@ index 0000000..1edc9ed
 +	}
 +}
 diff --git a/internal/adapters/x86/draft/text.go b/internal/adapters/x86/draft/text.go
-index 452c368..1226779 100644
+index 71b1ede..4a39de9 100644
 --- a/internal/adapters/x86/draft/text.go
 +++ b/internal/adapters/x86/draft/text.go
 @@ -1070,9 +1070,15 @@ func (p *Program) Draft(entry uint32) ([]*csrc.File, error) {
@@ -334,11 +334,11 @@ index b2b0662..aebc398 100644
  		e.sub(b, e.Kids[0], precPostfix)
  		b.WriteString(e.Text)
 diff --git a/internal/csrc/csrc_test.go b/internal/csrc/csrc_test.go
-index f6052d0..4a63a59 100644
+index bbeadb6..2377e32 100644
 --- a/internal/csrc/csrc_test.go
 +++ b/internal/csrc/csrc_test.go
-@@ -219,3 +219,14 @@ func TestConvertTakesTheDeclarationWithAsManyParameters(t *testing.T) {
- 		}
+@@ -241,3 +241,14 @@ func TestATypedefOfAFunctionPointerIsAType(t *testing.T) {
+ 		t.Errorf("%s", got)
  	}
  }
 +
@@ -353,10 +353,10 @@ index f6052d0..4a63a59 100644
 +	}
 +}
 diff --git a/internal/csrc/parse.go b/internal/csrc/parse.go
-index 87e5714..b0f2750 100644
+index 8f6c5a8..f8fb7e2 100644
 --- a/internal/csrc/parse.go
 +++ b/internal/csrc/parse.go
-@@ -708,6 +708,21 @@ func (p *parser) unary() *Expr {
+@@ -715,6 +715,21 @@ func (p *parser) unary() *Expr {
  			}
  		}
  	}

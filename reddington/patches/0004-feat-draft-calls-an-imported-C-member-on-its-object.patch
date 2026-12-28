@@ -1,0 +1,29 @@
+From fe9ebd54868b5a777717aa91b5e62a1edb2d8739 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 18:36:44 +0000
+Subject: [PATCH 04/13] feat: draft calls an imported C++ member on its object
+
+A call through the import table to a public non-virtual thiscall member
+was read as a free function, so the draft lost the object in ecx. The
+decorated name says the class, the parameters and the return type: draft
+now declares the class as imported and calls the member on the object.
+---
+ internal/adapters/x86/draft/step.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index 12bb445..9f38f87 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -1088,7 +1088,7 @@ func (l *lifter) indirect(x *inst) {
+ func (l *lifter) callMember(x *inst, key string, c *callee) {
+ 	object := l.st.regs[ecx].v
+ 	n := len(c.member.params)
+-	if object == nil || n > l.waiting() {
++	if object == nil || object.kind == saved || n > l.waiting() {
+ 		refuse("a member of an imported class without its object or arguments")
+ 	}
+ 	args := append([]*value{l.use(object)}, l.pushed(n)...)
+-- 
+2.43.0
+

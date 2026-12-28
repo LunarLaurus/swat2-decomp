@@ -73,7 +73,7 @@ gate are marked. Every score in this repository comes from the kit's gate.
 
 ## Base of the patches
 
-The patches apply in order with `git am` on tag v0.95.0 (`go test ./internal/... ./cmd/...` passes). Upstream 0.95.0
+The patches apply in order with `git am` on tag v0.98.0 (`go test ./internal/... ./cmd/...` passes). Upstream 0.95.0
 already leaves `fs:[0]` out of a draft; patch 0006 adds the stores of the state and the stack bookkeeping around it.
 
 ## draft writes a new expression's calls one by one, so no exception frame comes out
@@ -101,3 +101,10 @@ results are what is committed.
 
 `search` refused drafts such as `((CWnd *)(x))->Method()`: the parser only knew a type the file itself declares or uses
 in a declaration. Patch 0012 takes a name that a pointer is cast to as a type.
+
+## A decompiler's plain C does not compile (patch 0013)
+
+Upstream's `adopt` takes another project's decompiled C together with a header of its types. A decompiler's raw output
+over this program has neither. Patch 0013 adds `decompiled`: it turns that output into candidate sources, takes callee
+signatures from the matched sources and adds the casts the compiler's errors ask for. Its output is a candidate only,
+and stays out of this repository. Since v0.98.0 `pick` takes its folders with `--pick-from`.

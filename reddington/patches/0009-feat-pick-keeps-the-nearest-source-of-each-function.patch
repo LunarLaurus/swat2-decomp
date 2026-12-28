@@ -1,7 +1,7 @@
-From 363a7601659a47f8bb4da037782d7a15b43ff228 Mon Sep 17 00:00:00 2001
+From 216567eea97eec94da557bdefe383250c148354b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 23:22:54 +0000
-Subject: [PATCH] feat: pick keeps the nearest source of each function
+Subject: [PATCH 09/13] feat: pick keeps the nearest source of each function
 
 Drafts, search results and hand work give many sources for one function.
 pick gates them all in one run and writes the nearest of each, never
@@ -19,11 +19,11 @@ replacing a match or an attempt that is as near.
  create mode 100644 cmd/reddington-x86gate/pick_test.go
 
 diff --git a/cmd/reddington-x86gate/main.go b/cmd/reddington-x86gate/main.go
-index 264073a..d040af1 100644
+index 7ba73cc..4dc4bc0 100644
 --- a/cmd/reddington-x86gate/main.go
 +++ b/cmd/reddington-x86gate/main.go
-@@ -62,6 +62,8 @@ func run(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
- 			return runDraft(args[1:], stdout, stderr)
+@@ -68,6 +68,8 @@ func run(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
+ 			return runAdopt(args[1:], stdout, stderr)
  		case "port":
  			return runPort(args[1:], stdout, stderr, runner)
 +		case "pick":
@@ -33,7 +33,7 @@ index 264073a..d040af1 100644
  		case "open":
 diff --git a/cmd/reddington-x86gate/pick.go b/cmd/reddington-x86gate/pick.go
 new file mode 100644
-index 0000000..02bb1ad
+index 0000000..464ce8e
 --- /dev/null
 +++ b/cmd/reddington-x86gate/pick.go
 @@ -0,0 +1,210 @@
@@ -131,14 +131,14 @@ index 0000000..02bb1ad
 +	fs.SetOutput(io.Discard)
 +	c := addCommon(fs)
 +	jobs := c.set.Int(settings.X86Jobs)
-+	from := c.set.List(settings.X86From)
++	from := c.set.List(settings.X86PickFrom)
 +	out := c.set.String(settings.X86Out)
 +	fail := func(err error) int { return usageError(stderr, "pick: "+err.Error()) }
 +	if err := c.set.Parse(args); err != nil {
 +		return fail(err)
 +	}
 +	if len(*from) == 0 || *out == "" || *c.target == "" || *c.compilerDir == "" {
-+		return fail(fmt.Errorf("needs --target, --compiler-dir, --from and --out"))
++		return fail(fmt.Errorf("needs --target, --compiler-dir, --pick-from and --out"))
 +	}
 +	var all []*candidate
 +	var list strings.Builder
@@ -283,54 +283,54 @@ index 0000000..6a467cb
 +	}
 +}
 diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
-index 03031c5..733d0b8 100644
+index e203c81..d86e821 100644
 --- a/docs/X86-GATE.md
 +++ b/docs/X86-GATE.md
-@@ -668,3 +668,10 @@ cd OUT && reddington-x86gate regress --target PROGRAM.EXE --functions functions.
+@@ -774,3 +774,10 @@ cd OUT && reddington-x86gate regress --target PROGRAM.EXE --functions functions.
  a call, or the other encoding of a register instruction than the matched functions use) and writes a source for each.
  `OUT/asm.csv` gives the reasons, and why a source could not be written. Count these matches apart from C matches.
  The assembler cannot write 16-bit absolute addresses, so functions that use them are reported and left alone.
 +
 +## pick
 +
-+`pick` gates every source in the `--from` folders (repeatable; inside the current folder) in one run and writes the
++`pick` gates every source in the `--pick-from` folders (repeatable; inside the current folder) in one run and writes the
 +nearest one of each function to `--out/sw_<address>.cpp`. It never replaces a `MATCH`, replaces an `OPEN` source only
 +with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right. Run it from a small
 +folder that holds the candidates: the gate reads the whole tree under the current folder for every source.
 diff --git a/docs/settings.md b/docs/settings.md
-index 965106f..7dd9b5f 100644
+index fdae03c..bcc7ebc 100644
 --- a/docs/settings.md
 +++ b/docs/settings.md
-@@ -319,6 +319,7 @@ changed on the way, but anyone on the network can read them. project.repo always
- | x86gate.flags | --flags | flag only: a switch set holds characters (a colon in /Zc:x) that a variable list would split | empty | list | a switch set to try; repeat for several (default: the three the list uses most) |
- | x86gate.flags_file | --flags-file | flag only: it selects the switch set the gate compares | .reddington/flags | string | switch override file, used when it exists |
- | x86gate.flags_from_header | --flags-from-header | flag only: it selects what the gate compares | empty | boolean | take the switch set from the source header (flags=) instead of the function list |
-+| x86gate.from | --from | flag only: a per-run argument | empty | list | pick: a folder of candidate sources; repeat for several |
- | x86gate.from_zero | --from-zero | flag only: a per-run mode | empty | boolean | start from an image whose function ranges are zero-filled |
- | x86gate.function | --function | flag only: a per-run argument | empty | string | name of the entry in the function list |
- | x86gate.function_list | --functions | REDDINGTON_X86GATE_FUNCTION_LIST | empty | string | the function list of matched functions, .reddington/functions.toml |
+@@ -351,6 +351,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.moved_blocks | --moved-blocks | flag only: a gate strictness: the environment must not loosen a verdict | empty | boolean | compare a function that is not SAME again, following blocks a tool moved after linking; an equal one is SAME-MOVED, never SAME, and exits 4 |
+ | x86gate.obj_format | --obj-format | flag only: it selects what the gate compares | empty | string | omf (Borland, the default) or coff (MSVC); a --compiler profile implies it |
+ | x86gate.out | --out | flag only: a per-run output path | empty | string | where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md) |
++| x86gate.pick_from | --pick-from | flag only: a per-run argument | empty | list | pick: a folder of candidate sources; repeat for several |
+ | x86gate.record | --record | flag only: a per-run argument | .reddington/scaffold.toml | string | open: the scaffold record to read prefix and code_end from, when the flags are not given |
+ | x86gate.refresh | --refresh | flag only: a per-run argument | empty | string | a scaffolded project: write the template's own files again from its record |
+ | x86gate.report | --report | flag only: a per-run output path | empty | string | also write the report to this file |
 diff --git a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
-index d93c09e..7d0c84d 100644
+index 376960b..5090dbd 100644
 --- a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
 +++ b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
-@@ -32,6 +32,7 @@ section the first time you use a command in a session.
- | get a first source for any other function | `draft` |
+@@ -34,6 +34,7 @@ section the first time you use a command in a session.
  | find handwritten functions and write their assembler sources | `asm` |
  | turn a draft that is close into a match (the permuter) | `search` |
+ | gather the near misses of all searches, find the missing rewrite | `nearmiss`, then `search --shake` or `--depth` |
 +| keep the nearest of many sources written for each function | `pick` |
  | reuse the matches of another release or program | `port` |
+ | use another project's decompiled C, even if it does not build | `adopt`, then `port` and `search` |
  | prove a whole list | `regress` |
- | prove the image, with the compiled bytes in it | `stitch` |
 diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
-index 76c83d7..0fe324b 100644
+index fa963b2..2112b93 100644
 --- a/internal/settings/catalog_x86gate.go
 +++ b/internal/settings/catalog_x86gate.go
-@@ -121,6 +121,9 @@ var (
+@@ -145,6 +145,9 @@ var (
  	// X86Out is the output path or folder of a subcommand.
  	X86Out = define(Spec{Key: "x86gate.out", Command: "reddington-x86gate", Flag: "out", FlagOnly: "a per-run output path",
  		Help: "where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md)"})
-+	// X86From are the folders pick takes candidate sources from.
-+	X86From = define(Spec{Key: "x86gate.from", Command: "reddington-x86gate", Flag: "from", Kind: KindList,
++	// X86PickFrom are the folders pick takes candidate sources from.
++	X86PickFrom = define(Spec{Key: "x86gate.pick_from", Command: "reddington-x86gate", Flag: "pick-from", Kind: KindList,
 +		FlagOnly: "a per-run argument", Help: "pick: a folder of candidate sources; repeat for several"})
  	// X86Check writes nothing and reports whether files are current.
  	X86Check = define(Spec{Key: "x86gate.check", Command: "reddington-x86gate", Flag: "check", Kind: KindBool, FlagOnly: "a per-run mode",

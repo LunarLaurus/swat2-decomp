@@ -1,0 +1,728 @@
+From fa67a61ffb1c00660c52d34a5a9878192a06a1c9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 02:10:36 +0000
+Subject: [PATCH 13/13] x86gate: decompiled, candidates from a decompiler's C
+
+---
+ cmd/reddington-x86gate/decompiled.go          | 211 ++++++++++
+ cmd/reddington-x86gate/main.go                |   2 +
+ docs/X86-GATE.md                              |   9 +
+ .../adapters/x86/decompiled/decompiled.go     | 392 ++++++++++++++++++
+ .../x86/decompiled/decompiled_test.go         |  45 ++
+ .../common/.claude/skills/reddington/SKILL.md |   1 +
+ 6 files changed, 660 insertions(+)
+ create mode 100644 cmd/reddington-x86gate/decompiled.go
+ create mode 100644 internal/adapters/x86/decompiled/decompiled.go
+ create mode 100644 internal/adapters/x86/decompiled/decompiled_test.go
+
+diff --git a/cmd/reddington-x86gate/decompiled.go b/cmd/reddington-x86gate/decompiled.go
+new file mode 100644
+index 0000000..af36836
+--- /dev/null
++++ b/cmd/reddington-x86gate/decompiled.go
+@@ -0,0 +1,211 @@
++package main
++
++import (
++	"bytes"
++	"context"
++	"errors"
++	"flag"
++	"fmt"
++	"io"
++	"os"
++	"path/filepath"
++	"regexp"
++	"strconv"
++	"strings"
++
++	"reddington/internal/adapters/x86/census"
++	"reddington/internal/adapters/x86/decompiled"
++	"reddington/internal/adapters/x86/gate"
++	"reddington/internal/settings"
++)
++
++var (
++	decompiledFile = regexp.MustCompile(`^([0-9a-fA-F]{8})\.c$`)
++	className      = regexp.MustCompile(`^\?[^@]+@(C\w+)@@`)
++)
++
++// adopting is one candidate on its way to compiling.
++type adopting struct {
++	address uint32
++	size    int
++	path    string
++	source  string
++	done    bool
++}
++
++// runDecompiled turns a decompiler's output into candidate sources: <out>/typed with the callees' signatures learned from the
++// matched sources, <out>/plain without them. It repairs what the compiler refuses. pick gates the two against each other.
++func runDecompiled(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
++	fs := flag.NewFlagSet("reddington-x86gate decompiled", flag.ContinueOnError)
++	fs.SetOutput(io.Discard)
++	c := addCommon(fs)
++	jobs := c.set.Int(settings.X86Jobs)
++	from := c.set.List(settings.X86From)
++	out := c.set.String(settings.X86Out)
++	table := c.set.String(settings.X86Table)
++	switches := c.set.List(settings.X86SwitchSets)
++	fail := func(err error) int { return usageError(stderr, "decompiled: "+err.Error()) }
++	if err := c.set.Parse(args); err != nil {
++		return fail(err)
++	}
++	if len(*from) == 0 || *out == "" || *table == "" || *c.functions == "" || *c.target == "" || *c.compilerDir == "" {
++		return fail(fmt.Errorf("needs --target, --compiler-dir, --table, --functions, --from and --out"))
++	}
++	flags := "/O2"
++	if len(*switches) > 0 {
++		flags = (*switches)[0]
++	}
++	raw, err := os.ReadFile(*table)
++	if err != nil {
++		return fail(err)
++	}
++	rows, err := census.ReadTable(bytes.NewReader(raw))
++	if err != nil {
++		return fail(err)
++	}
++	sizes := map[uint32]int{}
++	for _, r := range rows {
++		sizes[r.Address] = r.Size
++	}
++	names, err := gate.LoadOrdinalNames(*c.ordinalNames)
++	if err != nil {
++		return fail(err)
++	}
++	learned := &decompiled.Learned{Classes: map[string]bool{}}
++	for _, lib := range names {
++		for _, n := range lib {
++			if m := className.FindStringSubmatch(n); m != nil {
++				learned.Classes[m[1]] = true
++			}
++		}
++	}
++	matched, err := gate.LoadFunctions(*c.functions, "")
++	if err != nil {
++		return fail(err)
++	}
++	root := filepath.Dir(filepath.Dir(*c.functions))
++	have := map[uint32]bool{}
++	for _, f := range matched {
++		have[f.Address] = true
++		if data, err := os.ReadFile(filepath.Join(root, f.Source)); err == nil { //nolint:gosec // G304: the project's own source
++			learned.Learn(string(data))
++		}
++	}
++	var all []*adopting
++	skipped := map[string]int{}
++	for _, dir := range *from {
++		entries, err := os.ReadDir(dir)
++		if err != nil {
++			return fail(err)
++		}
++		for _, e := range entries {
++			m := decompiledFile.FindStringSubmatch(e.Name())
++			if m == nil {
++				continue
++			}
++			a, _ := strconv.ParseUint(m[1], 16, 32)
++			address := uint32(a)
++			if have[address] || sizes[address] == 0 {
++				continue
++			}
++			text, err := os.ReadFile(filepath.Join(dir, e.Name())) //nolint:gosec // G304: a folder the user names
++			if err != nil {
++				return fail(err)
++			}
++			before := ""
++			for _, kind := range []string{"typed", "plain"} {
++				src, err := learned.Convert(string(text), address, sizes[address], flags, kind == "typed")
++				if err != nil {
++					skipped[err.Error()]++
++					break
++				}
++				if src == before {
++					continue // nothing was learned for this function
++				}
++				before = src
++				all = append(all, &adopting{address: address, size: sizes[address], source: src,
++					path: filepath.Join(*out, kind, fmt.Sprintf("sw_%08x.cpp", address))})
++			}
++		}
++	}
++	for _, kind := range []string{"typed", "plain"} {
++		if err := os.MkdirAll(filepath.Join(*out, kind), 0o750); err != nil {
++			return fail(err)
++		}
++	}
++	for _, a := range all {
++		if err := os.WriteFile(a.path, []byte(a.source), 0o600); err != nil {
++			return fail(err)
++		}
++	}
++	compiled := 0
++	for round := 0; round < 6; round++ {
++		var list strings.Builder
++		var open []*adopting
++		for _, a := range all {
++			if a.done {
++				continue
++			}
++			head, _, _ := strings.Cut(a.source, "\n")
++			h := pickHeader.FindStringSubmatch(head)
++			_, _ = fmt.Fprintf(&list, "[[function]]\nname = \"a%d\"\nsymbol = \"fn_%08x\"\nsource = %q\naddress = \"0x%08x\"\nsize = %d\nflags = %q\n",
++				len(open), a.address, filepath.ToSlash(a.path), a.address, a.size, h[3])
++			open = append(open, a)
++		}
++		if len(open) == 0 {
++			break
++		}
++		cfg, functions, err := loadList(c, list.String(), stderr)
++		if err != nil {
++			return fail(err)
++		}
++		repaired := 0
++		for i, r := range gate.RunAll(context.Background(), cfg, functions, *jobs, runner) {
++			a := open[i]
++			var failed *gate.CompileError
++			if !errors.As(r.Err, &failed) {
++				a.done = true
++				compiled++
++				continue
++			}
++			src, ok := decompiled.Repair(a.source, failed.Output)
++			if !ok {
++				continue
++			}
++			a.source = src
++			repaired++
++			if err := os.WriteFile(a.path, []byte(src), 0o600); err != nil {
++				return fail(err)
++			}
++		}
++		if repaired == 0 {
++			break
++		}
++	}
++	for _, a := range all {
++		if !a.done {
++			if err := os.Remove(a.path); err != nil && !errors.Is(err, os.ErrNotExist) {
++				return fail(err)
++			}
++		}
++	}
++	_, _ = fmt.Fprintf(stdout, "%d candidates, %d compile; %d prototypes learned; skipped: %v\n", len(all), compiled, len(learned.Protos), skipped)
++	return 0
++}
++
++// loadList runs the shared load on a function list held in memory.
++func loadList(c *common, list string, stderr io.Writer) (gate.Config, []gate.Function, error) {
++	tmp, err := os.CreateTemp("", "list-*.toml")
++	if err != nil {
++		return gate.Config{}, nil, err
++	}
++	defer func() { _ = os.Remove(tmp.Name()) }()
++	if _, err := tmp.WriteString(list); err != nil {
++		return gate.Config{}, nil, err
++	}
++	if err := tmp.Close(); err != nil {
++		return gate.Config{}, nil, err
++	}
++	*c.functions = tmp.Name()
++	return c.load(stderr)
++}
+diff --git a/cmd/reddington-x86gate/main.go b/cmd/reddington-x86gate/main.go
+index 3bbea3e..f5724d8 100644
+--- a/cmd/reddington-x86gate/main.go
++++ b/cmd/reddington-x86gate/main.go
+@@ -60,6 +60,8 @@ func run(args []string, stdout, stderr io.Writer, runner gate.Runner) int {
+ 			return runRounds(args[1:], stdout, stderr, runner)
+ 		case "asm":
+ 			return runAsm(args[1:], stdout, stderr)
++		case "decompiled":
++			return runDecompiled(args[1:], stdout, stderr, runner)
+ 		case "draft":
+ 			return runDraft(args[1:], stdout, stderr)
+ 		case "nearmiss":
+diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
+index 2073d5d..a8f59af 100644
+--- a/docs/X86-GATE.md
++++ b/docs/X86-GATE.md
+@@ -784,3 +784,12 @@ The assembler cannot write 16-bit absolute addresses, so functions that use them
+ nearest one of each function to `--out/sw_<address>.cpp`. It never replaces a `MATCH`, replaces an `OPEN` source only
+ with a nearer one, and keeps a first attempt only when a tenth of its compiled bytes are right. Run it from a small
+ folder that holds the candidates: the gate reads the whole tree under the current folder for every source.
++
++## `decompiled`: candidates from a decompiler
++
++`decompiled --from DIR --table tables/functions.csv --functions .reddington/functions.toml --out OUT` turns a decompiler's C
++(one file a function, `00401000.c`, calling `FUN_XXXXXXXX`) into candidate sources. A call of an imported class becomes a
++member call (the classes come from `--ordinal-names`), a call through a table of pointers becomes a virtual call, and a
++callee declared in a matched source keeps that signature. It compiles them and adds the casts the compiler's errors ask
++for. `OUT/typed` uses the learned signatures, `OUT/plain` none; `pick --from OUT/typed --from OUT/plain` keeps the nearer.
++It never says a source matches: only the gate does. Run it, like `pick`, from a small folder that holds `OUT`.
+diff --git a/internal/adapters/x86/decompiled/decompiled.go b/internal/adapters/x86/decompiled/decompiled.go
+new file mode 100644
+index 0000000..2e8c2a1
+--- /dev/null
++++ b/internal/adapters/x86/decompiled/decompiled.go
+@@ -0,0 +1,392 @@
++// Package decompiled turns a decompiler's C (one file a function, named by its address, functions called FUN_XXXXXXXX) into
++// candidate sources the gate can compile. It rewrites what such output cannot say: calls to imported classes become member
++// calls, calls through a table of pointers become virtual calls, and the signatures of callees are taken from the
++// project's matched sources. A candidate is only a start: the gate decides.
++package decompiled
++
++import (
++	"fmt"
++	"regexp"
++	"sort"
++	"strconv"
++	"strings"
++)
++
++// Proto is what is known of a function: how it is declared.
++type Proto struct {
++	Ret, Conv, Params string
++}
++
++// Learned is what the project's own sources say: prototypes by address, and the classes that may be called on.
++type Learned struct {
++	Protos  map[uint32]Proto
++	Classes map[string]bool // imported classes, from the ordinal names
++}
++
++// plain are the types a learned prototype may use: a candidate declares nothing else.
++var plain = map[string]bool{"void": true, "int": true, "char": true, "short": true, "long": true, "unsigned": true,
++	"signed": true, "float": true, "double": true, "bool": true, "const": true, "__int64": true}
++
++var protoRe = regexp.MustCompile(`(?m)^[ \t]*(?:extern\s+(?:"C"\s+)?)?([\w \t\*]+?)[ \t\*]+((?:__cdecl|__stdcall|__fastcall)[ \t]+)?fn_([0-9a-f]{8})\s*\(([^;{}()]*)\)\s*(?:;|\n?\{)`)
++
++// Learn adds the prototypes of free functions that source declares or defines in plain types.
++func (l *Learned) Learn(source string) {
++	if l.Protos == nil {
++		l.Protos = map[uint32]Proto{}
++	}
++	for _, m := range protoRe.FindAllStringSubmatchIndex(source, -1) {
++		group := func(i int) string {
++			if m[2*i] < 0 {
++				return ""
++			}
++			return source[m[2*i]:m[2*i+1]]
++		}
++		ret := strings.TrimSpace(source[m[2]:m[3]])
++		if stars := strings.Count(source[m[3]:m[6]], "*"); stars > 0 {
++			ret += " " + strings.Repeat("*", stars)
++		}
++		params := strings.TrimSpace(group(4))
++		if !isPlain(ret) || !isPlain(params) {
++			continue
++		}
++		a, err := strconv.ParseUint(group(3), 16, 32)
++		if err != nil {
++			continue
++		}
++		l.Protos[uint32(a)] = Proto{Ret: ret, Conv: strings.TrimSpace(group(2)), Params: params}
++	}
++}
++
++var wordRe = regexp.MustCompile(`[A-Za-z_]\w*`)
++
++func isPlain(decl string) bool {
++	for _, part := range strings.Split(decl, ",") {
++		words := wordRe.FindAllString(part, -1)
++		for i, w := range words {
++			// the last word of a parameter may be its name
++			if !plain[w] && !(i == len(words)-1 && i > 0) {
++				return false
++			}
++		}
++	}
++	return true
++}
++
++var (
++	commentRe = regexp.MustCompile(`(?s)/\*.*?\*/`)
++	thisRe    = regexp.MustCompile(`\bthis\b`)
++	calledRe  = regexp.MustCompile(`\bFUN_([0-9a-f]{8})\b`)
++	dataRe    = regexp.MustCompile(`\b(?:_?DAT|PTR_DAT|PTR_LAB|PTR_FUN|PTR_PTR|PTR_s_\w*?|s_\w*?)_([0-9a-f]{8})\b`)
++	windowsRe = regexp.MustCompile(`\b(tag\w+|H[A-Z]{2,}\w*|DWORD|LP\w+|UINT|WPARAM|LPARAM|BOOL)\b`)
++	crtRe     = regexp.MustCompile(`\b(str\w+|mem\w+)\(`)
++	classRe   = regexp.MustCompile(`\bC[A-Z]\w+\b`)
++)
++
++const typedefs = "typedef char undefined; typedef char undefined1; typedef short undefined2; typedef int undefined4; " +
++	"typedef __int64 undefined8; typedef unsigned int uint; typedef unsigned short ushort; typedef unsigned char byte; " +
++	"typedef unsigned long ulong; typedef int code(...);\n"
++
++var mfcHeaders = []string{"afxwin.h", "afxext.h", "afxcoll.h", "afxcmn.h", "afxdlgs.h", "afxtempl.h", "afxmt.h"}
++
++// Convert writes the candidate of the function at address from the decompiler's text. typed uses the learned prototypes;
++// without it every callee takes any arguments.
++func (l *Learned) Convert(text string, address uint32, size int, flags string, typed bool) (string, error) {
++	text = strings.TrimSpace(commentRe.ReplaceAllString(text, ""))
++	if strings.Contains(text, "ExceptionList") {
++		return "", fmt.Errorf("an exception frame")
++	}
++	text = thisRe.ReplaceAllString(text, "self")
++	name := fmt.Sprintf("%08x", address)
++	head := regexp.MustCompile(`(?s)^([\w \*]+?)\s*(__thiscall|__fastcall|__stdcall|__cdecl)?\s*FUN_` + name + `\((.*?)\)\s*\n\s*\{(.*)\}\s*$`)
++	m := head.FindStringSubmatch(text)
++	if m == nil {
++		return "", fmt.Errorf("not one function of that name")
++	}
++	ret, conv, body := m[1], m[2], m[4]
++	var params []string
++	if p := strings.TrimSpace(m[3]); p != "" && p != "void" {
++		for _, s := range strings.Split(p, ",") {
++			params = append(params, strings.TrimSpace(s))
++		}
++	}
++	body, ok := l.memberCalls(body)
++	if !ok {
++		return "", fmt.Errorf("a constructor or destructor call")
++	}
++	body, virtuals, ok := virtualCalls(body)
++	if !ok {
++		return "", fmt.Errorf("a call through a pointer that could not be read")
++	}
++	var decls strings.Builder
++	decls.WriteString(virtuals)
++	seen := map[string]bool{}
++	for _, c := range calledRe.FindAllStringSubmatch(body, -1) {
++		if seen[c[1]] {
++			continue
++		}
++		seen[c[1]] = true
++		a, _ := strconv.ParseUint(c[1], 16, 32)
++		if p, known := l.Protos[uint32(a)]; typed && known {
++			fmt.Fprintf(&decls, "%s %s fn_%s(%s);\n", p.Ret, p.Conv, c[1], p.Params)
++		} else {
++			fmt.Fprintf(&decls, "int fn_%s(...);\n", c[1])
++		}
++	}
++	body = calledRe.ReplaceAllString(body, "fn_$1")
++	data := map[string]bool{}
++	body = dataRe.ReplaceAllStringFunc(body, func(full string) string {
++		at := full[len(full)-8:]
++		if !data[at] {
++			data[at] = true
++			if strings.HasPrefix(full, "s_") {
++				fmt.Fprintf(&decls, "extern char g_%s[];\n", at)
++			} else {
++				fmt.Fprintf(&decls, "extern int g_%s;\n", at)
++			}
++		}
++		return "g_" + at
++	})
++	whole := ret + " " + strings.Join(params, " ") + body
++	var pre strings.Builder
++	mfc := false
++	for _, c := range classRe.FindAllString(whole, -1) {
++		mfc = mfc || l.Classes[c]
++	}
++	switch {
++	case mfc:
++		pre.WriteString("#define _AFXDLL\n")
++		for _, h := range mfcHeaders {
++			fmt.Fprintf(&pre, "#include <%s>\n", h)
++		}
++		flags += " /MD"
++	case windowsRe.MatchString(whole):
++		pre.WriteString("#include <windows.h>\n")
++	}
++	if crtRe.MatchString(body) {
++		pre.WriteString("#include <string.h>\n")
++	}
++	sym := "fn_" + name
++	var signature string
++	if conv == "__thiscall" && len(params) > 0 {
++		first := params[0]
++		params = params[1:]
++		i := strings.LastIndexByte(first, ' ')
++		if i < 0 {
++			return "", fmt.Errorf("a first parameter without a name")
++		}
++		typ, pname := first[:i], strings.TrimLeft(first[i+1:], "*")
++		typ += " " + strings.Repeat("*", len(first[i+1:])-len(pname))
++		fmt.Fprintf(&decls, "struct S1 { %s %s(%s); };\n", ret, sym, strings.Join(params, ", "))
++		signature = fmt.Sprintf("%s S1::%s(%s)", ret, sym, strings.Join(params, ", "))
++		body = fmt.Sprintf("\n  %s %s = (%s)this;\n", typ, pname, typ) + body
++	} else {
++		signature = fmt.Sprintf("%s %s %s(%s)", ret, conv, sym, strings.Join(params, ", "))
++	}
++	return fmt.Sprintf("// 0x%s OPEN flags=%s size=%d\n%s%s%s\n%s\n{%s}\n", name, flags, size, pre.String(), typedefs, decls.String(), signature, body), nil
++}
++
++// closing returns the index of the parenthesis that closes the one at i, or -1.
++func closing(s string, i int) int {
++	depth := 0
++	for j := i; j < len(s); j++ {
++		switch s[j] {
++		case '(', '[':
++			depth++
++		case ')', ']':
++			depth--
++			if depth == 0 {
++				return j
++			}
++		}
++	}
++	return -1
++}
++
++// arguments splits the text between a call's parentheses.
++func arguments(s string) []string {
++	var out []string
++	depth, start := 0, 0
++	for i := 0; i < len(s); i++ {
++		switch s[i] {
++		case '(', '[':
++			depth++
++		case ')', ']':
++			depth--
++		case ',':
++			if depth == 0 {
++				out = append(out, strings.TrimSpace(s[start:i]))
++				start = i + 1
++			}
++		}
++	}
++	if last := strings.TrimSpace(s[start:]); last != "" {
++		out = append(out, last)
++	}
++	return out
++}
++
++var scopedRe = regexp.MustCompile(`\b(C\w+)::(operator[^\w\s(]{1,3}|\w+)\(`)
++
++// memberCalls turns "Class::Method(object, args)" of an imported class into a call on the object.
++func (l *Learned) memberCalls(body string) (string, bool) {
++	pos := 0
++	for {
++		m := scopedRe.FindStringSubmatchIndex(body[pos:])
++		if m == nil {
++			return body, true
++		}
++		start, end := pos+m[0], pos+m[1]
++		class, method := body[pos+m[2]:pos+m[3]], body[pos+m[4]:pos+m[5]]
++		if !l.Classes[class] {
++			pos = end
++			continue
++		}
++		if method == class || (start > 0 && body[start-1] == '~') {
++			return "", false
++		}
++		last := closing(body, end-1)
++		if last < 0 {
++			return "", false
++		}
++		args := arguments(body[end:last])
++		if len(args) == 0 {
++			pos = end
++			continue
++		}
++		body = body[:start] + fmt.Sprintf("((%s *)(%s))->%s(%s)", class, args[0], method, strings.Join(args[1:], ",")) + body[last+1:]
++		pos = start
++	}
++}
++
++var slotRe = regexp.MustCompile(`(?s)^\*(.*?)(?:\s*\+\s*(0x[0-9a-f]+|\d+))?$`)
++
++// virtualCalls turns "(**(code **)(*obj + 8))(a)" into a virtual call on obj, and returns the classes it needs.
++func virtualCalls(body string) (string, string, bool) {
++	const mark = "(**(code **)"
++	need := map[[2]int]bool{}
++	for {
++		i := strings.Index(body, mark)
++		if i < 0 {
++			break
++		}
++		e := closing(body, i)
++		if e < 0 || e+1 >= len(body) || body[e+1] != '(' {
++			return "", "", false
++		}
++		f := closing(body, e+1)
++		if f < 0 {
++			return "", "", false
++		}
++		inner := strings.TrimSpace(body[i+len(mark) : e])
++		if strings.HasPrefix(inner, "(") && closing(inner, 0) == len(inner)-1 {
++			inner = strings.TrimSpace(inner[1 : len(inner)-1])
++		}
++		m := slotRe.FindStringSubmatch(inner)
++		if m == nil {
++			return "", "", false
++		}
++		object := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(m[1]), "(int *)"))
++		offset, _ := strconv.ParseInt(m[2], 0, 32)
++		args := arguments(body[e+2 : f])
++		slot := int(offset) / 4
++		if slot > 512 {
++			return "", "", false
++		}
++		need[[2]int{slot, len(args)}] = true
++		for k := range args {
++			args[k] = "(int)(" + args[k] + ")"
++		}
++		body = body[:i] + fmt.Sprintf("((V%d_%d *)(%s))->v%d(%s)", slot, len(args), object, slot, strings.Join(args, ", ")) + body[f+1:]
++	}
++	keys := make([][2]int, 0, len(need))
++	for k := range need {
++		keys = append(keys, k)
++	}
++	sort.Slice(keys, func(i, j int) bool { return keys[i][0]*64+keys[i][1] < keys[j][0]*64+keys[j][1] })
++	var decls strings.Builder
++	for _, k := range keys {
++		fmt.Fprintf(&decls, "struct V%d_%d { ", k[0], k[1])
++		for u := range k[0] {
++			fmt.Fprintf(&decls, "virtual void u%d(); ", u)
++		}
++		fmt.Fprintf(&decls, "virtual int v%d(%s); };\n", k[0], strings.TrimSuffix(strings.Repeat("int, ", k[1]), ", "))
++	}
++	return body, decls.String(), true
++}
++
++var (
++	errorTypes = regexp.MustCompile(`'([^']*)'`)
++	assignRe   = regexp.MustCompile(`^(\s*(?:return\s+|[^=;]*[^=!<>+\-*/|&^]=(?:[ \t]*)))([^=].*);\s*$`)
++	parameter  = regexp.MustCompile(`'([^']*)' : cannot convert parameter (\d+) from '[^']*' to '([^']*)'`)
++	doneRe     = regexp.MustCompile(`[;{}]\s*$`)
++)
++
++// Repair adds the casts the compiler's errors ask for. errors are the compiler's output; ok is false when nothing changed.
++func Repair(source, errors string) (string, bool) {
++	lines := strings.Split(source, "\n")
++	changed := map[int]bool{}
++	for _, m := range regexp.MustCompile(`\((\d+)\) : (?:fatal )?error (C\d+): (.*)`).FindAllStringSubmatch(errors, -1) {
++		n, _ := strconv.Atoi(m[1])
++		if n < 1 || n > len(lines) || changed[n] {
++			continue
++		}
++		i, j := n-1, n-1
++		for i > 0 && strings.TrimSpace(lines[i-1]) != "" && !strings.HasPrefix(lines[i-1], "#") && !doneRe.MatchString(lines[i-1]) {
++			i--
++		}
++		for j < len(lines)-1 && !doneRe.MatchString(lines[j]) {
++			j++
++		}
++		statement := lines[i]
++		for _, more := range lines[i+1 : j+1] {
++			statement += " " + strings.TrimSpace(more)
++		}
++		repaired := statement
++		types := errorTypes.FindAllStringSubmatch(m[3], -1)
++		switch m[2] {
++		case "C2440":
++			if len(types) >= 2 {
++				to := types[len(types)-1][1]
++				if a := assignRe.FindStringSubmatch(statement); a != nil && !strings.Contains(to, "(") {
++					repaired = fmt.Sprintf("%s(%s)(%s);", a[1], to, strings.TrimRight(a[2], " "))
++				}
++			}
++		case "C2664":
++			p := parameter.FindStringSubmatch(m[3])
++			if p == nil {
++				break
++			}
++			name := p[1][strings.LastIndex(p[1], ":")+1:]
++			k, _ := strconv.Atoi(p[2])
++			to := strings.TrimSpace(strings.ReplaceAll(p[3], "__cdecl", ""))
++			at := strings.Index(statement, name+"(")
++			if at < 0 {
++				break
++			}
++			open := at + len(name)
++			last := closing(statement, open)
++			if last < 0 {
++				break
++			}
++			args := arguments(statement[open+1 : last])
++			if k < 1 || k > len(args) {
++				break
++			}
++			if ref, isRef := strings.CutSuffix(to, "&"); isRef {
++				args[k-1] = fmt.Sprintf("*(%s *)&(%s)", strings.TrimSpace(ref), args[k-1])
++			} else {
++				args[k-1] = fmt.Sprintf("(%s)(%s)", to, args[k-1])
++			}
++			repaired = statement[:open+1] + strings.Join(args, ", ") + statement[last:]
++		}
++		if repaired == statement {
++			continue
++		}
++		lines[i] = repaired
++		for x := i + 1; x <= j; x++ {
++			lines[x] = ""
++		}
++		changed[n] = true
++	}
++	return strings.Join(lines, "\n"), len(changed) > 0
++}
+diff --git a/internal/adapters/x86/decompiled/decompiled_test.go b/internal/adapters/x86/decompiled/decompiled_test.go
+new file mode 100644
+index 0000000..3919841
+--- /dev/null
++++ b/internal/adapters/x86/decompiled/decompiled_test.go
+@@ -0,0 +1,45 @@
++package decompiled
++
++import (
++	"strings"
++	"testing"
++)
++
++func TestConvertRewritesWhatADecompilerCannotSay(t *testing.T) {
++	l := &Learned{Classes: map[string]bool{"CThing": true}}
++	l.Learn("int __stdcall fn_00402000(int a, char *b);\nstruct X; X *fn_00403000(void);\n")
++	text := `
++void __thiscall FUN_00401000(void *this,int param_2)
++
++{
++  /* note */
++  CThing::Go((CThing *)this,param_2);
++  (**(code **)(*(int *)param_2 + 8))(1);
++  FUN_00402000(DAT_00500000,s_x_00500010);
++  FUN_00403000();
++  return;
++}
++`
++	got, err := l.Convert(text, 0x401000, 40, "/O2", true)
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, want := range []string{
++		"// 0x00401000 OPEN flags=/O2 /MD size=40", "((CThing *)((CThing *)self))->Go(param_2)", "virtual int v2(int); };",
++		"((V2_1 *)(param_2))->v2((int)(1))", "int __stdcall fn_00402000(int a, char *b);", "int fn_00403000(...);",
++		"extern int g_00500000;", "extern char g_00500010[];", "void S1::fn_00401000(int param_2)",
++	} {
++		if !strings.Contains(got, want) {
++			t.Errorf("missing %q in\n%s", want, got)
++		}
++	}
++}
++
++func TestRepairCastsWhatTheCompilerNames(t *testing.T) {
++	src := "a\n  x = y;\n  f(p, q);\n"
++	got, ok := Repair(src, "s.cpp(2) : error C2440: '=' : cannot convert from 'int *' to 'int'\n"+
++		"s.cpp(3) : error C2664: 'f' : cannot convert parameter 2 from 'int' to 'char *'\n")
++	if !ok || !strings.Contains(got, "x = (int)(y);") || !strings.Contains(got, "f(p, (char *)(q));") {
++		t.Fatalf("%v\n%s", ok, got)
++	}
++}
+diff --git a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
+index 5090dbd..6d8764d 100644
+--- a/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
++++ b/internal/scaffold/templates/common/.claude/skills/reddington/SKILL.md
+@@ -35,6 +35,7 @@ section the first time you use a command in a session.
+ | turn a draft that is close into a match (the permuter) | `search` |
+ | gather the near misses of all searches, find the missing rewrite | `nearmiss`, then `search --shake` or `--depth` |
+ | keep the nearest of many sources written for each function | `pick` |
++| turn a decompiler's C into candidate sources | `decompiled` |
+ | reuse the matches of another release or program | `port` |
+ | use another project's decompiled C, even if it does not build | `adopt`, then `port` and `search` |
+ | prove a whole list | `regress` |
+-- 
+2.43.0
+

@@ -1,8 +1,8 @@
-From c5abfc5b4cc024b98d0e9a972912a6a8dcf53bee Mon Sep 17 00:00:00 2001
+From 93b4ba1246387313cab06d26919274a2ff0842bd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:10:21 +0000
-Subject: [PATCH] x86gate: name imports by ordinal and resolve calls through
- import stubs
+Subject: [PATCH 11/13] x86gate: name imports by ordinal and resolve calls
+ through import stubs
 
 ---
  cmd/reddington-x86gate/draft.go             |  4 ++
@@ -22,7 +22,7 @@ Subject: [PATCH] x86gate: name imports by ordinal and resolve calls through
  create mode 100644 internal/adapters/x86/gate/ordinals_test.go
 
 diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
-index 1e79260..65ba16f 100644
+index 704d054..21284ae 100644
 --- a/cmd/reddington-x86gate/draft.go
 +++ b/cmd/reddington-x86gate/draft.go
 @@ -33,6 +33,7 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
@@ -44,10 +44,10 @@ index 1e79260..65ba16f 100644
  	if err != nil {
  		return fail(err)
 diff --git a/cmd/reddington-x86gate/main.go b/cmd/reddington-x86gate/main.go
-index d040af1..fd09839 100644
+index 4dc4bc0..3bbea3e 100644
 --- a/cmd/reddington-x86gate/main.go
 +++ b/cmd/reddington-x86gate/main.go
-@@ -83,7 +83,7 @@ type common struct {
+@@ -89,7 +89,7 @@ type common struct {
  	functionsSHA, symbolsSHA                                        *string
  	maxMasked                                                       *int
  	strictPaths, fromNames, fromHeader, movedBlocks                 *bool
@@ -56,7 +56,7 @@ index d040af1..fd09839 100644
  }
  
  // addCommon declares the shared settings on fs. The caller adds its own and calls parse.
-@@ -93,6 +93,7 @@ func addCommon(fs *flag.FlagSet) *common {
+@@ -99,6 +99,7 @@ func addCommon(fs *flag.FlagSet) *common {
  		set:             set,
  		includeDirs:     set.List(settings.X86IncludeDirs),
  		importLibs:      set.List(settings.X86ImportLibs),
@@ -64,7 +64,7 @@ index d040af1..fd09839 100644
  		target:          set.String(settings.X86Target),
  		functions:       set.String(settings.X86Functions),
  		compilerDir:     set.String(settings.X86CompilerDir),
-@@ -143,7 +144,7 @@ func parse(fs *flag.FlagSet, args []string, c *common, extraRequired ...namedFla
+@@ -149,7 +150,7 @@ func parse(fs *flag.FlagSet, args []string, c *common, extraRequired ...namedFla
  // Config it returns has no Function set.
  func (c *common) load(stderr io.Writer) (gate.Config, []gate.Function, error) {
  	if *c.strictPaths {
@@ -73,7 +73,7 @@ index d040af1..fd09839 100644
  			if f == "" {
  				continue
  			}
-@@ -188,6 +189,11 @@ func (c *common) load(stderr io.Writer) (gate.Config, []gate.Function, error) {
+@@ -194,6 +195,11 @@ func (c *common) load(stderr io.Writer) (gate.Config, []gate.Function, error) {
  			return gate.Config{}, nil, err
  		}
  	}
@@ -86,10 +86,10 @@ index d040af1..fd09839 100644
  }
  
 diff --git a/docs/X86-GATE.md b/docs/X86-GATE.md
-index 733d0b8..aa880fe 100644
+index d86e821..2073d5d 100644
 --- a/docs/X86-GATE.md
 +++ b/docs/X86-GATE.md
-@@ -160,6 +160,9 @@ it checks (a Borland exception table points to its type descriptors):
+@@ -161,6 +161,9 @@ it checks (a Borland exception table points to its type descriptors):
  
  ## Include directories, whole-file modules and code behind a function
  
@@ -100,17 +100,17 @@ index 733d0b8..aa880fe 100644
    inside the tree, an existing directory, with no whitespace, wildcards, quotes, `;` or `:`.
  - A source that holds several functions (one header line `// 0x0044081d MATCH ...` per function, in address order) is a
 diff --git a/docs/settings.md b/docs/settings.md
-index 7dd9b5f..3ae60b8 100644
+index bcc7ebc..b174341 100644
 --- a/docs/settings.md
 +++ b/docs/settings.md
-@@ -346,6 +346,7 @@ changed on the way, but anyone on the network can read them. project.repo always
- | x86gate.max_rounds | --max-rounds | REDDINGTON_X86GATE_MAX_ROUNDS | 32 | integer | the most candidates of each function to try |
+@@ -350,6 +350,7 @@ changed on the way, but anyone on the network can read them. project.repo always
+ | x86gate.min_score | --min-score | REDDINGTON_X86GATE_MIN_SCORE | 60 | integer | basedon: the least score, in percent, of the matched function a draft is written from |
  | x86gate.moved_blocks | --moved-blocks | flag only: a gate strictness: the environment must not loosen a verdict | empty | boolean | compare a function that is not SAME again, following blocks a tool moved after linking; an equal one is SAME-MOVED, never SAME, and exits 4 |
  | x86gate.obj_format | --obj-format | flag only: it selects what the gate compares | empty | string | omf (Borland, the default) or coff (MSVC); a --compiler profile implies it |
 +| x86gate.ordinal_names | --ordinal-names | flag only: it selects what the gate resolves against | empty | list | a .def or XML export list that names a program's imports by ordinal; repeat for several |
  | x86gate.out | --out | flag only: a per-run output path | empty | string | where the subcommand writes its output (a file or a new folder, see docs/X86-GATE.md) |
+ | x86gate.pick_from | --pick-from | flag only: a per-run argument | empty | list | pick: a folder of candidate sources; repeat for several |
  | x86gate.record | --record | flag only: a per-run argument | .reddington/scaffold.toml | string | open: the scaffold record to read prefix and code_end from, when the flags are not given |
- | x86gate.refresh | --refresh | flag only: a per-run argument | empty | string | a scaffolded project: write the template's own files again from its record |
 diff --git a/internal/adapters/x86/gate/check.go b/internal/adapters/x86/gate/check.go
 index 4575bab..69d2741 100644
 --- a/internal/adapters/x86/gate/check.go
@@ -380,7 +380,7 @@ index 360f197..ee81989 100644
  	Sections []Section
  	data     []byte
 diff --git a/internal/settings/catalog_x86gate.go b/internal/settings/catalog_x86gate.go
-index 0fe324b..0e749f4 100644
+index 2112b93..ba1a86c 100644
 --- a/internal/settings/catalog_x86gate.go
 +++ b/internal/settings/catalog_x86gate.go
 @@ -68,6 +68,9 @@ var (

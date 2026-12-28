@@ -1,7 +1,7 @@
-From e0d66d37cf26d97fd7df22c1a99a441c6c7bc59b Mon Sep 17 00:00:00 2001
+From dbce6b894b56dab7c3f519cdd26540d6df1712a8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 17:09:26 +0000
-Subject: [PATCH 3/7] fix: Do not draft an unwind funclet
+Subject: [PATCH 03/13] fix: Do not draft an unwind funclet
 
 ---
  cmd/reddington-x86gate/draft.go        | 18 ++++++++++++++++++
@@ -10,10 +10,10 @@ Subject: [PATCH 3/7] fix: Do not draft an unwind funclet
  create mode 100644 cmd/reddington-x86gate/funclet_test.go
 
 diff --git a/cmd/reddington-x86gate/draft.go b/cmd/reddington-x86gate/draft.go
-index 8bd1e8a..1e79260 100644
+index 55fd6d0..704d054 100644
 --- a/cmd/reddington-x86gate/draft.go
 +++ b/cmd/reddington-x86gate/draft.go
-@@ -114,6 +114,10 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
+@@ -112,6 +112,10 @@ func runDraft(args []string, stdout, stderr io.Writer) int {
  			fmt.Fprintf(&refused, "0x%08x,%d,a block of another function\n", r.Address, r.Size)
  			continue
  		}
@@ -24,7 +24,7 @@ index 8bd1e8a..1e79260 100644
  		asked++
  		files, err := prog.Draft(r.Address)
  		if err != nil {
-@@ -262,3 +266,17 @@ func withStructure(files []*csrc.File) []string {
+@@ -302,3 +306,17 @@ func withStructure(files []*csrc.File) []string {
  	}
  	return out
  }

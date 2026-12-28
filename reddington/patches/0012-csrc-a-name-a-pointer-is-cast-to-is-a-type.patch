@@ -1,7 +1,7 @@
-From cfd33773c6d3dc216954ae51fd58971e8c9e718d Mon Sep 17 00:00:00 2001
+From b7e1fa26ad17e8446f929a915b7365aa037dee5d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 28 Dec 2026 01:58:16 +0000
-Subject: [PATCH] csrc: a name a pointer is cast to is a type
+Subject: [PATCH 12/13] csrc: a name a pointer is cast to is a type
 
 ---
  internal/csrc/parse.go      | 16 ++++++++++++++--
@@ -9,7 +9,7 @@ Subject: [PATCH] csrc: a name a pointer is cast to is a type
  2 files changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/internal/csrc/parse.go b/internal/csrc/parse.go
-index b0f2750..25bbf05 100644
+index f8fb7e2..60c82b9 100644
 --- a/internal/csrc/parse.go
 +++ b/internal/csrc/parse.go
 @@ -123,15 +123,27 @@ func (p *parser) lex() []string {
@@ -43,11 +43,11 @@ index b0f2750..25bbf05 100644
  		}
  	}
 diff --git a/internal/csrc/types_test.go b/internal/csrc/types_test.go
-index 24967ee..dbae941 100644
+index 7ba384a..5b4b07b 100644
 --- a/internal/csrc/types_test.go
 +++ b/internal/csrc/types_test.go
-@@ -64,3 +64,9 @@ func TestTypeOfFollowsTheDeclarations(t *testing.T) {
- 		t.Errorf("types %s\nwant  %s", strings.Join(got, "|"), want)
+@@ -76,3 +76,9 @@ func TestAnElementOfAnArrayOfPointersIsAPointer(t *testing.T) {
+ 		t.Errorf("needless casts:\n%s", got)
  	}
  }
 +

@@ -1,7 +1,7 @@
-From 6ccec2412bfa95356d8dcf25aaebd5fc095a5dcd Mon Sep 17 00:00:00 2001
+From 77932ef3e54fe4f3a0742dd0ec7a7c1ee05d276b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 17:09:04 +0000
-Subject: [PATCH 2/7] feat: Resolve a virtual table from a class named after
+Subject: [PATCH 02/13] feat: Resolve a virtual table from a class named after
  the table
 
 ---

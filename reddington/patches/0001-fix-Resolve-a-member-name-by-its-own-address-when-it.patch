@@ -1,7 +1,7 @@
-From efea1e96e2cfa7f9fd333dc31c6020fac6ef1213 Mon Sep 17 00:00:00 2001
+From 1d25e982491d0035767bbeb5a16055e7f149a690 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 27 Dec 2026 17:08:40 +0000
-Subject: [PATCH 1/7] fix: Resolve a member name by its own address when its
+Subject: [PATCH 01/13] fix: Resolve a member name by its own address when its
  class names another
 
 ---
