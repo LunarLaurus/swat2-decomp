@@ -5505,3 +5505,35 @@ address = "0x0054e0c0"
 [[symbol]]
 name = "??_7S0051bcd0@@6B@"
 address = "0x00552170"
+
+[[symbol]]
+name = "??_7S0044da50@@6B@"
+address = "0x00547778"
+
+[[symbol]]
+name = "??_7CGdiObject@@6B@"
+address = "0x00546288"
+
+[[symbol]]
+name = "??_7CObject@@6B@"
+address = "0x00541ed0"
+
+[[symbol]]
+name = "??1CBitmap@@UAE@XZ"
+address = "0x00449610"
+
+[[symbol]]
+name = "??1CBrush@@UAE@XZ"
+address = "0x0043f5c0"
+
+[[symbol]]
+name = "??1CObject@@UAE@XZ"
+address = "0x00476d60"
+
+[[symbol]]
+name = "??_7S0044db40@@6B@"
+address = "0x00547778"
+
+[[symbol]]
+name = "??_7S0045ded0@@6B@"
+address = "0x00547778"

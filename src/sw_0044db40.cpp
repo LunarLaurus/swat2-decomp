@@ -1,34 +1,22 @@
-// 0x0044db40 OPEN flags=/O2 size=193
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044db40@S2@@QAEXXZ" is 96 bytes, declared 193; DISTANCE order=42 size=97 slots=0 regs_local=4 regs_eval=0 bytes=45
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int f0; };
-struct S2 { int f0; void fn_0044db40(void); };
-extern int g_00541ed0;
-extern int g_00546288;
-extern int g_00547778;
-int fn_00527824(void);
-int fn_00527890(void);
-int fn_00527a1c(void);
+// 0x0044db40 MATCH flags=/O2 /MD /GX size=193
+#define _AFXDLL
+#include <afxwin.h>
 
-void S2::fn_0044db40(void)
+// Class and member names are guesses, the GDI object kinds too.
+struct S0044db40 : public CWnd {
+    // STAND-IN: S0044db40, members at +0x40, what is unknown
+    char unknown_040[0x14];
+    CBitmap m_54;
+    // STAND-IN: S0044db40, members at +0x5c, what is unknown
+    char unknown_05c[0x14];
+    CDC m_70;
+    // STAND-IN: S0044db40, members at +0x80, what is unknown
+    char unknown_080[0xc];
+    CBrush m_8c;
+    CBrush m_94;
+    virtual ~S0044db40();
+};
+
+S0044db40::~S0044db40()
 {
-    int v1;
-    S2 *v0;
-    S1 *v3;
-
-    v0 = this;
-    this->f0 = (int)&g_00547778;
-    ((S1 *)((unsigned short)this + 0x8c))->f0 = (int)&g_00546288;
-    (v3 = (S1 *)((unsigned short)this + 0x8c))->f0 = (int)&g_00541ed0;
-    fn_00527890();
-    v3->f0 = (int)&g_00546288;
-    fn_00527890();
-    v3->f0 = (int)&g_00541ed0;
-    fn_00527a1c();
-    v1 = 0x54;
-    ((S1 *)((int)this + 0))->f0 = (int)&g_00546288;
-    fn_00527890();
-    ((S1 *)((int)this + 0x54))->f0 = (int)&g_00541ed0;
-    fn_00527824();
 }
