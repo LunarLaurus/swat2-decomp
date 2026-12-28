@@ -5456,3 +5456,8 @@ address = "0x00528614"
 [[symbol]]
 name = '??3@YAXPAX@Z'
 address = "0x005273d0"
+
+# operator new.
+[[symbol]]
+name = '??2@YAPAXI@Z'
+address = "0x005272b0"

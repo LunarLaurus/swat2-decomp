@@ -1,23 +1,17 @@
-// 0x004062d0 OPEN flags=/O2 size=71
-// OPEN: DIFFERENT size differs: the object's function "?fn_004062d0@@YAXH@Z" is 64 bytes, declared 71; DISTANCE order=10 size=7 slots=0 regs_local=0 regs_eval=0 bytes=29
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-struct S1 { int f0; int unk4; int unk8; int fc; };
-struct S2 { S3 *f0; };
-struct S3 { int unk0; int f4; };
-extern int g_00541c48;
-extern int g_00541d80;
-S1 *fn_005272b0(int);
-int fn_005273d0(S1 *);
+// 0x004062d0 MATCH flags=/O2 size=71
+class CGraphicalObject;
+class __declspec(dllimport) CGraphicalObject { public: void GetID(unsigned long *, unsigned long *); };
+class CRoundMessenger { public: virtual void Unknown0(); virtual void Send(void *data, int size); };
+__declspec(dllimport) CRoundMessenger * GetMessenger(void);
+// The message type, the class and method names except the imported ones are guesses.
+struct ObjectValueMessage { int type; unsigned long id_a; unsigned long id_b; int value; };
 
-void fn_004062d0(int p1)
+void fn_004062d0(CGraphicalObject *object, int value)
 {
-    S1 *v0;
-
-    ((int (__stdcall *)(int, int))g_00541c48)((int)(v0 = fn_005272b0(0x10)) + 4, (int)v0 + 8);
-    v0->f0 = 0x4f;
-    ((int (__stdcall *)(S1 *, int))((S2 * (*)(void))g_00541d80)()->f0->f4)(v0, 0x10);
-    fn_005273d0(v0);
+    ObjectValueMessage *message = new ObjectValueMessage;
+    object->GetID(&message->id_a, &message->id_b);
+    message->type = 0x4f;
+    message->value = value;
+    GetMessenger()->Send(message, sizeof(*message));
+    delete message;
 }

@@ -1,28 +1,17 @@
-// 0x00406360 OPEN flags=/O2 size=82
-// OPEN: DIFFERENT size differs: the object's function "?fn_00406360@@YAHH@Z" is 80 bytes, declared 82; DISTANCE order=3 size=2 slots=0 regs_local=0 regs_eval=2 bytes=13
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
+// 0x00406360 MATCH flags=/O2 size=82
 class CGraphicalObject;
 class __declspec(dllimport) CGraphicalObject { public: void GetID(unsigned long *, unsigned long *); };
-struct S1 { int f0; };
-struct S2 { S3 *f0; };
-struct S3 { int unk0; int f4; };
-extern int g_00541c48;
-extern int g_00541d80;
-S1 *fn_005272b0(int);
-int fn_005273d0(S1 *);
+class CRoundMessenger { public: virtual void Unknown0(); virtual void Send(void *data, int size); };
+__declspec(dllimport) CRoundMessenger * GetMessenger(void);
+// The message type, the class and method names except the imported ones are guesses.
+struct TwoObjectMessage { int type; unsigned long id_a; unsigned long id_b; unsigned long other_a; unsigned long other_b; };
 
-int fn_00406360(int p1)
+void fn_00406360(CGraphicalObject *object, CGraphicalObject *other)
 {
-    S1 *v0;
-    int v1;
-
-    v0 = fn_005272b0(0x14);
-    ((class CGraphicalObject *)p1)->GetID((unsigned long *)((int)v0 + 4), (unsigned long *)((int)v0 + 8));
-    v0->f0 = 0x50;
-    ((class CGraphicalObject *)v1)->GetID((unsigned long *)((int)v0 + 0xc), (unsigned long *)((int)v0 + 0x10));
-    ((int (__stdcall *)(S1 *, int))((S2 * (*)(void))g_00541d80)()->f0->f4)(v0, 0x14);
-    return fn_005273d0(v0);
+    TwoObjectMessage *message = new TwoObjectMessage;
+    object->GetID(&message->id_a, &message->id_b);
+    message->type = 0x50;
+    other->GetID(&message->other_a, &message->other_b);
+    GetMessenger()->Send(message, sizeof(*message));
+    delete message;
 }

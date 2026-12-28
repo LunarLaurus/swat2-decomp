@@ -66,6 +66,14 @@ flags = "/O2"
 symbol = "fn_00402ae0"
 
 [[function]]
+name = "sw_00402af0"
+source = "src/sw_00402af0.cpp"
+address = "0x00402af0"
+size = 65
+flags = "/O2 /MD"
+symbol = "fn_00402af0"
+
+[[function]]
 name = "sw_00403360"
 source = "src/sw_00403360.cpp"
 address = "0x00403360"
@@ -122,12 +130,60 @@ flags = "/O2 /GX"
 symbol = "fn_004046a0"
 
 [[function]]
+name = "sw_00404e10"
+source = "src/sw_00404e10.cpp"
+address = "0x00404e10"
+size = 57
+flags = "/O2"
+symbol = "fn_00404e10"
+
+[[function]]
 name = "sw_00405320"
 source = "src/sw_00405320.cpp"
 address = "0x00405320"
 size = 57
 flags = "/O2"
 symbol = "fn_00405320"
+
+[[function]]
+name = "sw_004062d0"
+source = "src/sw_004062d0.cpp"
+address = "0x004062d0"
+size = 71
+flags = "/O2"
+symbol = "fn_004062d0"
+
+[[function]]
+name = "sw_00406320"
+source = "src/sw_00406320.cpp"
+address = "0x00406320"
+size = 64
+flags = "/O2"
+symbol = "fn_00406320"
+
+[[function]]
+name = "sw_00406360"
+source = "src/sw_00406360.cpp"
+address = "0x00406360"
+size = 82
+flags = "/O2"
+symbol = "fn_00406360"
+
+[[function]]
+name = "sw_00406620"
+source = "src/sw_00406620.cpp"
+address = "0x00406620"
+size = 71
+flags = "/O2"
+symbol = "fn_00406620"
+
+[[function]]
+name = "sw_004066b0"
+source = "src/sw_004066b0.cpp"
+address = "0x004066b0"
+size = 31
+flags = "/O2"
+symbol = "fn_004066b0"
 
 [[function]]
 name = "sw_00406a00"
@@ -8475,6 +8531,14 @@ flags = "/O2"
 symbol = "fn_00479450"
 
 [[function]]
+name = "sw_00479540"
+source = "src/sw_00479540.cpp"
+address = "0x00479540"
+size = 43
+flags = "/O2"
+symbol = "fn_00479540"
+
+[[function]]
 name = "sw_00479570"
 source = "src/sw_00479570.cpp"
 address = "0x00479570"
@@ -9161,6 +9225,14 @@ address = "0x004885a0"
 size = 5
 flags = "/O2"
 symbol = "fn_004885a0"
+
+[[function]]
+name = "sw_00489000"
+source = "src/sw_00489000.cpp"
+address = "0x00489000"
+size = 41
+flags = "/O2 /MD"
+symbol = "fn_00489000"
 
 [[function]]
 name = "sw_004890b0"
@@ -19829,6 +19901,14 @@ address = "0x005103a0"
 size = 44
 flags = "/O2"
 symbol = "fn_005103a0"
+
+[[function]]
+name = "sw_005103d0"
+source = "src/sw_005103d0.cpp"
+address = "0x005103d0"
+size = 287
+flags = "/O2 /MD"
+symbol = "fn_005103d0"
 
 [[function]]
 name = "sw_005104f0"
