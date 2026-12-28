@@ -1,35 +1,40 @@
-// 0x0043d4c0 OPEN flags=/O2 size=143
-// OPEN: DIFFERENT size differs: the object's function "?fn_0043d4c0@S1@@QAEHXZ" is 96 bytes, declared 143; DISTANCE order=27 size=47 slots=0 regs_local=1 regs_eval=0 bytes=75
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-typedef struct S3 S3;
-typedef struct S4 S4;
-struct S1 { int unk0; int unk4; S4 *f8; int unkc; int f10; int fn_0043d4c0(void); };
-struct S2 { int fn_0043f290(S1 *, int); };
-struct S3 { int fn_0051ace0(int, int); };
-struct S4 { int unk0[71]; int f11c; int unk120[10]; int f148; };
-extern S3 *g_005d313c;
-S2 *fn_005272b0(int);
+// 0x0043d4c0 MATCH flags=/O2 /GX size=143
+// Class and member names are guesses.
+struct S0043d4c0;
+struct C0043f290 {
+    C0043f290(S0043d4c0 *, int);
+    static void __stdcall operator delete(void *);
+    // STAND-IN: C0043f290, members at +0x0, what is unknown
+    char unknown_000[0x18];
+};
+struct IFace {
+    virtual void vg0();
+};
+struct First {
+    virtual void vf0();
+};
+struct Owner {
+    // STAND-IN: Owner, members at +0x0, what is unknown
+    char unknown_000[0x11c];
+    int f11c;
+    // STAND-IN: Owner, members at +0x120, what is unknown
+    char unknown_120[0x28];
+    int f148;
+};
+struct Mgr {
+    int fn_0051ace0(IFace *, int);
+};
+extern Mgr *g_005d313c;
 
-int S1::fn_0043d4c0(void)
+struct S0043d4c0 : public First, public IFace {
+    Owner *m_8;
+    int fc;
+    C0043f290 *m_10;
+    void fn_0043d4c0();
+};
+
+void S0043d4c0::fn_0043d4c0()
 {
-    int v0;
-    S2 *v1;
-    int v2;
-
-    if (this) {
-        v0 = (int)this + 4;
-    } else {
-        v0 = 0;
-    }
-    this->f8->f11c = g_005d313c->fn_0051ace0(v0, this->f8->f148);
-    v1 = fn_005272b0(0x18);
-    if (v1) {
-        v2 = v1->fn_0043f290(this, 0);
-        this->f10 = v2;
-        return v2;
-    }
-    this->f10 = 0;
-    return 0;
+    m_8->f11c = g_005d313c->fn_0051ace0(this, m_8->f148);
+    m_10 = new C0043f290(this, 0);
 }

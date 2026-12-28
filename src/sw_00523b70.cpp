@@ -1,28 +1,34 @@
-// 0x00523b70 OPEN flags=/O2 size=78
-// OPEN: DIFFERENT byte 54 (address 0x00523ba6) differs; DISTANCE order=2 size=0 slots=0 regs_local=0 regs_eval=0 bytes=8
-// OPEN: tried: Reddington search over spellings.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int fn_00442980(S2 *); void fn_00523b70(int, int, int); };
-struct S2 { int f0; int f4; int f8; int fc; int f10; int unk14; int unk18; int f1c; int f20; };
-extern int g_00542428;
-S2 *fn_005272b0(int);
+// 0x00523b70 MATCH flags=/O2 size=78
+// Class and member names are guesses.
+struct Pos {
+    int x;
+    int y;
+};
+struct Fields {
+    int f4;
+    int f8;
+    Pos pos;
+    // STAND-IN: Fields, members at +0x14, what is unknown
+    int unknown_014[2];
+    int f1c;
+    int f20;
+    // STAND-IN: Fields, members at +0x24, what is unknown
+    int unknown_024;
+    Fields() { f4 = 0; f1c = 0; f20 = 0; }
+};
+struct Node : public Fields {
+    virtual void vf0();
+};
+struct S00523b70 {
+    void fn_00442980(Node *);
+    void fn_00523b70(Pos, int);
+};
 
-void S1::fn_00523b70(int p1, int p2, int p3)
+void S00523b70::fn_00523b70(Pos p, int c)
 {
-    S2 *v0;
-
-    if (v0 = fn_005272b0(0x28)) {
-        v0->f4 = 0;
-        v0->f1c = 0;
-        v0->f20 = 0;
-        v0->f0 = (int)&g_00542428;
-    } else {
-        v0 = 0;
-    }
-    v0->f8 = p3;
-    v0->fc = p1;
-    v0->f10 = p2;
-    v0->f4 = 0x12;
-    this->fn_00442980(v0);
+    Node *n = new Node;
+    n->f8 = c;
+    n->pos = p;
+    n->f4 = 0x12;
+    fn_00442980(n);
 }

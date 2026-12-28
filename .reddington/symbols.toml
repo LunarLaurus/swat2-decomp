@@ -5693,3 +5693,39 @@ address = "0x005c0668"
 [[symbol]]
 name = "??_7S004bdde0@@6B@"
 address = "0x0054daf0"
+
+[[symbol]]
+name = "??3C0043f290@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C0043f290@@QAE@PAUS00437170@@H@Z"
+address = "0x0043f290"
+
+[[symbol]]
+name = "??_7Node@@6B@"
+address = "0x00542428"
+
+[[symbol]]
+name = "??0C0043f290@@QAE@PAUS0043cac0@@H@Z"
+address = "0x0043f290"
+
+[[symbol]]
+name = "??0C0043f290@@QAE@PAUS0043d4c0@@H@Z"
+address = "0x0043f290"
+
+[[symbol]]
+name = "??3C00420890@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3C00418ae0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3C00418fe0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3IThing@@SGXPAX@Z"
+address = "0x00404670"
