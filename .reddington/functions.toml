@@ -13785,6 +13785,14 @@ flags = "/O2"
 symbol = "fn_004c8af0"
 
 [[function]]
+name = "sw_004c8db0"
+source = "src/sw_004c8db0.cpp"
+address = "0x004c8db0"
+size = 164
+flags = "/O2"
+symbol = "fn_004c8db0"
+
+[[function]]
 name = "sw_004c9620"
 source = "src/sw_004c9620.cpp"
 address = "0x004c9620"
