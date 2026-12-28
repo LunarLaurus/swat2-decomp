@@ -1,0 +1,199 @@
+From 452300badbad1bb6eafe9e0efb59bc076459226f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 06:31:07 +0000
+Subject: [PATCH] x86gate: adopt learns from the project
+
+The project's own headers join --types, and the class names the
+decompiled files use are declared, so that sources whose types the header
+lacks are no longer refused. Calls on the program's imported classes are
+written on their objects with the classes declared from the import names,
+and the variable called this is renamed, so that a compiler takes them.
+---
+ cmd/reddington-x86gate/adopt.go               | 61 ++++++++++++++++++-
+ .../x86/decompiled/decompiled_test.go         | 22 +++++++
+ internal/adapters/x86/decompiled/source.go    | 53 ++++++++++++++++
+ 3 files changed, 134 insertions(+), 2 deletions(-)
+ create mode 100644 internal/adapters/x86/decompiled/source.go
+
+diff --git a/cmd/reddington-x86gate/adopt.go b/cmd/reddington-x86gate/adopt.go
+index 69e0df0..be890be 100644
+--- a/cmd/reddington-x86gate/adopt.go
++++ b/cmd/reddington-x86gate/adopt.go
+@@ -12,6 +12,7 @@ import (
+ 	"strings"
+ 
+ 	"reddington/internal/adapters/x86/census"
++	"reddington/internal/adapters/x86/decompiled"
+ 	"reddington/internal/adapters/x86/draft"
+ 	"reddington/internal/adapters/x86/gate"
+ 	"reddington/internal/adapters/x86/lift"
+@@ -88,7 +89,26 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 	if err != nil {
+ 		return fail(err)
+ 	}
+-	header := foreign.NewHeader(string(declared))
++	// What the project knows goes with the other decompilation's types: its own headers, and every class name the
++	// decompiled files use, so that the parser takes it where a type belongs.
++	known := string(declared) + projectHeaders(*list)
++	var theirs []string
++	_ = filepath.WalkDir(*from, func(path string, d fs.DirEntry, err error) error {
++		if err == nil && !d.IsDir() && (filepath.Ext(path) == ".c" || filepath.Ext(path) == ".cpp") {
++			if src, err := os.ReadFile(path); err == nil { //nolint:gosec // G304: a file of the folder the caller names
++				theirs = append(theirs, string(src))
++			}
++		}
++		return nil
++	})
++	for _, class := range decompiled.Undeclared(known, theirs) {
++		known += "\nstruct " + class + " { int unknown; };"
++	}
++	header := foreign.NewHeader(known)
++	engine, err := importedClasses(img)
++	if err != nil {
++		return fail(err)
++	}
+ 	var refused strings.Builder
+ 	refused.WriteString("file,reason\n")
+ 	why := map[string]int{}
+@@ -195,7 +215,7 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 				entry += fmt.Sprintf("_%d", i)
+ 			}
+ 			srcPath := filepath.Join(*out, "src", entry+src.ext)
+-			text := []byte(sourceHeader(fn, "OPEN") + src.text)
++			text := []byte(engine.Engine(sourceHeader(fn, "OPEN") + src.text))
+ 			err := os.WriteFile(srcPath, text, 0o644) //nolint:gosec // G306: a source
+ 			if err != nil {
+ 				return fail(err)
+@@ -240,3 +260,40 @@ func runAdopt(args []string, stdout, stderr io.Writer) int {
+ 	_, _ = fmt.Fprintf(stdout, "%d functions read, %d sources written, %d found in the target, %d of them open; %d globals found\n", len(files), written, paired, still, len(globals))
+ 	return 0
+ }
++
++// projectHeaders is the text of the headers in include/, beside the folder of the function list.
++func projectHeaders(list string) string {
++	if list == "" {
++		return ""
++	}
++	files, err := filepath.Glob(filepath.Join(filepath.Dir(filepath.Dir(list)), "include", "*.h"))
++	if err != nil {
++		return ""
++	}
++	var out strings.Builder
++	for _, f := range files {
++		if data, err := os.ReadFile(f); err == nil { //nolint:gosec // G304: the project's own header
++			out.WriteByte('\n')
++			out.Write(data)
++		}
++	}
++	return out.String()
++}
++
++// importedClasses reads the member functions the program imports by their C++ names.
++func importedClasses(img *pe.Image) (*decompiled.Learned, error) {
++	imports, err := img.Imports()
++	if err != nil {
++		return nil, err
++	}
++	learned := &decompiled.Learned{Classes: map[string]bool{}}
++	for _, name := range imports {
++		// A slot is named by its library, a "!" and the function.
++		_, bare, found := strings.Cut(name, "!")
++		if !found {
++			bare = name
++		}
++		learned.Import(bare)
++	}
++	return learned, nil
++}
+diff --git a/internal/adapters/x86/decompiled/decompiled_test.go b/internal/adapters/x86/decompiled/decompiled_test.go
+index f0ac15c..99ddd2b 100644
+--- a/internal/adapters/x86/decompiled/decompiled_test.go
++++ b/internal/adapters/x86/decompiled/decompiled_test.go
+@@ -119,3 +119,25 @@ func TestRepairDereferencesAPointerGivenForAReference(t *testing.T) {
+ 		t.Fatalf("%v %q", ok, src)
+ 	}
+ }
++
++func TestEngineDeclaresWhatAnAdoptedSourceCalls(t *testing.T) {
++	var l Learned
++	l.Import("?Get@CThing@@QAEEH@Z")
++	got := l.Engine("// 0x00400000 OPEN flags=/O2 size=9\nstruct CThing;\n\nint f(CThing *this)\n{\n    return CThing::Get(this, 1);\n}\n")
++	for _, want := range []string{"// 0x00400000", "class __declspec(dllimport) CThing { public: unsigned char Get(int); };",
++		"CThing *self", "((CThing *)(self))->Get(1)"} {
++		if !strings.Contains(got, want) {
++			t.Fatalf("missing %q in\n%s", want, got)
++		}
++	}
++	if strings.Contains(got, "struct CThing;") {
++		t.Fatal(got)
++	}
++}
++
++func TestUndeclaredNamesTheClassesAHeaderLacks(t *testing.T) {
++	got := Undeclared("struct CKnown { int a; };", []string{"CKnown *a; CNew *b; CNew *c; int Cx;"})
++	if len(got) != 1 || got[0] != "CNew" {
++		t.Fatal(got)
++	}
++}
+diff --git a/internal/adapters/x86/decompiled/source.go b/internal/adapters/x86/decompiled/source.go
+new file mode 100644
+index 0000000..0f3a5b9
+--- /dev/null
++++ b/internal/adapters/x86/decompiled/source.go
+@@ -0,0 +1,53 @@
++package decompiled
++
++import (
++	"regexp"
++	"slices"
++	"strings"
++)
++
++// Engine rewrites a source that another command made from decompiled C, so that the compiler takes its calls on the
++// program's own imported classes: the variable a decompiler calls this is renamed, each call is made on its object, and
++// what is called is declared below the header line.
++func (l *Learned) Engine(source string) string {
++	head, body, ok := strings.Cut(source, "\n")
++	if !ok || !strings.HasPrefix(head, "//") {
++		head, body = "", source
++	} else {
++		head += "\n"
++	}
++	body = thisRe.ReplaceAllString(body, "self")
++	body, declared := l.importedCalls(body)
++	if declared == "" {
++		return head + body
++	}
++	// A class declared here needs no second forward declaration.
++	for _, line := range strings.Split(declared, "\n") {
++		if name, found := strings.CutPrefix(line, "class "); found && strings.HasSuffix(line, ";") && !strings.Contains(line, "{") {
++			body = strings.Replace(body, "struct "+name+"\n", "", 1)
++		}
++	}
++	return head + declared + body
++}
++
++var classUseRe = regexp.MustCompile(`\bC[A-Z]\w*\b`)
++
++// Undeclared lists the class names that texts use and header neither declares nor defines, so that a parser of the
++// header's types takes them where a type belongs.
++func Undeclared(header string, texts []string) []string {
++	declared := map[string]bool{}
++	for _, m := range regexp.MustCompile(`\b(?:struct|class|union|enum)\s+(?:__declspec\(\w+\)\s+)?(C\w+)`).FindAllStringSubmatch(header, -1) {
++		declared[m[1]] = true
++	}
++	var out []string
++	for _, text := range texts {
++		for _, name := range classUseRe.FindAllString(text, -1) {
++			if !declared[name] {
++				declared[name] = true
++				out = append(out, name)
++			}
++		}
++	}
++	slices.Sort(out)
++	return out
++}
+-- 
+2.43.0
+

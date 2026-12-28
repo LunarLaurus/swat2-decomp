@@ -116,3 +116,7 @@ destructors of the program's own classes are still refused: they need the class 
 
 0016: the engine classes come from a library with no header, so most candidates that call it did not compile. The
 imported C++ names now give their declarations. On the exception-frame functions the compiling candidates went from 10 to 20.
+
+0017: `adopt` refused sources for want of a type the project already knows, and wrote engine calls no compiler takes.
+It now reads the project headers, declares the class names it meets and declares engine calls from the import names.
+Over the decompiled program: sources written went from 918 to 1106, open functions found from 419 to 505.
