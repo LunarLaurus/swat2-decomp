@@ -1,4 +1,4 @@
-# reddington-x86gate regress, 2026-12-28 14:54 UTC, 2889 functions: 2889 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 11798 resolved references, 0 masked; 2017 inline functions proved
+# reddington-x86gate regress, 2026-12-28 15:03 UTC, 2897 functions: 2897 SAME, 0 DIFFERENT, 0 refused, 0 compile failed, 11866 resolved references, 0 masked; 2033 inline functions proved
 address,size,masked,name,via
 0x005286f0,8,0,.text$x+0,sw_004046a0
 0x005286f8,11,0,.text$x+8,sw_004046a0
@@ -1511,6 +1511,8 @@ address,size,masked,name,via
 0x0053bd0a,10,0,.text$x+10,sw_004e6340
 0x0053bd20,10,0,.text$x+0,sw_004e6490
 0x0053bd2a,10,0,.text$x+10,sw_004e6490
+0x0053bd40,8,0,.text$x+0,sw_004e6680
+0x0053bd48,10,0,.text$x+8,sw_004e6680
 0x0053bd60,10,0,.text$x+0,sw_004e6710
 0x0053bd6a,10,0,.text$x+10,sw_004e6710
 0x0053bd80,10,0,.text$x+0,sw_004e6870
@@ -1595,6 +1597,8 @@ address,size,masked,name,via
 0x0053c2aa,10,0,.text$x+10,sw_004ea350
 0x0053c2c0,10,0,.text$x+0,sw_004ea540
 0x0053c2ca,10,0,.text$x+10,sw_004ea540
+0x0053c2e0,8,0,.text$x+0,sw_004ea6f0
+0x0053c2e8,10,0,.text$x+8,sw_004ea6f0
 0x0053c300,10,0,.text$x+0,sw_004ea780
 0x0053c30a,10,0,.text$x+10,sw_004ea780
 0x0053c340,10,0,.text$x+0,sw_004eaa00
@@ -1884,8 +1888,16 @@ address,size,masked,name,via
 0x0053d76a,10,0,.text$x+10,sw_004f7fa0
 0x0053d7a0,10,0,.text$x+0,sw_004f8250
 0x0053d7aa,10,0,.text$x+10,sw_004f8250
+0x0053d820,8,0,.text$x+0,sw_004f8e20
+0x0053d828,10,0,.text$x+8,sw_004f8e20
 0x0053d880,8,0,.text$x+0,sw_004f9a20
 0x0053d888,10,0,.text$x+8,sw_004f9a20
+0x0053d8a0,8,0,.text$x+0,sw_004f9b70
+0x0053d8a8,10,0,.text$x+8,sw_004f9b70
+0x0053da20,8,0,.text$x+0,sw_004fd4d0
+0x0053da28,10,0,.text$x+8,sw_004fd4d0
+0x0053da40,8,0,.text$x+0,sw_004fd5b0
+0x0053da48,10,0,.text$x+8,sw_004fd5b0
 0x0053daa0,8,0,.text$x+0,sw_004fd8d0
 0x0053daa8,10,0,.text$x+8,sw_004fd8d0
 0x0053dac0,8,0,.text$x+0,sw_004fd980
@@ -1896,6 +1908,10 @@ address,size,masked,name,via
 0x0053db08,10,0,.text$x+8,sw_004fdd20
 0x0053db20,8,0,.text$x+0,sw_004fddd0
 0x0053db28,10,0,.text$x+8,sw_004fddd0
+0x0053dba0,8,0,.text$x+0,sw_004fe5f0
+0x0053dba8,10,0,.text$x+8,sw_004fe5f0
+0x0053dbc0,8,0,.text$x+0,sw_004fec50
+0x0053dbc8,10,0,.text$x+8,sw_004fec50
 0x0053dbe0,8,0,.text$x+0,sw_004ff280
 0x0053dbe8,10,0,.text$x+8,sw_004ff280
 0x0053dc20,10,0,.text$x+0,sw_004ff970

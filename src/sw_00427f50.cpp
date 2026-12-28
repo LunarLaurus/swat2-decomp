@@ -1,23 +1,23 @@
-// 0x00427f50 OPEN flags=/O2 size=99
-// OPEN: DIFFERENT size differs: the object's function "?fn_00427f50@S1@@QAEHXZ" is 48 bytes, declared 99; DISTANCE order=23 size=51 slots=0 regs_local=1 regs_eval=0 bytes=40
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-typedef struct S2 S2;
-struct S1 { int unk0; int unk4; int unk8; int unkc; int f10; int fn_00427f50(void); };
-struct S2 { int fn_00427fc0(S1 *); };
-S2 *fn_005272b0(int);
+// 0x00427f50 MATCH flags=/O2 /MD /GX size=99
+#define _AFXDLL
+#include <afxwin.h>
 
-int S1::fn_00427f50(void)
+// Class and member names are guesses.
+struct S00427f50;
+struct C00427fc0 {
+    C00427fc0(S00427f50 *);
+    static void __stdcall operator delete(void *);
+    // STAND-IN: C00427fc0, members at +0x0, what is unknown
+    char unknown_000[0x1c];
+};
+struct S00427f50 {
+    // STAND-IN: S00427f50, members at +0x0, what is unknown
+    char unknown_000[0x10];
+    C00427fc0 *f10;
+    void fn_00427f50();
+};
+
+void S00427f50::fn_00427f50()
 {
-    S2 *v0;
-    int v1;
-
-    v0 = fn_005272b0(0x1c);
-    if (v0) {
-        v1 = v0->fn_00427fc0(this);
-        this->f10 = v1;
-        return v1;
-    }
-    this->f10 = 0;
-    return 0;
+    f10 = new C00427fc0(this);
 }

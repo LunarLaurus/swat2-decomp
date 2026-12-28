@@ -1,31 +1,42 @@
-// 0x0042b7b0 OPEN flags=/O2 /GX size=137
-// OPEN: DIFFERENT size differs: the object's function "?fn_0042b7b0@S1@@QAEHXZ" is 96 bytes, declared 137; DISTANCE order=25 size=41 slots=0 regs_local=1 regs_eval=0 bytes=70
-typedef struct S1 S1;
-class CDataObject;
-class CGraphicalObject;
+// 0x0042b7b0 MATCH flags=/O2 /MD /GX size=137
+#define _AFXDLL
+#include <afxwin.h>
+#include <afxcoll.h>
+
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
-class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
-struct S1 { int unk0; int unk4; int unk8; int unkc; int f10; int unk14; int unk18; int unk1c; int f20; int unk24; unsigned char f28; char unk29; short unk2a; int f2c; int fn_0042b7b0(void); int fn_0042b840(S1 *, int); int fn_0043ee40(void); };
-S1 *fn_005272b0(int);
+class __declspec(dllimport) CGraphicalObject { public: CDataObject * GetProperties(void); };
+// Class and member names are guesses.
+struct S0042b7b0;
+struct C0042b840 {
+    C0042b840(S0042b7b0 *, int);
+    static void __stdcall operator delete(void *);
+    // STAND-IN: C0042b840, members at +0x0, what is unknown
+    char unknown_000[0x20];
+};
+struct S0042b7b0 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    C0042b840 *f10;
+    // STAND-IN: S0042b7b0, members at +0x14, what is unknown
+    char unknown_014[0xc];
+    CGraphicalObject *f20;
+    int f24;
+    char f28_flag;
+    int f2c;
+    void fn_0043ee40();
+    void fn_0042b7b0();
+};
 
-int S1::fn_0042b7b0(void)
+void S0042b7b0::fn_0042b7b0()
 {
-    S1 *v0;
-    int v1;
-
-    if (!this->f28) {
-        v0 = this;
-    } else if (!(int)((class CDataObject *)(int)((class CGraphicalObject *)this->f20)->GetProperties())->GetByteProperty(0x2c, 0)) {
-        v0 = this;
-    } else {
-        this->f28 = 0;
-        v0 = fn_005272b0(0x20);
-        if (v0) {
-            v1 = v0->fn_0042b840(this, this->f2c);
-        } else {
-            v1 = 0;
+    if (f28_flag) {
+        CDataObject *p = f20->GetProperties();
+        if (p->GetByteProperty(0x2c, 0)) {
+            f28_flag = 0;
+            f10 = new C0042b840(this, f2c);
         }
-        this->f10 = v1;
     }
-    return this->fn_0043ee40();
+    fn_0043ee40();
 }

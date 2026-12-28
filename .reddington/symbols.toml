@@ -5837,3 +5837,51 @@ address = "0x00422c50"
 [[symbol]]
 name = "??0C0043f260@@QAE@PAUS00422b60@@PAUNode@@1@Z"
 address = "0x0043f260"
+
+[[symbol]]
+name = "??3C0040c8e0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C0040c8e0@@QAE@PAUS0040c850@@H@Z"
+address = "0x0040c8e0"
+
+[[symbol]]
+name = "??3C0042b840@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C0042b840@@QAE@PAUS0042b7b0@@H@Z"
+address = "0x0042b840"
+
+[[symbol]]
+name = "??3C00420160@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3C00427fc0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C00420160@@QAE@PAUS0041f7b0@@HH@Z"
+address = "0x00420160"
+
+[[symbol]]
+name = "??0C00427fc0@@QAE@PAUS00427f50@@@Z"
+address = "0x00427fc0"
+
+[[symbol]]
+name = "??3C00436d90@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3C004315d0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C00436d90@@QAE@PAUS004365b0@@HH@Z"
+address = "0x00436d90"
+
+[[symbol]]
+name = "??0C004315d0@@QAE@PAUS00431000@@@Z"
+address = "0x004315d0"
