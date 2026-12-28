@@ -1,56 +1,60 @@
-// 0x00508030 OPEN flags=/O2 size=548
-// OPEN: DIFFERENT size differs: the object's function "?fn_00508030@S3@@QAEXHHH@Z" is 480 bytes, declared 548; DISTANCE order=98 size=68 slots=1 regs_local=37 regs_eval=8 bytes=401
-// OPEN: tried: Reddington draft or search.
+// 0x00508030 OPEN flags=/O2 /GX size=548
+// OPEN: DIFFERENT size differs: the object's function "?fn_00508030@S1@@QAEHHHH@Z" is 496 bytes, declared 548; DISTANCE order=96 size=52 slots=1 regs_local=34 regs_eval=8 bytes=413
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
-struct S1 { int unk0; S4 *f4; int unk8; int fc; int unk10; int unk14; int unk18; int f1c; int unk20; int f24; };
-struct S2 { int unk0[15]; int f3c; };
-struct S3 { int unk0[85]; int f154; int unk158[46]; int f210; int unk214[136]; int f434; int f438; void fn_00508030(int, int, int); int fn_005084e0(void); int fn_00508650(S5 *); int fn_00508670(void); };
-struct S4 { S4 *f0; int unk4; S5 *f8; };
-struct S5 { int fn_00442b30(void); int fn_00442b40(void); };
-extern int g_00541ba0;
-extern int g_00541d94;
-extern int g_00541d98;
-int __stdcall fn_00507eb0(S1 *);
-int __stdcall fn_00527638(S5 *);
-S4 *__stdcall fn_0052764a(S5 *, int);
-int __stdcall fn_00527656(S4 *);
+class CDataObject;
+class CGraphicalObject;
+class CMapSurface;
+class CObList;
+struct tagRECT;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+class __declspec(dllimport) CMapSurface { public: int RectHitTest(struct tagRECT *, class CObList *); };
+struct S1 { int unk0[85]; int f154; int unk158[46]; int f210; int unk214[136]; int f434; int f438; int fn_00508030(int, int, int); int fn_005084e0(void); int fn_00508650(S3 *); int fn_00508670(void); };
+struct S2 { S2 *f0; int unk4; S3 *f8; };
+struct S3 { int fn_00442b30(void); int fn_00442b40(void); };
+struct S4 { int unk0[15]; int f3c; };
+struct S5 { int unk0; S2 *f4; int unk8; int fc; int unk10; int unk14; int unk18; int f1c; int unk20; int f24; };
+int __stdcall fn_00507eb0(S5 *);
+int __stdcall fn_00527638(S3 *);
+S2 *__stdcall fn_0052764a(S3 *, int);
+int __stdcall fn_00527656(S2 *);
 int fn_00527794(void);
 int __stdcall fn_005277a0(int);
 
-void S3::fn_00508030(int p1, int p2, int p3)
+int S1::fn_00508030(int p1, int p2, int p3)
 {
-    S3 *v0;
-    S4 *v1;
-    S4 *v2;
-    S4 *v3;
-    S4 *v4;
-    S4 *v5;
+    S1 *v0;
+    S2 *v1;
+    S2 *v2;
+    S2 *v3;
+    S2 *v4;
+    S2 *v5;
     int v6;
     unsigned char v7;
-    S4 *v8;
+    S2 *v8;
     int v9;
     int v10;
     int v11;
-    S4 *v12;
-    S4 *v13;
-    S4 *v14;
-    S5 *v15;
-    S2 *v16;
+    S2 *v12;
+    S2 *v13;
+    S2 *v14;
+    S3 *v15;
+    S4 *v16;
     int v17;
     int v18;
     int v19;
     unsigned char v20;
-    S3 *v21;
-    S1 loc40;
+    S1 *v21;
+    S5 loc40;
 
 L00508030:
     v0 = this;
     fn_005277a0(0xa);
-    ((int (__stdcall *)(int, S1 *))g_00541ba0)(p2, &loc40);
+    ((class CMapSurface *)this->f154)->RectHitTest((struct tagRECT *)p2, (class CObList *)&loc40);
     v1 = loc40.f4;
     if (!v1) {
         v5 = v1;
@@ -124,8 +128,8 @@ L00508118:
 L00508133:
     v14 = v13->f0;
     v15 = v13->f8;
-    v16 = ((S2 * (*)(void))g_00541d94)();
-    v17 = ((int (__stdcall *)(int, int))g_00541d98)(0, 0);
+    v16 = (S4 *)(int)((class CGraphicalObject *)v15)->GetProperties();
+    v17 = (int)((class CDataObject *)v16)->GetByteProperty(0, 0);
     v18 = v17 & 0xff;
     v19 = v0->f438;
     if (v19 == v16->f3c) {
@@ -183,7 +187,7 @@ L005081dd:
         goto L005081f2;
     }
 L005081e2:
-    if ((unsigned char)((char (__stdcall *)(int, int))g_00541d98)(1, 0) <= 60) {
+    if ((unsigned char)(int)((class CDataObject *)v16)->GetByteProperty(1, 0) <= 60) {
         goto L00508209;
     }
 L005081f2:
@@ -209,6 +213,5 @@ L00508227:
     v21->fn_005084e0();
 L0050822e:
 L00508236:
-    fn_00527794();
-    return;
+    return fn_00527794();
 }

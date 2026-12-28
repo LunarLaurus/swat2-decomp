@@ -1,6 +1,5 @@
-// 0x0051c910 OPEN flags=/O2 size=3111
-// OPEN: DIFFERENT size differs: the object's function "?fn_0051c910@S3@@QAEHXZ" is 2784 bytes, declared 3111; DISTANCE order=211 size=327 slots=5 regs_local=6 regs_eval=1 bytes=1986
-// OPEN: tried: Reddington draft or search.
+// 0x0051c910 OPEN flags=/O2 /GX size=3111
+// OPEN: DIFFERENT size differs: the object's function "?fn_0051c910@S3@@QAEHXZ" is 2816 bytes, declared 3111; DISTANCE order=199 size=295 slots=0 regs_local=3 regs_eval=0 bytes=2013
 #include <string.h>
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -11,6 +10,8 @@ typedef struct S6 S6;
 typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 struct S1 { int unk0; S1 *f4; };
 struct S2 { int fn_00448120(int, int, S6 *, S3 *, int); };
 struct S3 { int unk0[29]; int f74; int unk78; int f7c; int f80; int fn_00504b00(void); int fn_0051c910(void); };
@@ -105,7 +106,6 @@ int S3::fn_0051c910(void)
     S1 *v54;
     S4 *v55;
     int v57;
-    int v58;
     S5 loc96;
     S6 loc88;
     S7 loc72;
@@ -378,49 +378,48 @@ int S3::fn_0051c910(void)
     fn_00527776();
     fn_005277dc();
     fn_00527770(0x447);
-    v57 = g_00541d98;
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(8, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(8, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x444), 0xef78, 0);
     fn_00527770(0x44a);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(9, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(9, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x445), 0xef79, 0);
     fn_00527770(0x44b);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0xa, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0xa, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x448), 0xef7a, 0);
     fn_00527770(0x44c);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0xb, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0xb, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x449), 0xef7b, 0);
     fn_00527770(0x453);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0x47, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0x47, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x44e), 0xef7d, 0);
     fn_00527770(0x454);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0x49, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0x49, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x44f), 0xef7e, 0);
     fn_00527770(0x455);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0x48, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0x48, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x450), 0xef7f, 0);
     fn_00527770(0x456);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0xc, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0xc, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x451), 0xef7c, 0);
     fn_00527770(0x457);
-    fn_00527800(&loc96, (int)&g_005866e0, ((int (__stdcall *)(int, int))v57)(0xd, 0) & 0xff);
+    fn_00527800(&loc96, (int)&g_005866e0, (int)((class CDataObject *)this->f74)->GetByteProperty(0xd, 0) & 0xff);
     fn_0052777c(loc96.f0);
     fn_0051b690(fn_00527770(0x452), 0xef80, 0);
     fn_00527770(0x459);
     fn_00527800(&loc96, (int)&g_00575c94);
     fn_0052777c(loc96.f0);
     fn_00527770(0x458);
-    v58 = g_005d2fa0->fn_00509260();
-    this->f7c = v58;
-    fn_00527800(&loc96, (int)&g_00575c90, v58);
+    v57 = g_005d2fa0->fn_00509260();
+    this->f7c = v57;
+    fn_00527800(&loc96, (int)&g_00575c90, v57);
     fn_0052777c(loc96.f0);
     this->f80 = 0;
     fn_005278b4();

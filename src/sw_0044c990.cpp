@@ -1,12 +1,12 @@
-// 0x0044c990 OPEN flags=/O2 size=1436
-// OPEN: DIFFERENT size differs: the object's function "?fn_0044c990@@YGHPAUS1@@HHHH@Z" is 992 bytes, declared 1436; DISTANCE order=454 size=444 slots=0 regs_local=4 regs_eval=26 bytes=698
-// OPEN: tried: Reddington draft or search.
+// 0x0044c990 OPEN flags=/O2 /GX size=1436
+// OPEN: DIFFERENT size differs: the object's function "?fn_0044c990@@YGHPAUS1@@HHHH@Z" is 1040 bytes, declared 1436; DISTANCE order=416 size=396 slots=0 regs_local=5 regs_eval=22 bytes=755
 typedef struct S1 S1;
 typedef struct S2 S2;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 struct S1 { S2 *fn_00407530(int, int, int, int, int, int, int, int); int fn_00522710(int, int, int, int); int fn_00522800(int, int, int, int); int fn_005228b0(int, int, int); int fn_00522900(int, int, int); int fn_00522df0(int, int, int); int fn_00522fe0(int, int, int, int); int fn_00523040(int, int, int, int); int fn_005230d0(int, int, int); int fn_005232e0(int, int, int); int fn_005234d0(int, int, int); int fn_00523bc0(int, int, int, int, int); int fn_00524030(int, int, int, int, int); int fn_005241e0(int, int, int); int fn_00524770(int, int, int, int); int fn_00524b40(int, int); int fn_00524c40(int, int, int); };
 struct S2 { int fn_00407b70(int); };
 extern unsigned char g_0044cf2c[];
-extern int g_00541d98;
 extern int g_00577648;
 extern int g_00583fb0;
 int fn_004a9000(int, S1 *);
@@ -25,7 +25,7 @@ int __stdcall fn_0044c990(S1 *p1, int p2, int p3, int p4, int p5)
     int v7;
 
 L0044c990:
-    v0 = ((int (__stdcall *)(int, int))g_00541d98)(0, 0);
+    v0 = (int)((class CDataObject *)p2)->GetByteProperty(0, 0);
     if ((unsigned int)((v0 & 0xff) - 6) > 40) {
         goto L0044ce78;
     }

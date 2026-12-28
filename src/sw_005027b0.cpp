@@ -1,6 +1,5 @@
-// 0x005027b0 OPEN flags=/O2 size=334
-// OPEN: DIFFERENT size differs: the object's function "?fn_005027b0@S4@@QAEHH@Z" is 272 bytes, declared 334; DISTANCE order=25 size=62 slots=0 regs_local=2 regs_eval=13 bytes=192
-// OPEN: tried: Reddington draft or search.
+// 0x005027b0 OPEN flags=/O2 /GX size=334
+// OPEN: DIFFERENT size differs: the object's function "?fn_005027b0@S4@@QAEHH@Z" is 272 bytes, declared 334; DISTANCE order=19 size=62 slots=0 regs_local=2 regs_eval=13 bytes=189
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -9,6 +8,10 @@ typedef struct S5 S5;
 typedef struct S6 S6;
 typedef struct S7 S7;
 typedef struct S8 S8;
+class CMapSurface;
+class CResourceManager;
+class __declspec(dllimport) CMapSurface { public: void Restore(void); };
+class __declspec(dllimport) CResourceManager { public: void Restore(void); };
 struct S1 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int fn_004883c0(void); };
 struct S2 { int unk0[9]; int f24; };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; S3 *f20; };
@@ -18,8 +21,6 @@ struct S6 { int f0; };
 struct S7 { S8 *f0; };
 struct S8 { int unk0[31]; int f7c; };
 extern int g_00541a38;
-extern int g_00541a3c;
-extern int g_00541a40;
 extern int g_00541be4;
 extern S6 *g_00541c28;
 extern int g_00541cdc;
@@ -81,10 +82,8 @@ int S4::fn_005027b0(int p1)
                         v5 = v5->f20;
                     }
                     ((int (*)(S3 *))g_00541a38)(v5);
-                    ((int (*)(void))g_00541be4)();
-                    ((int (*)(void))g_00541a3c)();
-                    ((int (*)(void))g_00541cdc)();
-                    ((int (*)(void))g_00541a40)();
+                    ((class CResourceManager *)((int (*)(void))g_00541be4)())->Restore();
+                    ((class CMapSurface *)((int (*)(void))g_00541cdc)())->Restore();
                     v1->f24 = 0;
                     v3->vf24();
                 }

@@ -1,6 +1,5 @@
-// 0x004cd640 OPEN flags=/O2 size=173
-// OPEN: DIFFERENT size differs: the object's function "?fn_004cd640@S1@@QAEHH@Z" is 112 bytes, declared 173; DISTANCE order=34 size=61 slots=0 regs_local=1 regs_eval=6 bytes=90
-// OPEN: tried: Reddington draft or search.
+// 0x004cd640 OPEN flags=/O2 /GX size=173
+// OPEN: DIFFERENT size differs: the object's function "?fn_004cd640@S1@@QAEHH@Z" is 112 bytes, declared 173; DISTANCE order=32 size=61 slots=0 regs_local=1 regs_eval=6 bytes=90
 typedef struct S1 S1;
 typedef struct S2 S2;
 struct S1 { int unk0[33]; S2 *f84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int fa0; int fn_004cd640(int); };
@@ -17,6 +16,8 @@ int S1::fn_004cd640(int p1)
     int v4;
     int v5;
     int v7;
+    int v8;
+    int v9;
 
     if (this->f84 != 0) {
         v0 = this;
@@ -32,23 +33,19 @@ int S1::fn_004cd640(int p1)
     }
     v3 = this->f84;
     v4 = v3->f8;
-    if (!v4) {
-        goto L004cd6c0;
-    }
-    v5 = 0;
-    for (;;) {
-        if (v5 >= v4) {
-            goto L004cd6b6;
+    if (v4) {
+        v5 = 0;
+        while (v5 < v4) {
+            v5 += 1;
         }
-        v5 += 1;
+        v7 = 1;
+    } else {
+        v5 = 0;
+        v7 = 1;
     }
-L004cd6b6:
-    v7 = 1;
-    goto L004cd6c9;
-L004cd6c0:
-    v5 = 0;
-    v7 = 1;
-L004cd6c9:
     fn_00527d28(v5, p1, v7);
-    return this->fa0++ + 1;
+    v8 = this->fa0;
+    v9 = v8 + 1;
+    this->fa0 = v9;
+    return v9;
 }

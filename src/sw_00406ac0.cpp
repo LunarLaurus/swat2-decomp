@@ -1,6 +1,5 @@
-// 0x00406ac0 OPEN flags=/O2 size=316
-// OPEN: DIFFERENT size differs: the object's function "?fn_00406ac0@@YAHHH@Z" is 320 bytes, declared 316 (if the 4 extra bytes are the file's own static init and exit code, declare behind=4 on the header line); DISTANCE order=91 size=4 slots=0 regs_local=0 regs_eval=13 bytes=204
-// OPEN: tried: Reddington draft or search.
+// 0x00406ac0 OPEN flags=/O2 /GX size=316
+// OPEN: DIFFERENT byte 20 (address 0x00406ad4) differs; DISTANCE order=87 size=0 slots=0 regs_local=0 regs_eval=13 bytes=204
 int fn_00406ac0(int p1, int p2)
 {
     if ((unsigned int)p2 <= 15) {
@@ -36,10 +35,9 @@ int fn_00406ac0(int p1, int p2)
         case 0xe:
             return (p1 >> 2) + (p1 >> 3) + (p1 >> 1) + (p1 >> 4);
         case 0xf:
-            goto L00406bb6;
+            return p1;
         }
         return 0;
     }
-L00406bb6:
     return p1;
 }

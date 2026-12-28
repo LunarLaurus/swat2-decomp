@@ -1,6 +1,5 @@
-// 0x004e3db0 OPEN flags=/O2 size=240
-// OPEN: DIFFERENT size differs: the object's function "?fn_004e3db0@@YGXH@Z" is 256 bytes, declared 240 (if the 16 extra bytes are the file's own static init and exit code, declare behind=16 on the header line); DISTANCE order=78 size=16 slots=4 regs_local=1 regs_eval=0 bytes=162
-// OPEN: tried: Reddington draft or search.
+// 0x004e3db0 OPEN flags=/O2 /GX size=240
+// OPEN: DIFFERENT byte 0 (address 0x004e3db0) differs; DISTANCE order=76 size=0 slots=4 regs_local=0 regs_eval=0 bytes=172
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -24,7 +23,7 @@ int fn_00527776(void);
 int __stdcall fn_005277d6(int);
 int __stdcall fn_005279b0(S2 *);
 
-void __stdcall fn_004e3db0(int p1)
+int __stdcall fn_004e3db0(int p1)
 {
     int v0;
     S1 *v1;
@@ -41,7 +40,7 @@ void __stdcall fn_004e3db0(int p1)
         case 0x2753:
         case 0x276b:
         case 0x276c:
-            goto L004e3e5d;
+            return fn_005275de();
         case 0x271f:
         case 0x2720:
         case 0x2721:
@@ -116,10 +115,9 @@ void __stdcall fn_004e3db0(int p1)
         case 0x2768:
         case 0x2769:
         case 0x276a:
-            goto L004e3e0b;
+            break;
         }
     }
-L004e3e0b:
     if (v0 != 0) {
         goto L004e3e4c;
     }
@@ -134,6 +132,5 @@ L004e3e47:
     fn_00527110();
 L004e3e4c:
     fn_005279b0(&loc672);
-L004e3e5d:
-    fn_005275de();
+    return fn_005275de();
 }

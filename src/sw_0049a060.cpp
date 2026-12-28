@@ -1,19 +1,19 @@
-// 0x0049a060 OPEN flags=/O2 size=1054
-// OPEN: DIFFERENT size differs: the object's function "?fn_0049a060@S4@@QAEPAUS2@@XZ" is 944 bytes, declared 1054; DISTANCE order=120 size=110 slots=1 regs_local=11 regs_eval=2 bytes=669
-// OPEN: tried: Reddington draft or search.
+// 0x0049a060 OPEN flags=/O2 /GX size=1054
+// OPEN: DIFFERENT size differs: the object's function "?fn_0049a060@S4@@QAEPAUS2@@XZ" is 944 bytes, declared 1054; DISTANCE order=113 size=110 slots=1 regs_local=11 regs_eval=2 bytes=662
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
+class CGame;
+class __declspec(dllimport) CGame { public: unsigned long GetPlayerID(void); };
 struct S1 { int fn_00491100(S2 *); };
 struct S2 { int unk0; int unk4; int f8; int unkc; int unk10; int unk14; S2 *f18; int unk1c; int f20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int f3c; int unk40; int unk44; int unk48; S6 *f4c; int f50; int unk54; int unk58; int f5c; int unk60[220]; int f3d0; S2 *fn_00507310(S2 *); };
 struct S3 { int fn_00480990(S2 *); int fn_00480c70(void); };
 struct S4 { int unk0[132]; int f210; int unk214[11]; int f240; int unk244[926]; int f10bc; int unk10c0[60]; S2 *f11b0; S2 *f11b4; int unk11b8; int f11bc; int unk11c0; int unk11c4; int unk11c8; int unk11cc; char unk11d0; unsigned char f11d1; S5 *fn_00407530(int, int, int, int, int, int, int, int); int fn_00494a70(void); int fn_00497540(void); int fn_00497630(void); S2 *fn_00497d50(S2 *); S2 *fn_0049a060(void); int fn_0049d5d0(void); int fn_004a6390(void); S2 *fn_004a6960(void); int fn_004a69b0(void); };
 struct S5 { int fn_00407b70(int); };
 struct S6 { int f0; };
-extern int g_00541ac4;
 extern int g_00541e20;
 extern int g_0057bc10;
 extern S2 *g_005d2fa0;
@@ -80,7 +80,7 @@ S2 *S4::fn_0049a060(void)
         ((S1 *)((int)this + 0x980))->fn_00491100(this->fn_00497d50((S2 *)6));
         ((S1 *)((int)this + 0xa08))->fn_00491100(this->fn_00497d50((S2 *)7));
         this->fn_004a6390();
-        if (((int (*)(void))g_00541ac4)() == v6->f20) {
+        if ((int)((class CGame *)g_005d2fa0)->GetPlayerID() == v6->f20) {
             fn_005278c0(1);
             v8 = (S2 *)((int)this + 0xc68);
             v9 = 1;

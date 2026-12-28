@@ -1,6 +1,5 @@
-// 0x004be220 OPEN flags=/O2 size=561
-// OPEN: DIFFERENT size differs: the object's function "?fn_004be220@S2@@QAEXXZ" is 496 bytes, declared 561; DISTANCE order=33 size=65 slots=0 regs_local=11 regs_eval=29 bytes=369
-// OPEN: tried: Reddington draft or search.
+// 0x004be220 OPEN flags=/O2 /GX size=561
+// OPEN: DIFFERENT size differs: the object's function "?fn_004be220@S2@@QAEXXZ" is 512 bytes, declared 561; DISTANCE order=30 size=49 slots=0 regs_local=2 regs_eval=30 bytes=371
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -11,46 +10,47 @@ typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
 typedef struct S10 S10;
+class CDataObject;
+class CGame;
+class __declspec(dllimport) CDataObject { public: unsigned short GetWordProperty(int, int); void SetProperty(int, const char *); void SetProperty(int, unsigned char); void SetProperty(int, unsigned short); };
+class __declspec(dllimport) CGame { public: int IsPlayerHost(void); };
 struct S1 { int fn_004e55b0(int); };
 struct S2 { int unk0[183]; int f2dc; int unk2e0[70]; int f3f8; int f3fc; int f400; void fn_004be220(void); };
-struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
-struct S4 { int unk0[110]; int f1b8; int unk1bc[93]; S5 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
-struct S5 { int unk0[30]; S6 *f78; S6 *f7c; };
-struct S6 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
-struct S7 { int unk0; S10 *f4; int unk8; int unkc; int unk10; };
-struct S8 { int f0; int f4; int f8; int fc; int f10; int f14; };
-struct S9 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int unk1c; int unk20; };
-struct S10 { int f0; };
-extern int g_00541b0c;
-extern int g_00541b4c;
-extern int g_00541c08;
+struct S3 { int unk0[110]; int f1b8; int unk1bc[93]; S6 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
+struct S4 { int f0; };
+struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
+struct S6 { int unk0[30]; S7 *f78; S7 *f7c; };
+struct S7 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
+struct S8 { int unk0; S4 *f4; int unk8; int unkc; int unk10; };
+struct S9 { int f0; int f4; int f8; int fc; int f10; int f14; };
+struct S10 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int unk1c; int unk20; };
 extern int g_00541d24;
-extern int g_00541d9c;
 extern int g_0059d928;
-extern S4 *g_005d2fa0;
+extern S3 *g_005d2fa0;
 int fn_004011e0(int, int);
-S3 *fn_00401aa0(int);
-int fn_00402750(int, S7 *);
-int fn_00444870(S6 *, int, int, int, int, int);
+S5 *fn_00401aa0(int);
+int fn_00402750(int, S8 *);
+int fn_00444870(S7 *, int, int, int, int, int);
 int fn_00527626(void);
 int fn_0052762c(void);
 
 void S2::fn_004be220(void)
 {
-    int v0;
-    S3 *v1;
+    S3 *v0;
+    int v1;
     S4 *v2;
     S5 *v3;
-    S6 *v4;
-    int v5;
-    S3 *v6;
-    S4 *v7;
-    S5 *v8;
+    S3 *v4;
+    S6 *v5;
+    S7 *v6;
+    S5 *v7;
+    S3 *v8;
     S6 *v9;
-    int v10;
-    S7 loc80;
-    S8 loc60;
-    S9 loc36;
+    S7 *v10;
+    int v11;
+    S8 loc80;
+    S9 loc60;
+    S10 loc36;
 
     loc36.f0 = 0xc;
     loc36.f4 = 0xe;
@@ -65,40 +65,42 @@ void S2::fn_004be220(void)
     loc60.f10 = 0x15;
     loc60.f14 = 0x17;
     fn_0052762c();
-    if (g_005d2fa0->f1b8) {
-        v0 = ((int (*)(void))g_00541b4c)();
-    } else {
-        v0 = 1;
+    v0 = g_005d2fa0;
+    if (v0->f1b8) {
+        v1 = ((class CGame *)v0)->IsPlayerHost();
+        goto L004be2cc;
     }
-    if (v0) {
+    v1 = 1;
+L004be2cc:
+    if (v1) {
         fn_00402750(6, &loc80);
-        this->f2dc = loc80.f4->f0 + 1;
-        v1 = fn_00401aa0(((int *)&loc60)[loc80.f4->f0]);
-        v2 = g_005d2fa0;
-        v3 = v2->f330;
-        v4 = v3->f7c;
-        v4->fn_005219a0(1, 0);
-        ((int (__stdcall *)(int, int))g_00541d9c)(0, 7);
-        v5 = g_00541d24;
-        this->f400 = fn_00444870(v4, v1->f1c, v1->f20, v1->f30, 0x1f, 0);
-        ((int (__stdcall *)(int, int))g_00541c08)(0x29, ((int (__stdcall *)(int, int))v5)(0x29, 0) | 0x3f);
+        v2 = loc80.f4;
+        this->f2dc = v2->f0 + 1;
+        v3 = fn_00401aa0(((int *)&loc60)[v2->f0]);
+        v4 = g_005d2fa0;
+        v5 = v4->f330;
+        v6 = v5->f7c;
+        v6->fn_005219a0(1, 0);
+        ((class CDataObject *)v6)->SetProperty(0, (unsigned char)7);
+        this->f400 = fn_00444870(v6, v3->f1c, v3->f20, v3->f30, 0x1f, 0);
+        ((class CDataObject *)v6)->SetProperty(0x29, (unsigned short)((int)((class CDataObject *)v6)->GetWordProperty(0x29, 0) | 0x3f));
         if (g_005d2fa0->f474 == 1) {
             goto L004be42d;
         }
-        v6 = fn_00401aa0(((int *)&loc36)[loc80.f4->f0]);
-        v7 = g_005d2fa0;
-        v8 = v7->f330;
-        v9 = v8->f78;
-        ((int (__stdcall *)(int, int))g_00541b0c)(4, (int)&g_0059d928);
-        v9->f3c = this->f3f8;
-        v9->f44 = 3;
-        v9->fn_005219a0(1, 0);
-        v9->fn_005219a0(6, 0);
-        v9->fn_005219a0(0x24, 0);
-        v10 = fn_00444870(v9, v6->f1c, v6->f20, v6->f30, 0x1e, 0);
-        ((int (__stdcall *)(int, int))g_00541c08)(0x29, ((int (__stdcall *)(int, int))v5)(0x29, 0) | 0x3f);
-        fn_004011e0(v10, 0x24);
-        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v10);
+        v7 = fn_00401aa0(((int *)&loc36)[loc80.f4->f0]);
+        v8 = g_005d2fa0;
+        v9 = v8->f330;
+        v10 = v9->f78;
+        ((class CDataObject *)v10)->SetProperty(4, (const char *)(int)&g_0059d928);
+        v10->f3c = this->f3f8;
+        v10->f44 = 3;
+        v10->fn_005219a0(1, 0);
+        v10->fn_005219a0(6, 0);
+        v10->fn_005219a0(0x24, 0);
+        v11 = fn_00444870(v10, v7->f1c, v7->f20, v7->f30, 0x1e, 0);
+        ((class CDataObject *)v10)->SetProperty(0x29, (unsigned short)((int)((class CDataObject *)v10)->GetWordProperty(0x29, 0) | 0x3f));
+        fn_004011e0(v11, 0x24);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v11);
     }
 L004be42d:
     fn_00527626();

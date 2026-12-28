@@ -1,6 +1,5 @@
-// 0x004c27a0 OPEN flags=/O2 size=1416
-// OPEN: DIFFERENT size differs: the object's function "?fn_004c27a0@S4@@QAEHXZ" is 1280 bytes, declared 1416; DISTANCE order=121 size=136 slots=0 regs_local=4 regs_eval=52 bytes=950
-// OPEN: tried: Reddington draft or search.
+// 0x004c27a0 OPEN flags=/O2 /GX size=1416
+// OPEN: DIFFERENT size differs: the object's function "?fn_004c27a0@S2@@QAEHXZ" is 1312 bytes, declared 1416; DISTANCE order=108 size=104 slots=0 regs_local=4 regs_eval=53 bytes=958
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -20,71 +19,71 @@ typedef struct S16 S16;
 typedef struct S17 S17;
 typedef struct S18 S18;
 typedef struct S19 S19;
-struct S1 { int unk0[15]; int f3c; };
-struct S2 { int unk0[15]; int f3c; };
-struct S3 { int fn_004e55b0(int); };
-struct S4 { int unk0[251]; int f3ec; int f3f0; int unk3f4; int unk3f8; int f3fc; int f400; int f404; int f408; int unk40c; S1 *f410; S1 *f414; S8 *f418; S8 *f41c; S8 *f420; S5 *f424; S5 *f428; S5 *f42c; S5 *f430; S5 *f434; S5 *f438; S5 *f43c; S5 *f440; S5 *f444; S5 *f448; S5 *f44c; int fn_004c27a0(void); };
-struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
-struct S6 { int unk0[110]; int f1b8; int unk1bc[93]; S7 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
-struct S7 { int unk0[81]; S8 *f144; S8 *f148; S8 *f14c; int unk150[60]; S8 *f240; S8 *f244; };
-struct S8 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
-struct S9 { S1 *fn_0047d3c0(void); };
-struct S10 { S9 *f0; };
+class CDataObject;
+class CDataObjectSet;
+class CGame;
+class __declspec(dllimport) CDataObject { public: void SetProperty(int, const char *); void SetProperty(int, unsigned char); void SetProperty(int, unsigned long); void TransferProperties(class CDataObject *); };
+class __declspec(dllimport) CDataObjectSet { public: void AddObject(class CDataObject *); };
+class __declspec(dllimport) CGame { public: int IsPlayerHost(void); };
+struct S1 { int fn_004e55b0(int); };
+struct S2 { int unk0[251]; int f3ec; int f3f0; int unk3f4; int unk3f8; int f3fc; int f400; int f404; int f408; int unk40c; S9 *f410; S9 *f414; S6 *f418; S6 *f41c; S6 *f420; S3 *f424; S3 *f428; S3 *f42c; S3 *f430; S3 *f434; S3 *f438; S3 *f43c; S3 *f440; S3 *f444; S3 *f448; S3 *f44c; int fn_004c27a0(void); };
+struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
+struct S4 { int unk0[110]; int f1b8; int unk1bc[93]; S5 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
+struct S5 { int unk0[81]; S6 *f144; S6 *f148; S6 *f14c; int unk150[60]; S6 *f240; S6 *f244; };
+struct S6 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
+struct S7 { int unk0[15]; int f3c; };
+struct S8 { S9 *fn_0047d3c0(void); };
+struct S9 { int unk0[15]; int f3c; };
+struct S10 { S8 *f0; };
 struct S11 { int unk0; S19 *f4; int unk8; int unkc; int unk10; };
 struct S12 { int f0; };
 struct S13 { int f0; };
 struct S14 { int f0; };
 struct S15 { int f0; };
 struct S16 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int f3c; int f40; int unk44; int f48; };
-struct S17 { S2 *fn_0047df10(int); };
+struct S17 { S7 *fn_0047df10(int); };
 struct S18 { int f0; };
 struct S19 { int f0; int f4; };
-extern int g_00541aac;
-extern int g_00541b0c;
-extern int g_00541b4c;
-extern int g_00541bd8;
-extern int g_00541cd4;
-extern int g_00541d9c;
 extern int g_005abcd4;
 extern S17 *g_005d24d0;
-extern S6 *g_005d2fa0;
+extern S4 *g_005d2fa0;
 int fn_004011e0(int, int);
-S5 *fn_00401aa0(int);
+S3 *fn_00401aa0(int);
 int fn_00402750(int, S11 *);
-int fn_00444870(S8 *, int, int, int, int, int);
-int fn_0047e390(S1 *, int, int);
-S9 *fn_005272b0(int);
+int fn_00444870(S6 *, int, int, int, int, int);
+int fn_0047e390(S9 *, int, int);
+S8 *fn_005272b0(int);
 int fn_005275de(void);
 int fn_00527626(void);
 int fn_0052762c(void);
 S18 *__stdcall fn_005277c4(int);
 
-int S4::fn_004c27a0(void)
+int S2::fn_004c27a0(void)
 {
     int v0;
-    S5 *v1;
-    S5 *v2;
-    S5 *v3;
-    S6 *v4;
-    S7 *v5;
-    S8 *v6;
-    S5 *v7;
-    S2 *v8;
-    S9 *v9;
-    S1 *v10;
-    S5 *v11;
-    S2 *v12;
-    S9 *v13;
-    S1 *v14;
-    S5 *v15;
-    S6 *v16;
-    S7 *v17;
-    S8 *v18;
+    S3 *v1;
+    S3 *v2;
+    S3 *v3;
+    S4 *v4;
+    S5 *v5;
+    S6 *v6;
+    S3 *v7;
+    S7 *v8;
+    S8 *v9;
+    S9 *v10;
+    S3 *v11;
+    S7 *v12;
+    S8 *v13;
+    S9 *v14;
+    S3 *v15;
+    S4 *v16;
+    S5 *v17;
+    S6 *v18;
     int v19;
-    S5 *v20;
-    S6 *v21;
-    S7 *v22;
-    S8 *v23;
+    S3 *v20;
+    S4 *v21;
+    S5 *v22;
+    S6 *v23;
     int v24;
     S10 loc116;
     S11 loc112;
@@ -95,7 +94,7 @@ int S4::fn_004c27a0(void)
     S16 loc76;
 
     if (g_005d2fa0->f1b8) {
-        v0 = ((int (*)(void))g_00541b4c)();
+        v0 = ((class CGame *)g_005d2fa0)->IsPlayerHost();
     } else {
         v0 = 1;
     }
@@ -163,9 +162,9 @@ int S4::fn_004c27a0(void)
         }
         // STAND-IN: unknown type, value read or written at +0x48, the structure is unknown
         *(char *)((char *)&loc76 + 72) = 0;
-        ((int (__stdcall *)(S1 *))g_00541bd8)(v10);
+        ((class CDataObjectSet *)((int)g_005d2fa0 + 0x3ac))->AddObject((class CDataObject *)v10);
         v10->f3c = v8->f3c;
-        ((int (__stdcall *)(S2 *))g_00541aac)(v8);
+        ((class CDataObject *)v10)->TransferProperties((class CDataObject *)v8);
         fn_0047e390(v10, v7->f1c, v7->f20);
         this->f410 = v10;
         v11 = fn_00401aa0(((int *)&loc76)[this->f404 * 5]);
@@ -184,16 +183,16 @@ L004c2b1c:
 L004c2b1e:
         // STAND-IN: unknown type, value read or written at +0x48, the structure is unknown
         *(char *)((char *)&loc76 + 72) = 0;
-        ((int (__stdcall *)(S1 *))g_00541bd8)(v14);
+        ((class CDataObjectSet *)((int)g_005d2fa0 + 0x3ac))->AddObject((class CDataObject *)v14);
         v14->f3c = v12->f3c;
-        ((int (__stdcall *)(S2 *))g_00541aac)(v12);
+        ((class CDataObject *)v14)->TransferProperties((class CDataObject *)v12);
         // STAND-IN: unknown type, value read or written at +0x48, the structure is unknown
         *(char *)((char *)&loc76 + 72) = 3;
-        ((int (__stdcall *)(int, int))g_00541b0c)(1, fn_005277c4((int)&g_005abcd4)->f0);
+        ((class CDataObject *)v14)->SetProperty(1, (const char *)fn_005277c4((int)&g_005abcd4)->f0);
         // STAND-IN: unknown type, value read or written at +0x48, the structure is unknown
         *(char *)((char *)&loc76 + 72) = 0;
         fn_005275de();
-        ((int (__stdcall *)(int, int))g_00541cd4)(0xf, 0xf133);
+        ((class CDataObject *)v14)->SetProperty(0xf, (unsigned long)0xf133);
         fn_0047e390(v14, v11->f1c, v11->f20);
         this->f414 = v14;
         v15 = fn_00401aa0(((int *)&loc92)[this->f404 * 5]);
@@ -213,18 +212,18 @@ L004c2b1e:
         fn_004011e0(v19, 0x24);
         v18->fn_005219a0(0xe, 0);
         this->f41c = v18;
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v19);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v19);
         v20 = fn_00401aa0(((int *)&loc88)[this->f404 * 5]);
         v21 = g_005d2fa0;
         v22 = v21->f330;
         v23 = v22->f148;
         v23->f3c = this->f3f0;
         v23->f44 = 3;
-        ((int (__stdcall *)(int, int))g_00541d9c)(0, 7);
+        ((class CDataObject *)v23)->SetProperty(0, (unsigned char)7);
         v24 = fn_00444870(v23, v20->f1c, v20->f20, v20->f30, 0x52, 0);
         v23->fn_005219a0(1, 0);
         this->f418 = v23;
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v24);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v24);
 L004c2d01:
         loc76.f48 = -1;
         v0 = fn_00527626();

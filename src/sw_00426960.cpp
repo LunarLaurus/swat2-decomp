@@ -1,6 +1,5 @@
-// 0x00426960 OPEN flags=/O2 size=420
-// OPEN: DIFFERENT size differs: the object's function "?fn_00426960@S3@@QAEXXZ" is 352 bytes, declared 420; DISTANCE order=72 size=68 slots=0 regs_local=1 regs_eval=0 bytes=279
-// OPEN: tried: Reddington draft or search.
+// 0x00426960 OPEN flags=/O2 /GX size=420
+// OPEN: DIFFERENT size differs: the object's function "?fn_00426960@S3@@QAEXXZ" is 352 bytes, declared 420; DISTANCE order=67 size=68 slots=0 regs_local=1 regs_eval=0 bytes=275
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -10,6 +9,10 @@ typedef struct S6 S6;
 typedef struct S7 S7;
 typedef struct S8 S8;
 typedef struct S9 S9;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int f0; int f4; };
 struct S2 { int f0; S5 *f4; S5 *f8; int unkc; int f10; };
 struct S3 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual int vf6(void); int unk4; S9 *f8; int unkc; int f10; int f14; int unk18; int f1c; unsigned char f20; char unk21; short unk22; int f24; int f28; int f2c; int unk30; int unk34; int f38; void fn_00426960(void); S4 *fn_00426cc0(S2 *); };
@@ -22,8 +25,6 @@ struct S9 { int fn_00525000(void); };
 extern S6 *g_00541c28;
 extern int g_00541d18;
 extern int g_00541d1c;
-extern int g_00541d94;
-extern int g_00541d98;
 extern S7 *g_005d23dc;
 extern S8 *g_005d2fa0;
 int fn_004a9350(int, int, int);
@@ -67,8 +68,7 @@ L0042699d:
         return;
     }
 L00426a35:
-    ((int (*)(void))g_00541d94)();
-    if (!((char (__stdcall *)(int, int))g_00541d98)(0x19, 0)) {
+    if (!(int)((class CDataObject *)(int)((class CGraphicalObject *)this->f8)->GetProperties())->GetByteProperty(0x19, 0)) {
         v4 = g_005d23dc->ff0;
 L00426a5e:
         this->f20 = v4;

@@ -1,6 +1,5 @@
-// 0x00486440 OPEN flags=/O2 size=389
-// OPEN: DIFFERENT size differs: the object's function "?fn_00486440@S3@@QAEHPAUS4@@@Z" is 336 bytes, declared 389; DISTANCE order=53 size=53 slots=3 regs_local=5 regs_eval=13 bytes=217
-// OPEN: tried: Reddington draft or search.
+// 0x00486440 OPEN flags=/O2 /GX size=389
+// OPEN: DIFFERENT size differs: the object's function "?fn_00486440@S3@@QAEHPAUS4@@@Z" is 336 bytes, declared 389; DISTANCE order=52 size=53 slots=3 regs_local=5 regs_eval=13 bytes=210
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -13,6 +12,8 @@ typedef struct S9 S9;
 typedef struct S10 S10;
 typedef struct S11 S11;
 typedef struct S12 S12;
+class CGame;
+class __declspec(dllimport) CGame { public: void FlushServer(void); };
 struct S1 { int fn_00406d10(int); };
 struct S2 { virtual void vf0(void); virtual int vf1(int); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual int vf8(void); virtual int vf9(void); int unk4[86]; S7 *f15c; };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24[115]; S8 *f1f0; int fn_00486440(S4 *); };
@@ -26,7 +27,6 @@ struct S10 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int u
 struct S11 { S12 *f0; };
 struct S12 { int unk0[24]; int f60; };
 extern int g_00541a88;
-extern int g_00541a8c;
 extern int g_00541e4c;
 extern int g_005d2090;
 extern S8 *g_005d23dc;
@@ -49,8 +49,10 @@ int S3::fn_00486440(S4 *p1)
     S6 *v1;
     S2 *v2;
     S7 *v3;
-    S4 *v4;
+    S8 *v4;
     S2 *v5;
+    S4 *v6;
+    S2 *v7;
 
     v0 = fn_005027a0();
     v1 = v0->fe8;
@@ -58,7 +60,7 @@ int S3::fn_00486440(S4 *p1)
     fn_004797d0();
     g_005d2fa0->vf9();
     if (p1) {
-        ((int (*)(void))g_00541a8c)();
+        ((class CGame *)g_005d2fa0)->FlushServer();
     }
     g_005d2fa0->vf8();
     ((int (*)(void))fn_00527a34(GetParent(g_005d23dc->f20))->f0->f60)();
@@ -72,25 +74,28 @@ int S3::fn_00486440(S4 *p1)
     v2 = g_005d2fa0;
     v3 = v2->f15c;
     if (v3) {
-        if (v3->f2f4) {
-            v3->f2f4->vf24();
+        v4 = v3->f2f4;
+        if (v4) {
+            v4->vf24();
             v3->f2f4 = 0;
         }
     }
     ((S1 *)&g_005d2090)->fn_00406d10(1);
     this->f1f0 = 0;
     KillTimer(this->f20, 0x64);
-    if (g_005d2fa0) {
-        g_005d2fa0->vf1(1);
+    v5 = g_005d2fa0;
+    if (v5) {
+        v5->vf1(1);
     }
-    v4 = fn_005272b0(0x57c);
-    p1 = v4;
-    if (v4) {
-        v5 = v4->fn_00506420();
-    } else {
-        v5 = 0;
+    v6 = fn_005272b0(0x57c);
+    p1 = v6;
+    if (!v6) {
+        v7 = 0;
+L00486588:
+        g_005d2fa0 = v7;
+        ((int (*)(S2 *))g_00541a88)(v7);
+        return PostMessageA(this->f20, 0x40a, 0, 0);
     }
-    g_005d2fa0 = v5;
-    ((int (*)(S2 *))g_00541a88)(v5);
-    return PostMessageA(this->f20, 0x40a, 0, 0);
+    v7 = v6->fn_00506420();
+    goto L00486588;
 }

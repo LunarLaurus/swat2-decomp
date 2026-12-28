@@ -1,6 +1,5 @@
-// 0x005002e0 OPEN flags=/O2 size=1676
-// OPEN: DIFFERENT size differs: the object's function "?fn_005002e0@S4@@QAEXXZ" is 1600 bytes, declared 1676; DISTANCE order=172 size=76 slots=2 regs_local=16 regs_eval=106 bytes=1180
-// OPEN: tried: Reddington draft or search.
+// 0x005002e0 OPEN flags=/O2 /GX size=1676
+// OPEN: DIFFERENT size differs: the object's function "?fn_005002e0@S2@@QAEHXZ" is 1616 bytes, declared 1676; DISTANCE order=155 size=60 slots=2 regs_local=12 regs_eval=56 bytes=1207
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -16,75 +15,82 @@ typedef struct S12 S12;
 typedef struct S13 S13;
 typedef struct S14 S14;
 typedef struct S15 S15;
-struct S1 { int unk0[15]; int f3c; };
-struct S2 { int unk0[15]; int f3c; };
-struct S3 { int fn_004e55b0(int); };
-struct S4 { int unk0[253]; int f3f4; int f3f8; int f3fc; int f400; void fn_005002e0(void); };
-struct S5 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
-struct S6 { S1 *fn_0047d3c0(void); };
-struct S7 { int unk0[110]; int f1b8; int unk1bc[93]; S8 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
+class CDataObject;
+class CDataObjectSet;
+class CGame;
+class __declspec(dllimport) CDataObject { public: void TransferProperties(class CDataObject *); };
+class __declspec(dllimport) CDataObjectSet { public: void AddObject(class CDataObject *); };
+class __declspec(dllimport) CGame { public: int IsPlayerHost(void); };
+struct S1 { int fn_004e55b0(int); };
+struct S2 { int unk0[253]; int f3f4; int f3f8; int f3fc; int f400; int fn_005002e0(void); };
+struct S3 { int unk0[110]; int f1b8; int unk1bc[93]; S8 *f330; int unk334[76]; int f464; int unk468; int unk46c; int unk470; int f474; };
+struct S4 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; int f20; int unk24; int unk28; int unk2c; int f30; };
+struct S5 { int unk0[15]; int f3c; };
+struct S6 { S7 *fn_0047d3c0(void); };
+struct S7 { int unk0[15]; int f3c; };
 struct S8 { int unk0[59]; S9 *fec; S9 *ff0; S9 *ff4; S9 *ff8; S9 *ffc; S9 *f100; S9 *f104; S9 *f108; S9 *f10c; };
 struct S9 { int unk0[15]; int f3c; int unk40; int f44; int fn_005219a0(int, int); };
 struct S10 { int unk0; S15 *f4; int unk8; int unkc; int unk10; };
 struct S11 { int f0; int f4; int f8; int fc; int f10; int f14; };
 struct S12 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; };
 struct S13 { int f0; int f4; int f8; int fc; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int unk2c; int f30; };
-struct S14 { S2 *fn_0047df10(int); };
+struct S14 { S5 *fn_0047df10(int); };
 struct S15 { int f0; int f4; int f8; int fc; int f10; };
-extern int g_00541aac;
-extern int g_00541b4c;
-extern int g_00541bd8;
 extern S14 *g_005d24d0;
-extern S7 *g_005d2fa0;
+extern S3 *g_005d2fa0;
 int fn_004011e0(int, int);
-S5 *fn_00401aa0(int);
+S4 *fn_00401aa0(int);
 int fn_00402750(int, S10 *);
 int fn_00444870(S9 *, int, int, int, int, int);
-int fn_0047e390(S1 *, int, int);
+int fn_0047e390(S7 *, int, int);
 S6 *fn_005272b0(int);
 int fn_00527626(void);
 int fn_0052762c(void);
 
-void S4::fn_005002e0(void)
+int S2::fn_005002e0(void)
 {
-    int v0;
+    S3 *v0;
     int v1;
-    S5 *v2;
-    S2 *v3;
-    S6 *v4;
-    S1 *v6;
-    S5 *v7;
-    int v8;
-    S5 *v9;
+    int v2;
+    S4 *v3;
+    S5 *v4;
+    S6 *v5;
+    S7 *v7;
+    S4 *v9;
     int v10;
-    S5 *v11;
-    int v12;
-    S5 *v13;
-    int v14;
-    S7 *v15;
-    S5 *v16;
-    S7 *v17;
-    S8 *v18;
-    S9 *v19;
-    int v20;
-    S5 *v21;
-    S7 *v22;
-    S8 *v23;
-    S9 *v24;
-    int v25;
-    S5 *v26;
-    S7 *v27;
-    S8 *v28;
-    S9 *v29;
-    int v30;
-    S5 *v31;
-    S7 *v32;
-    S8 *v33;
-    S9 *v34;
-    S5 *v35;
-    S7 *v36;
-    S8 *v37;
-    S9 *v38;
+    S3 *v11;
+    S4 *v12;
+    int v13;
+    S3 *v14;
+    S4 *v15;
+    int v16;
+    S3 *v17;
+    S4 *v18;
+    int v19;
+    S3 *v20;
+    S4 *v22;
+    S3 *v23;
+    S8 *v24;
+    S9 *v25;
+    int v26;
+    S4 *v27;
+    S3 *v28;
+    S8 *v29;
+    S9 *v30;
+    int v31;
+    S4 *v32;
+    S3 *v33;
+    S8 *v34;
+    S9 *v35;
+    int v36;
+    S4 *v37;
+    S3 *v38;
+    S8 *v39;
+    S9 *v40;
+    S4 *v41;
+    S3 *v42;
+    S8 *v43;
+    S9 *v44;
     S10 loc128;
     S11 loc108;
     S12 loc84;
@@ -115,122 +121,124 @@ void S4::fn_005002e0(void)
     loc108.f10 = 0x49;
     loc108.f14 = 0x4a;
     fn_0052762c();
+    v0 = g_005d2fa0;
     loc52.f30 = 0;
-    if (g_005d2fa0->f1b8) {
-        v0 = ((int (*)(void))g_00541b4c)();
+    if (v0->f1b8) {
+        v1 = ((class CGame *)v0)->IsPlayerHost();
     } else {
-        v0 = 1;
+        v1 = 1;
     }
-    if (!v0) {
+    if (!v1) {
         goto L0050093f;
     }
     fn_00402750(6, &loc128);
-    v1 = 0;
-L0050040b:
-    v2 = fn_00401aa0(((int *)&loc108)[((int *)loc128.f4)[v1]]);
-    v3 = g_005d24d0->fn_0047df10(v1 % 5 + 0x27);
-    v4 = fn_005272b0(0x44);
-    if (!v4) {
-        goto L00500463;
-    }
-    v6 = v4->fn_0047d3c0();
-    goto L00500465;
+    v2 = 0;
+    do {
+        v3 = fn_00401aa0(((int *)&loc108)[((int *)loc128.f4)[v2]]);
+        v4 = g_005d24d0->fn_0047df10(v2 % 5 + 0x27);
+        v5 = fn_005272b0(0x44);
+        if (!v5) {
+            goto L00500463;
+        }
+        v7 = v5->fn_0047d3c0();
+        goto L00500465;
 L00500463:
-    v6 = 0;
+        v7 = 0;
 L00500465:
-    ((int (__stdcall *)(S1 *))g_00541bd8)(v6);
-    v6->f3c = v3->f3c;
-    ((int (__stdcall *)(S2 *))g_00541aac)(v3);
-    fn_0047e390(v6, v2->f1c, v2->f20);
-    if ((v1 + 1) < 3) {
-        v1 += 1;
-        goto L0050040b;
-    }
+        ((class CDataObjectSet *)((int)g_005d2fa0 + 0x3ac))->AddObject((class CDataObject *)v7);
+        v7->f3c = v4->f3c;
+        ((class CDataObject *)v7)->TransferProperties((class CDataObject *)v4);
+        fn_0047e390(v7, v3->f1c, v3->f20);
+        v2 += 1;
+    } while (v2 < 3);
     fn_00402750(8, &loc128);
-    v7 = fn_00401aa0(((int *)&loc84)[loc128.f4->f0]);
-    v8 = fn_00444870(g_005d2fa0->f330->f100, v7->f1c, v7->f20, v7->f30, 0, 0);
-    if (g_005d2fa0->f474 != 1) {
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v8);
+    v9 = fn_00401aa0(((int *)&loc84)[loc128.f4->f0]);
+    v10 = fn_00444870(g_005d2fa0->f330->f100, v9->f1c, v9->f20, v9->f30, 0, 0);
+    v11 = g_005d2fa0;
+    if (v11->f474 != 1) {
+        ((S1 *)((int *)v11->f464)[this->f400])->fn_004e55b0(v10);
     }
-    v9 = fn_00401aa0(((int *)&loc84)[loc128.f4->f4]);
-    v10 = fn_00444870(g_005d2fa0->f330->f104, v9->f1c, v9->f20, v9->f30, 0, 0);
-    if (g_005d2fa0->f474 == 1) {
+    v12 = fn_00401aa0(((int *)&loc84)[loc128.f4->f4]);
+    v13 = fn_00444870(g_005d2fa0->f330->f104, v12->f1c, v12->f20, v12->f30, 0, 0);
+    v14 = g_005d2fa0;
+    if (v14->f474 == 1) {
         goto L00500583;
     }
-    ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v10);
+    ((S1 *)((int *)v14->f464)[this->f400])->fn_004e55b0(v13);
 L00500583:
-    v11 = fn_00401aa0(((int *)&loc84)[loc128.f4->f8]);
-    v12 = fn_00444870(g_005d2fa0->f330->f108, v11->f1c, v11->f20, v11->f30, 0, 0);
-    if (g_005d2fa0->f474 != 1) {
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v12);
+    v15 = fn_00401aa0(((int *)&loc84)[loc128.f4->f8]);
+    v16 = fn_00444870(g_005d2fa0->f330->f108, v15->f1c, v15->f20, v15->f30, 0, 0);
+    v17 = g_005d2fa0;
+    if (v17->f474 != 1) {
+        ((S1 *)((int *)v17->f464)[this->f400])->fn_004e55b0(v16);
     }
-    v13 = fn_00401aa0(((int *)&loc84)[loc128.f4->fc]);
-    v14 = fn_00444870(g_005d2fa0->f330->f10c, v13->f1c, v13->f20, v13->f30, 0, 0);
-    if (g_005d2fa0->f474 == 1) {
-        v15 = g_005d2fa0;
+    v18 = fn_00401aa0(((int *)&loc84)[loc128.f4->fc]);
+    v19 = fn_00444870(g_005d2fa0->f330->f10c, v18->f1c, v18->f20, v18->f30, 0, 0);
+    v20 = g_005d2fa0;
+    if (v20->f474 == 1) {
     } else {
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(v14);
-        v15 = g_005d2fa0;
+        ((S1 *)((int *)v20->f464)[this->f400])->fn_004e55b0(v19);
+        v20 = g_005d2fa0;
     }
-    if (v15->f474 != 1) {
+    if (v20->f474 != 1) {
         fn_00402750(0xa, &loc128);
-        v16 = fn_00401aa0(((int *)&loc52)[loc128.f4->f0]);
-        v17 = g_005d2fa0;
-        v18 = v17->f330;
-        v19 = v18->fec;
-        v19->f3c = this->f3f4;
-        v19->f44 = 6;
-        v19->fn_005219a0(1, 0);
-        v19->fn_005219a0(6, 0);
-        v19->fn_005219a0(0x24, 0);
-        v20 = fn_00444870(v19, v16->f1c, v16->f20, v16->f30, 0x3b, 0);
-        fn_004011e0(v20, 0x24);
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v20);
-        v21 = fn_00401aa0(((int *)&loc52)[loc128.f4->f4]);
-        v22 = g_005d2fa0;
-        v23 = v22->f330;
-        v24 = v23->ff0;
-        v24->f3c = this->f3f4;
-        v24->f44 = 1;
-        v24->fn_005219a0(1, 0);
-        v24->fn_005219a0(0xa, 0);
-        v24->fn_005219a0(9, 0);
-        v24->fn_005219a0(9, 0);
-        v24->fn_005219a0(9, 0);
-        v24->fn_005219a0(0x24, 0);
-        v25 = fn_00444870(v24, v21->f1c, v21->f20, v21->f30, 0x3c, 0);
-        fn_004011e0(v25, 0x24);
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v25);
-        v26 = fn_00401aa0(((int *)&loc52)[loc128.f4->f8]);
-        v27 = g_005d2fa0;
-        v28 = v27->f330;
-        v29 = v28->ff4;
-        v29->f3c = this->f3f4;
-        v29->f44 = 2;
-        v29->fn_005219a0(1, 0);
-        v29->fn_005219a0(0xf, 0);
-        v29->fn_005219a0(0xf, 0);
-        v29->fn_005219a0(0x24, 0);
-        v30 = fn_00444870(v29, v26->f1c, v26->f20, v26->f30, 0x3d, 0);
-        fn_004011e0(v30, 0x24);
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v30);
-        v31 = fn_00401aa0(((int *)&loc52)[loc128.f4->fc]);
-        v32 = g_005d2fa0;
-        v33 = v32->f330;
-        v34 = v33->ff8;
-        v34->f3c = this->f3f8;
-        v34->f44 = 4;
-        v34->fn_005219a0(1, 0);
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(fn_00444870(v34, v31->f1c, v31->f20, v31->f30, 0x3e, 0));
-        v35 = fn_00401aa0(((int *)&loc52)[loc128.f4->f10]);
-        v36 = g_005d2fa0;
-        v37 = v36->f330;
-        v38 = v37->ffc;
-        v38->f3c = this->f3f8;
-        v38->f44 = 5;
-        v38->fn_005219a0(1, 0);
-        ((S3 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(fn_00444870(v38, v35->f1c, v35->f20, v35->f30, 0x3f, 0));
+        v22 = fn_00401aa0(((int *)&loc52)[loc128.f4->f0]);
+        v23 = g_005d2fa0;
+        v24 = v23->f330;
+        v25 = v24->fec;
+        v25->f3c = this->f3f4;
+        v25->f44 = 6;
+        v25->fn_005219a0(1, 0);
+        v25->fn_005219a0(6, 0);
+        v25->fn_005219a0(0x24, 0);
+        v26 = fn_00444870(v25, v22->f1c, v22->f20, v22->f30, 0x3b, 0);
+        fn_004011e0(v26, 0x24);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v26);
+        v27 = fn_00401aa0(((int *)&loc52)[loc128.f4->f4]);
+        v28 = g_005d2fa0;
+        v29 = v28->f330;
+        v30 = v29->ff0;
+        v30->f3c = this->f3f4;
+        v30->f44 = 1;
+        v30->fn_005219a0(1, 0);
+        v30->fn_005219a0(0xa, 0);
+        v30->fn_005219a0(9, 0);
+        v30->fn_005219a0(9, 0);
+        v30->fn_005219a0(9, 0);
+        v30->fn_005219a0(0x24, 0);
+        v31 = fn_00444870(v30, v27->f1c, v27->f20, v27->f30, 0x3c, 0);
+        fn_004011e0(v31, 0x24);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v31);
+        v32 = fn_00401aa0(((int *)&loc52)[loc128.f4->f8]);
+        v33 = g_005d2fa0;
+        v34 = v33->f330;
+        v35 = v34->ff4;
+        v35->f3c = this->f3f4;
+        v35->f44 = 2;
+        v35->fn_005219a0(1, 0);
+        v35->fn_005219a0(0xf, 0);
+        v35->fn_005219a0(0xf, 0);
+        v35->fn_005219a0(0x24, 0);
+        v36 = fn_00444870(v35, v32->f1c, v32->f20, v32->f30, 0x3d, 0);
+        fn_004011e0(v36, 0x24);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f3fc])->fn_004e55b0(v36);
+        v37 = fn_00401aa0(((int *)&loc52)[loc128.f4->fc]);
+        v38 = g_005d2fa0;
+        v39 = v38->f330;
+        v40 = v39->ff8;
+        v40->f3c = this->f3f8;
+        v40->f44 = 4;
+        v40->fn_005219a0(1, 0);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(fn_00444870(v40, v37->f1c, v37->f20, v37->f30, 0x3e, 0));
+        v41 = fn_00401aa0(((int *)&loc52)[loc128.f4->f10]);
+        v42 = g_005d2fa0;
+        v43 = v42->f330;
+        v44 = v43->ffc;
+        v44->f3c = this->f3f8;
+        v44->f44 = 5;
+        v44->fn_005219a0(1, 0);
+        ((S1 *)((int *)g_005d2fa0->f464)[this->f400])->fn_004e55b0(fn_00444870(v44, v41->f1c, v41->f20, v41->f30, 0x3f, 0));
     }
 L0050093f:
-    fn_00527626();
+    return fn_00527626();
 }

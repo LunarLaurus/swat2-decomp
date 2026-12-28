@@ -1,9 +1,10 @@
-// 0x00487f00 OPEN flags=/O2 size=668
-// OPEN: DIFFERENT size differs: the object's function "?fn_00487f00@@YAXXZ" is 496 bytes, declared 668; DISTANCE order=170 size=172 slots=1 regs_local=19 regs_eval=3 bytes=390
-// OPEN: tried: Reddington draft or search.
+// 0x00487f00 OPEN flags=/O2 /GX size=668
+// OPEN: DIFFERENT size differs: the object's function "?fn_00487f00@@YAHXZ" is 560 bytes, declared 668; DISTANCE order=159 size=108 slots=1 regs_local=4 regs_eval=0 bytes=469
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: void AssignProperty(int, unsigned char); unsigned char GetByteProperty(int, int); };
 struct S1 { int unk0; int f4; int f8; };
 struct S2 { int unk0; int f4; int f8; int unkc; int f10; };
 struct S3 { int unk0[114]; int f1c8; };
@@ -13,7 +14,7 @@ extern S3 *g_005d2fa0;
 int fn_005275de(void);
 int fn_00527776(void);
 
-void fn_00487f00(void)
+int fn_00487f00(void)
 {
     S1 *v0;
     int v2;
@@ -47,19 +48,19 @@ void fn_00487f00(void)
     loc20.f4 = v0->f8;
     v2 = 0;
     if (loc20.f4 > 0) {
-        v3 = g_00541d98;
-        v4 = g_00541a94;
         do {
-            v5 = ((int (__stdcall *)(int, int))v3)(0x1e, 0);
+            v3 = v0->f4;
+            v4 = ((int *)v3)[v2];
+            v5 = (int)((class CDataObject *)v4)->GetByteProperty(0x1e, 0);
             if (!(v5 & 0xff)) {
                 goto L0048812e;
             }
             if ((unsigned int)((v5 & 0xff) - 1) > 12) {
-                goto L00488143;
+                break;
             }
             switch (v5 & 0xff) {
             case 1:
-                goto L00487f9b;
+                break;
             case 2:
                 goto L00487fbd;
             case 3:
@@ -84,8 +85,7 @@ void fn_00487f00(void)
             case 0xd:
                 goto L00488105;
             }
-L00487f9b:
-            v18 = ((char (__stdcall *)(int, int))v3)(8, 0);
+            v18 = (int)((class CDataObject *)v4)->GetByteProperty(8, 0);
             v7 = v18 + 0xa;
             if ((unsigned char)(v18 + 0xa) > 100) {
                 v7 = 0x64;
@@ -94,7 +94,7 @@ L00487f9b:
             v20 = v7;
             goto L00488122;
 L00487fbd:
-            v17 = ((char (__stdcall *)(int, int))v3)(9, 0);
+            v17 = (int)((class CDataObject *)v4)->GetByteProperty(9, 0);
             v7 = v17 + 0xa;
             if ((unsigned char)(v17 + 0xa) > 100) {
                 v7 = 0x64;
@@ -103,7 +103,7 @@ L00487fbd:
             v20 = v7;
             goto L00488122;
 L00487fdf:
-            v16 = ((char (__stdcall *)(int, int))v3)(0xa, 0);
+            v16 = (int)((class CDataObject *)v4)->GetByteProperty(0xa, 0);
             v7 = v16 + 0xa;
             if ((unsigned char)(v16 + 0xa) > 100) {
                 v7 = 0x64;
@@ -112,7 +112,7 @@ L00487fdf:
             v20 = v7;
             goto L00488122;
 L00488001:
-            v15 = ((char (__stdcall *)(int, int))v3)(0xb, 0);
+            v15 = (int)((class CDataObject *)v4)->GetByteProperty(0xb, 0);
             v7 = v15 + 0xa;
             if ((unsigned char)(v15 + 0xa) > 100) {
                 v7 = 0x64;
@@ -121,7 +121,7 @@ L00488001:
             v20 = v7;
             goto L00488122;
 L00488023:
-            v11 = ((char (__stdcall *)(int, int))v3)(0xc, 0);
+            v11 = (int)((class CDataObject *)v4)->GetByteProperty(0xc, 0);
             v7 = v11 + 0xa;
             if ((unsigned char)(v11 + 0xa) <= 100) {
                 goto L00488039;
@@ -132,7 +132,7 @@ L00488039:
             v20 = v7;
             goto L00488122;
 L00488045:
-            v10 = ((char (__stdcall *)(int, int))v3)(0xd, 0);
+            v10 = (int)((class CDataObject *)v4)->GetByteProperty(0xd, 0);
             v7 = v10 + 0xa;
             if ((unsigned char)(v10 + 0xa) > 100) {
                 v7 = 0x64;
@@ -141,7 +141,7 @@ L00488045:
             v20 = v7;
             goto L00488122;
 L00488067:
-            v14 = ((char (__stdcall *)(int, int))v3)(0x47, 0);
+            v14 = (int)((class CDataObject *)v4)->GetByteProperty(0x47, 0);
             v7 = v14 + 0xa;
             if ((unsigned char)(v14 + 0xa) > 100) {
                 v7 = 0x64;
@@ -150,7 +150,7 @@ L00488067:
             v20 = v7;
             goto L00488122;
 L00488089:
-            v12 = ((char (__stdcall *)(int, int))v3)(0x48, 0);
+            v12 = (int)((class CDataObject *)v4)->GetByteProperty(0x48, 0);
             v7 = v12 + 0xa;
             if ((unsigned char)(v12 + 0xa) > 100) {
                 v7 = 0x64;
@@ -159,7 +159,7 @@ L00488089:
             v20 = v7;
             goto L00488122;
 L004880a8:
-            v9 = ((char (__stdcall *)(int, int))v3)(0x48, 0);
+            v9 = (int)((class CDataObject *)v4)->GetByteProperty(0x48, 0);
             v7 = v9 + 0xa;
             if ((unsigned char)(v9 + 0xa) <= 100) {
                 goto L004880be;
@@ -170,7 +170,7 @@ L004880be:
             v20 = v7;
             goto L00488122;
 L004880c7:
-            v13 = ((char (__stdcall *)(int, int))v3)(0x49, 0);
+            v13 = (int)((class CDataObject *)v4)->GetByteProperty(0x49, 0);
             v7 = v13 + 0xa;
             if ((unsigned char)(v13 + 0xa) > 100) {
                 v7 = 0x64;
@@ -179,7 +179,7 @@ L004880c7:
             v20 = v7;
             goto L00488122;
 L004880e6:
-            v8 = ((char (__stdcall *)(int, int))v3)(0x47, 0);
+            v8 = (int)((class CDataObject *)v4)->GetByteProperty(0x47, 0);
             v7 = v8 + 0xa;
             if ((unsigned char)(v8 + 0xa) > 100) {
                 v7 = 0x64;
@@ -188,7 +188,7 @@ L004880e6:
             v20 = v7;
             goto L00488122;
 L00488105:
-            v6 = ((char (__stdcall *)(int, int))v3)(0x4a, 0);
+            v6 = (int)((class CDataObject *)v4)->GetByteProperty(0x4a, 0);
             v7 = v6 + 0xa;
             if ((unsigned char)(v6 + 0xa) > 100) {
                 v7 = 0x64;
@@ -196,12 +196,11 @@ L00488105:
             v19 = 0x4a;
             v20 = v7;
 L00488122:
-            ((int (__stdcall *)(int, int))v4)(v19, v20);
-            ((int (__stdcall *)(int, int))v4)(0x1e, 0);
+            ((class CDataObject *)v4)->AssignProperty(v19, (unsigned char)v20);
+            ((class CDataObject *)v4)->AssignProperty(0x1e, (unsigned char)0);
 L0048812e:
             v2 += 1;
         } while ((v2 + 1) < loc20.f4);
     }
-L00488143:
-    fn_005275de();
+    return fn_005275de();
 }

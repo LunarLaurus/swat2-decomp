@@ -1,12 +1,13 @@
-// 0x0050aa50 OPEN flags=/O2 size=255
-// OPEN: DIFFERENT size differs: the object's function "?fn_0050aa50@S2@@QAEPAUS3@@PAU2@PAUS4@@@Z" is 208 bytes, declared 255; DISTANCE order=52 size=47 slots=0 regs_local=16 regs_eval=1 bytes=175
-// OPEN: tried: Reddington draft or search.
+// 0x0050aa50 OPEN flags=/O2 /GX size=255
+// OPEN: DIFFERENT size differs: the object's function "?fn_0050aa50@S2@@QAEPAUS3@@PAU2@PAUS4@@@Z" is 208 bytes, declared 255; DISTANCE order=49 size=47 slots=0 regs_local=16 regs_eval=1 bytes=172
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 struct S1 { virtual void vf0(void); virtual int vf1(int); S5 *f4; int unk8; int fc; };
 struct S2 { S3 *fn_0050aa50(S3 *, S4 *); };
 struct S3 { int unk0[17]; int f44; };
@@ -24,13 +25,12 @@ S3 *S2::fn_0050aa50(S3 *p1, S4 *p2)
 {
     S1 *v0;
     S1 *v1;
-    int v3;
-    S1 *v4;
-    int v5;
-    S5 *v8;
-    int v9;
+    S1 *v3;
+    int v4;
+    S5 *v7;
+    int v8;
+    S5 *v9;
     S5 *v10;
-    S5 *v11;
 
     if (fn_005272b0(0x1c)) {
         v0 = fn_005277a0(0xa);
@@ -41,43 +41,42 @@ S3 *S2::fn_0050aa50(S3 *p1, S4 *p2)
     }
     if (p2->f8 <= 0) {
     } else {
-        v3 = g_00541d98;
-        v4 = 0;
+        v3 = 0;
         do {
-            v5 = g_005d2fa0->fn_00507310(((short *)p2->f4)[(int)v4]);
-            if (v5) {
-                if (((char (__stdcall *)(int, int))v3)(0x18, 0) != 0) {
+            v4 = g_005d2fa0->fn_00507310(((short *)p2->f4)[(int)v3]);
+            if (v4) {
+                if ((int)((class CDataObject *)v4)->GetByteProperty(0x18, 0) != 0) {
                     goto L0050aae1;
                 }
-                fn_00527638(v5);
+                fn_00527638(v4);
             }
 L0050aae1:
-            v4 = (S1 *)((int)v4 + 1);
-        } while ((int)v4 < p2->f8);
+            v3 = (S1 *)((int)v3 + 1);
+        } while ((int)v3 < p2->f8);
         v1 = v0;
     }
     if (v1->fc <= 1) {
         goto L0050ab20;
     }
-    v8 = v1->f4;
-    if (!v8) {
+    v7 = v1->f4;
+    if (!v7) {
         goto L0050ab20;
     }
-    v9 = p1->f44;
-    v10 = v8;
+    v8 = p1->f44;
+    v9 = v7;
 L0050ab03:
-    v11 = v10->f0;
-    if (v10->f8->f44 != v9) {
-        if (v11 != 0) {
-            v10 = v11;
+    v10 = v9->f0;
+    if (v9->f8->f44 != v8) {
+        if (v10 != 0) {
+            v9 = v10;
             goto L0050ab03;
         }
         p1 = p1;
     } else {
-        if (v11 != 0) {
-            v8 = v11;
+        if (v10 != 0) {
+            v7 = v10;
         }
-        p1 = v8->f8;
+        p1 = v7->f8;
         goto L0050ab24;
 L0050ab20:
         ;

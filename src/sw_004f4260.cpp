@@ -1,6 +1,5 @@
-// 0x004f4260 OPEN flags=/O2 size=264
-// OPEN: DIFFERENT size differs: the object's function "?fn_004f4260@S1@@QAEPAUS2@@XZ" is 272 bytes, declared 264 (if the 8 extra bytes are the file's own static init and exit code, declare behind=8 on the header line); DISTANCE order=74 size=8 slots=0 regs_local=1 regs_eval=1 bytes=101
-// OPEN: tried: Reddington draft with patch 0004 (imported member calls).
+// 0x004f4260 OPEN flags=/O2 /GX size=264
+// OPEN: DIFFERENT byte 18 (address 0x004f4272) differs; DISTANCE order=66 size=0 slots=0 regs_local=1 regs_eval=1 bytes=101
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -57,7 +56,7 @@ L004f42b8:
         }
         switch (v6) {
         case 1:
-            goto L004f42d2;
+            break;
         case 2:
             v7 = fn_00402880(this->f30, 1);
             if (v7) {
@@ -80,7 +79,6 @@ L004f4342:
             v11 = v9;
             return v11;
         }
-L004f42d2:
         v8 = fn_00401970(0x1a, this->fc, v4);
         if (!v8) {
             goto L004f4342;

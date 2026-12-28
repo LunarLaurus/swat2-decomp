@@ -1,6 +1,5 @@
-// 0x00445600 OPEN flags=/O2 size=1916
-// OPEN: DIFFERENT size differs: the object's function "?fn_00445600@S2@@QAEHPAUS3@@@Z" is 1632 bytes, declared 1916; DISTANCE order=241 size=284 slots=14 regs_local=37 regs_eval=63 bytes=1211
-// OPEN: tried: Reddington draft or search.
+// 0x00445600 OPEN flags=/O2 /GX size=1916
+// OPEN: DIFFERENT size differs: the object's function "?fn_00445600@S2@@QAEHPAUS3@@@Z" is 1632 bytes, declared 1916; DISTANCE order=239 size=284 slots=14 regs_local=37 regs_eval=63 bytes=1209
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -329,9 +328,8 @@ L00445c47:
                         fn_005275de();
                         return fn_005275de();
                     case 0x5a:
-                        goto L00445c31;
+                        break;
                     }
-L00445c31:
                     v30 = 1;
                     goto L00445c43;
                 }

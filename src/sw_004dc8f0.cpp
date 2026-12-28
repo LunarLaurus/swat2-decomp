@@ -1,6 +1,5 @@
-// 0x004dc8f0 OPEN flags=/O2 size=1332
-// OPEN: DIFFERENT size differs: the object's function "?fn_004dc8f0@S3@@QAEXXZ" is 1136 bytes, declared 1332; DISTANCE order=280 size=196 slots=1 regs_local=4 regs_eval=36 bytes=832
-// OPEN: tried: Reddington draft or search.
+// 0x004dc8f0 OPEN flags=/O2 /GX size=1332
+// OPEN: DIFFERENT size differs: the object's function "?fn_004dc8f0@S3@@QAEXXZ" is 1152 bytes, declared 1332; DISTANCE order=276 size=180 slots=1 regs_local=4 regs_eval=36 bytes=827
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -16,6 +15,8 @@ typedef struct S12 S12;
 typedef struct S13 S13;
 typedef struct S14 S14;
 typedef struct S15 S15;
+class CGame;
+class __declspec(dllimport) CGame { public: unsigned long GetPlayerID(void); };
 struct S1 { int fn_00483180(int); };
 struct S2 { int unk0; int f4; int unk8[22]; int f60; };
 struct S3 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; S9 *f40; int unk44[125]; S10 *f238; int unk23c[27]; S11 *f2a8; int unk2ac[27]; S12 *f318; int unk31c[83]; S13 *f468; int unk46c[27]; S14 *f4d8; int unk4dc[211]; int f828; S8 *f82c; int f830; int f834; int unk838; int unk83c; int unk840; int unk844; int unk848; unsigned char f84c; char unk84d; short unk84e; int unk850[10]; S8 *f878; int unk87c; int unk880; int unk884; S8 *f888; unsigned char f88c; char unk88d; unsigned char f88e; char unk88f; int unk890; int unk894; S8 *f898; int fn_004d2e50(void); int fn_004d43a0(void); int fn_004dc7f0(void); void fn_004dc8f0(void); int fn_004dd6a0(void); };
@@ -34,7 +35,6 @@ struct S15 { int unk0[31]; int f7c; };
 extern int g_005418d4;
 extern int g_005418d8;
 extern int g_005418ec;
-extern int g_00541ac4;
 extern int g_00541e20;
 extern int g_00541e38;
 extern int g_00577a14;
@@ -57,21 +57,16 @@ void S3::fn_004dc8f0(void)
     int v4;
     S5 loc32;
 
-L004dc8f0:
     fn_004e3690();
     KillTimer(this->f20, 1);
     this->f834 = 0x7b;
     g_005d2fa0->f1c8 = 1;
     this->f878 = 0;
-    if (!fn_00527a64()) {
-        goto L004dc959;
+    if (fn_00527a64()) {
+        v0 = ((S1 * (*)(void))fn_00527a64()->f0->f7c)();
+    } else {
+        v0 = 0;
     }
-L004dc94b:
-    v0 = ((S1 * (*)(void))fn_00527a64()->f0->f7c)();
-    goto L004dc95b;
-L004dc959:
-    v0 = 0;
-L004dc95b:
     v0->fn_00483180(1);
     this->fn_004dc7f0();
     this->f88e = 0;
@@ -82,10 +77,9 @@ L004dc95b:
     if ((unsigned int)v1 > 10) {
         goto L004dcdd9;
     }
-L004dc99c:
     switch (v1) {
     case 0:
-        goto L004dc9a3;
+        break;
     case 1:
         goto L004dc9c8;
     case 2:
@@ -106,7 +100,6 @@ L004dc99c:
     case 0xa:
         goto L004dcd61;
     }
-L004dc9a3:
     this->f828 = -1;
     this->f82c = 0;
     ((int (__stdcall *)(int))this->f40->f14)((int)&g_00577a14);
@@ -120,10 +113,9 @@ L004dc9de:
     if (this->f830 != 6) {
         goto L004dca2e;
     }
-L004dc9e7:
     ((int (*)(void))g_005418d8)();
     loc32.f1c = 0;
-    ((int (__stdcall *)(int))g_005418ec)(((int (*)(void))g_00541ac4)());
+    ((int (__stdcall *)(int))g_005418ec)((int)((class CGame *)g_005d2fa0)->GetPlayerID());
     this->f898->vf6(&loc32);
     loc32.f1c = (S8 *)-1;
     ((int (*)(void))g_005418d4)();
@@ -142,7 +134,6 @@ L004dca6b:
     if (!v3) {
         goto L004dcd99;
     }
-L004dca83:
     v3->vf1(1);
     goto L004dcd99;
 L004dca91:
@@ -169,10 +160,9 @@ L004dcbbd:
     if (this->f830 != 6) {
         goto L004dcc11;
     }
-L004dcbc6:
     ((int (*)(void))g_005418d8)();
     loc32.f1c = (S8 *)1;
-    ((int (__stdcall *)(int))g_005418ec)(((int (*)(void))g_00541ac4)());
+    ((int (__stdcall *)(int))g_005418ec)((int)((class CGame *)g_005d2fa0)->GetPlayerID());
     this->f898->vf6(&loc32);
     loc32.f1c = (S8 *)-1;
     ((int (*)(void))g_005418d4)();
@@ -187,13 +177,10 @@ L004dcc11:
     ((int (*)(void))this->f2a8->f60)();
     ((int (*)(void))this->f318->f60)();
     this->fn_004d2e50();
-    if ((int)this->f82c != 1) {
-        goto L004dcca0;
+    if ((int)this->f82c == 1) {
+        KillTimer(this->f20, 4);
+        this->f888 = 0;
     }
-L004dcc8e:
-    KillTimer(this->f20, 4);
-    this->f888 = 0;
-L004dcca0:
     ShutdownMPlayMgr();
     this->f898 = 0;
     this->f82c = 0;
@@ -242,5 +229,4 @@ L004dcdcc:
     this->fn_004d2e50();
 L004dcdd9:
     this->f830 = 6;
-    return;
 }

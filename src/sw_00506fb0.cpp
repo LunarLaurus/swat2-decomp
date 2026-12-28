@@ -1,6 +1,5 @@
-// 0x00506fb0 OPEN flags=/O2 size=852
-// OPEN: DIFFERENT size differs: the object's function "?fn_00506fb0@S3@@QAEHXZ" is 656 bytes, declared 852; DISTANCE order=173 size=196 slots=1 regs_local=17 regs_eval=16 bytes=393
-// OPEN: tried: Reddington draft or search.
+// 0x00506fb0 OPEN flags=/O2 /GX size=852
+// OPEN: DIFFERENT size differs: the object's function "?fn_00506fb0@S3@@QAEHXZ" is 688 bytes, declared 852; DISTANCE order=171 size=164 slots=1 regs_local=19 regs_eval=12 bytes=421
 #include <string.h>
 typedef struct S1 S1;
 typedef struct S2 S2;
@@ -15,6 +14,8 @@ typedef struct S10 S10;
 typedef struct S11 S11;
 typedef struct S12 S12;
 typedef struct S13 S13;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); void SetProperty(int, const char *); void SetProperty(int, unsigned char); };
 struct S1 { int f0; int f4; };
 struct S2 { int f0; };
 struct S3 { int unk0[179]; S9 *f2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; S10 *f2ec; int f2f0; int f2f4; int unk2f8[13]; S11 *f32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; S12 *f34c; int unk350[23]; S13 *f3ac; int fn_00506fb0(void); };
@@ -76,7 +77,6 @@ int S3::fn_00506fb0(void)
     int v4;
     int v5;
     int v6;
-    int v7;
     S4 loc192;
     S2 loc188;
     S1 loc184;
@@ -84,31 +84,27 @@ int S3::fn_00506fb0(void)
     S6 loc160;
     S7 loc92;
 
-L00506fb0:
     fn_00527776();
     loc92.f58 = 0;
     if (!(g_005d2fa0->f474 - 0)) {
         goto L0050707d;
     }
-L00506ff6:
     switch (g_005d2fa0->f474 - 0) {
     default:
-        goto L00507002;
+        break;
     case 3:
         goto L00507076;
     case 1:
         goto L0050707d;
     }
-L00507002:
     if ((unsigned int)(g_005d25b0 % 0xf) > 13) {
         goto L0050707d;
     }
-L00507014:
     switch (g_005d25b0 % 0xf) {
     case 0:
         goto L00507076;
     case 1:
-        goto L0050701b;
+        break;
     case 2:
         goto L00507022;
     case 3:
@@ -134,7 +130,6 @@ L00507014:
     case 0xd:
         goto L0050706f;
     }
-L0050701b:
     v0 = (int)&g_005866b8;
     goto L00507082;
 L00507022:
@@ -194,40 +189,32 @@ L00507082:
     v1 = this->f2f4;
     loc184.f4 = v1 - 2;
     fn_005275f6(0, -1);
-    if ((v1 - 2) <= 0) {
-        goto L005071ed;
-    }
-L0050719e:
-    v2 = g_00541d98;
-    v3 = 0;
-L005071a4:
-    v4 = this->f2f0;
-    v5 = ((int *)v4)[v3];
-    if ((((int (__stdcall *)(int, int))v2)(7, 0) & 0xff) == -1) {
-        goto L005071e4;
-    }
-L005071bf:
-    if (((char (__stdcall *)(int, int))v2)(7, 0) == -1) {
-        goto L005071e4;
-    }
-L005071cb:
-    fn_00527614(g_005d2fa0->f314, v5);
+    if ((v1 - 2) > 0) {
+        v2 = 0;
+        for (;;) {
+            v3 = this->f2f0;
+            v4 = ((int *)v3)[v2];
+            if (((int)((class CDataObject *)v4)->GetByteProperty(7, 0) & 0xff) == -1) {
+                goto L005071e4;
+            }
+            if ((int)((class CDataObject *)v4)->GetByteProperty(7, 0) != -1) {
+                fn_00527614(g_005d2fa0->f314, v4);
+            }
 L005071e4:
-    if ((v3 + 1) < loc184.f4) {
-        v3 += 1;
-        goto L005071a4;
+            if ((v2 + 1) >= loc184.f4) {
+                break;
+            }
+            v2 += 1;
+        }
     }
-L005071ed:
-    g_005d2fa0->fn_00507390(0);
-    v6 = g_00541b0c;
-    ((int (__stdcall *)(int, int))v6)(4, (int)&g_005c9ea4);
-    ((int (__stdcall *)(int, int))v6)(2, (int)&g_005cae3c);
-    v7 = g_00541d9c;
-    ((int (__stdcall *)(int, int))v7)(1, 0xff);
-    g_005d2fa0->fn_00507390(1);
-    ((int (__stdcall *)(int, int))v6)(4, (int)&g_005cae30);
-    ((int (__stdcall *)(int, int))v6)(2, (int)&g_005cae28);
-    ((int (__stdcall *)(int, int))v7)(1, 0xff);
+    v5 = g_005d2fa0->fn_00507390(0);
+    ((class CDataObject *)v5)->SetProperty(4, (const char *)(int)&g_005c9ea4);
+    ((class CDataObject *)v5)->SetProperty(2, (const char *)(int)&g_005cae3c);
+    ((class CDataObject *)v5)->SetProperty(1, (unsigned char)0xff);
+    v6 = g_005d2fa0->fn_00507390(1);
+    ((class CDataObject *)v6)->SetProperty(4, (const char *)(int)&g_005cae30);
+    ((class CDataObject *)v6)->SetProperty(2, (const char *)(int)&g_005cae28);
+    ((class CDataObject *)v6)->SetProperty(1, (unsigned char)0xff);
     fn_00527f44();
     fn_00527f3e();
     fn_005275de();

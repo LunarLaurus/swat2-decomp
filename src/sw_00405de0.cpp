@@ -1,24 +1,32 @@
-// 0x00405de0 OPEN flags=/O2 size=96
-// OPEN: DIFFERENT size differs: the object's function "?fn_00405de0@@YADPAUS1@@@Z" is 128 bytes, declared 96 (if the 32 extra bytes are the file's own static init and exit code, declare behind=32 on the header line); DISTANCE order=53 size=32 slots=0 regs_local=5 regs_eval=0 bytes=56
-// OPEN: tried: Reddington search over spellings.
+// 0x00405de0 OPEN flags=/O2 /GX size=96
+// OPEN: DIFFERENT size differs: the object's function "?fn_00405de0@@YADPAUS1@@@Z" is 144 bytes, declared 96 (if the 48 extra bytes are the file's own static init and exit code, declare behind=48 on the header line); DISTANCE order=49 size=48 slots=0 regs_local=4 regs_eval=0 bytes=46
 typedef struct S1 S1;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int unk0[31]; int f7c; };
 extern unsigned char g_00405e40[];
-extern int g_00541d94;
-extern int g_00541d98;
 
 char fn_00405de0(S1 *p1)
 {
     int v0;
+    int v1;
+    int v2;
 
-    if (!((int (*)(void))g_00541d94)()) {
+L00405de0:
+    v0 = (int)((class CGraphicalObject *)p1)->GetProperties();
+    if (!v0) {
         goto L00405e28;
     }
-    v0 = ((int (__stdcall *)(int, int))g_00541d98)(0, 0);
-    if ((unsigned int)(v0 & 0xff) > 22) {
+L00405df1:
+    v1 = (int)((class CDataObject *)v0)->GetByteProperty(0, 0);
+    v2 = v1 & 0xff;
+    if ((unsigned int)v2 > 22) {
         goto L00405e1a;
     }
-    switch (v0 & 0xff) {
+L00405e07:
+    switch (v2) {
     case 0:
     case 1:
     case 2:
@@ -48,9 +56,10 @@ char fn_00405de0(S1 *p1)
 L00405e16:
     return 1;
 L00405e1a:
-    if ((v0 & 0xff) != 8) {
+    if (v2 != 8) {
         goto L00405e28;
     }
+L00405e1f:
     return p1->f7c < 0x6e;
 L00405e28:
     return 0;

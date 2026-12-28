@@ -1,6 +1,5 @@
-// 0x0048bb60 OPEN flags=/O2 size=1092
-// OPEN: DIFFERENT size differs: the object's function "?fn_0048bb60@S7@@QAEXXZ" is 1072 bytes, declared 1092; DISTANCE order=366 size=20 slots=22 regs_local=8 regs_eval=4 bytes=562
-// OPEN: tried: Reddington draft or search.
+// 0x0048bb60 OPEN flags=/O2 /GX size=1092
+// OPEN: DIFFERENT byte 0 (address 0x0048bb60) differs; DISTANCE order=352 size=0 slots=24 regs_local=9 regs_eval=4 bytes=616
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -12,23 +11,24 @@ typedef struct S8 S8;
 typedef struct S9 S9;
 typedef struct S10 S10;
 typedef struct S11 S11;
+class CMap;
+class CScenarioObj;
+class __declspec(dllimport) CMap { public: int GetScenarioObjCnt(void); class CScenarioObj * GetScenarioObject(int); };
 struct S1 { int unk0[92]; int f170; };
-struct S2 { int unk0; S5 *f4; int f8; int unkc; S5 *f10; };
+struct S2 { int unk0; S6 *f4; int f8; int unkc; S6 *f10; };
 struct S3 { int unk0; int f4; int unk8; int unkc; int unk10; int f14; };
 struct S4 { int unk0[86]; int f158; };
-struct S5 { virtual void vf0(void); virtual int vf1(int); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(int); };
-struct S6 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); int unk4; int unk8; int unkc; int f10; int f14; };
-struct S7 { int unk0[19]; int f4c; S5 *f50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; S5 *f70; int unk74[36]; int f104; int f108; void fn_0048bb60(void); };
+struct S5 { int unk0[19]; int f4c; S6 *f50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; S6 *f70; int unk74[36]; int f104; int f108; int fn_0048bb60(void); };
+struct S6 { virtual void vf0(void); virtual int vf1(int); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(int); };
+struct S7 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual int vf5(void); int unk4; int unk8; int unkc; int f10; int f14; };
 struct S8 { int f0; };
 struct S9 { int f0; };
-struct S10 { int f0; S5 *f4; };
+struct S10 { int f0; S6 *f4; };
 struct S11 { int unk0; int unk4; int unk8; int unkc; int unk10; int unk14; int unk18; int unk1c; int f20; };
 extern int g_00541a64;
 extern int g_00541acc;
 extern int g_00541b18;
 extern int g_00541cfc;
-extern int g_00541d10;
-extern int g_00541d14;
 extern int g_00546050;
 extern int g_00575244;
 extern int g_00584028;
@@ -68,26 +68,30 @@ extern int g_00585e54;
 extern int g_005d25b0;
 extern int g_005d25b4;
 extern S11 *g_005d2fa0;
-S5 *fn_005272b0(int);
+S6 *fn_005272b0(int);
 int fn_005275de(void);
 int fn_00527776(void);
 int __stdcall fn_005277b8(S8 *);
 int __stdcall fn_005277d6(int);
 int fn_00527800(S10 *, int, int);
 int __stdcall fn_005278ea(int);
-extern "C" __declspec(dllimport) int _access(int, S5 *);
+extern "C" __declspec(dllimport) int _access(int, S6 *);
 
-void S7::fn_0048bb60(void)
+int S5::fn_0048bb60(void)
 {
     int v0;
     int v1;
     int v2;
-    int v3;
-    S5 *v4;
-    S5 *v6;
-    S5 *v8;
-    int v10;
-    S6 *v11;
+    S6 *v3;
+    int v4;
+    int v5;
+    S6 *v6;
+    S6 *v8;
+    S6 *v10;
+    S4 *v12;
+    int v13;
+    int v14;
+    S7 *v15;
     S8 loc36;
     S9 loc32;
     S10 loc28;
@@ -96,9 +100,10 @@ void S7::fn_0048bb60(void)
     loc28.f4 = 0;
     this->f50 = 0;
     fn_00527776();
+    v0 = g_005d25b0;
     loc20.f10 = 0;
-    if ((unsigned int)g_005d25b0 > 29) {
-        loc28.f4 = (S5 *)1;
+    if ((unsigned int)v0 > 29) {
+        loc28.f4 = (S6 *)1;
 L0048bd14:
         fn_005277b8(&loc36);
         if (!this->f50) {
@@ -106,52 +111,56 @@ L0048bd14:
         }
         this->f4c = g_005d2fa0->f20;
         if (!this->f4c) {
-            v1 = (int)&g_00575244;
+            v2 = (int)&g_00575244;
 L0048bd4a:
-            fn_005278ea(v1);
+            fn_005278ea(v2);
 L0048bd53:
             fn_005278ea((int)&g_00584028);
-            if (this->f70) {
-                this->f70->vf1(1);
+            v3 = this->f70;
+            if (v3) {
+                v3->vf1(1);
             }
             fn_00527776();
-            v2 = g_00541cfc;
-            if (!((int (*)(void))v2)()) {
-                v3 = (int)&g_00585d64;
+            v4 = g_00541cfc;
+            if (!((int (*)(void))v4)()) {
+                v5 = (int)&g_00585d64;
 L0048bd98:
-                if (((int (*)(int, int, S2 *))g_00541acc)(loc32.f0, v3, &loc20) != 0) {
-                    v8 = fn_005272b0(0x10);
-                    loc20.f4 = v8;
-                    if (!v8) {
-                        v8 = 0;
+                if (((int (*)(int, int, S2 *))g_00541acc)(loc32.f0, v5, &loc20) != 0) {
+                    v10 = fn_005272b0(0x10);
+                    loc20.f4 = v10;
+                    if (!v10) {
+                        v10 = 0;
 L0048be70:
-                        this->f70 = v8;
-                        v8->vf5(loc32.f0);
-                        v6 = 0;
+                        this->f70 = v10;
+                        v10->vf5(loc32.f0);
+                        v8 = 0;
 L0048be84:
-                        ((S4 * (*)(void))v2)();
-                        if (loc28.f4 != v6) {
+                        v12 = ((S4 * (*)(void))v4)();
+                        v13 = v12->f158;
+                        if (loc28.f4 != v8) {
                             ((int (__stdcall *)(int, int))g_00541a64)(0x20, 0x20);
                         }
-                        loc28.f4 = ((S5 * (*)(void))g_00541d10)();
-                        if ((int)loc28.f4 <= (int)v6) {
+                        loc28.f4 = (S6 *)((class CMap *)v13)->GetScenarioObjCnt();
+                        if ((int)loc28.f4 <= (int)v8) {
                             goto L0048beeb;
                         }
-                        v10 = 0;
-                        for (;;) {
-                            v11 = ((S6 * (__stdcall *)(int))g_00541d14)(v10);
-                            if (v11->vf5() == 0xd) {
-                                goto L0048bed9;
+                        v14 = 0;
+                        do {
+                            v15 = (S7 *)(int)((class CMap *)v13)->GetScenarioObject(v14);
+                            if (v15->vf5() == 0xd) {
+                                this->f104 = v15->f10;
+                                this->f108 = v15->f14;
+L0048beeb:
+                                fn_005275de();
+                                fn_005275de();
+                                return fn_005275de();
                             }
-                            if ((v10 + 1) >= (int)loc28.f4) {
-                                break;
-                            }
-                            v10 = v10 + 1;
-                        }
+                            v14 = v14 + 1;
+                        } while (v14 < (int)loc28.f4);
                         goto L0048beeb;
                     }
                     ((int (*)(void))g_00541b18)();
-                    *(int *)v8 = (int)(S3 *)&g_00546050;
+                    *(int *)v10 = (int)(S3 *)&g_00546050;
                     goto L0048be70;
                 }
                 fn_00527776();
@@ -160,135 +169,127 @@ L0048be84:
                 fn_00527800(&loc28, (int)&g_00585d54, g_005d25b4);
                 if (_access(loc28.f0, 0) != 0) {
                     this->f70 = 0;
-                    v6 = 0;
+                    v8 = 0;
 L0048be33:
                     fn_005275de();
                     goto L0048be84;
                 }
-                v4 = fn_005272b0(0x10);
-                loc20.f4 = v4;
-                if (!v4) {
-                    v4 = 0;
+                v6 = fn_005272b0(0x10);
+                loc20.f4 = v6;
+                if (!v6) {
+                    v6 = 0;
 L0048be1b:
-                    this->f70 = v4;
+                    this->f70 = v6;
                     // STAND-IN: unknown type, value read or written at +0x10, the structure is unknown
                     *(char *)((char *)&loc20 + 16) = 3;
-                    v4->vf5(loc28.f0);
-                    v6 = 0;
+                    v6->vf5(loc28.f0);
+                    v8 = 0;
                     goto L0048be33;
                 }
                 ((int (*)(void))g_00541b18)();
-                *(int *)v4 = (int)(S3 *)&g_00546050;
+                *(int *)v6 = (int)(S3 *)&g_00546050;
                 goto L0048be1b;
             }
-            v3 = ((S1 * (*)(void))v2)()->f170;
+            v5 = ((S1 * (*)(void))v4)()->f170;
             goto L0048bd98;
         }
-        v1 = (int)&g_00585d68;
+        v2 = (int)&g_00585d68;
         goto L0048bd4a;
     }
-    switch (g_005d25b0) {
+    switch (v0) {
     case 0:
-        goto L0048bba9;
+        break;
     case 1:
-        v0 = (int)&g_00585e4c;
+        v1 = (int)&g_00585e4c;
         goto L0048bcea;
     case 2:
-        v0 = (int)&g_00585e44;
+        v1 = (int)&g_00585e44;
         goto L0048bcea;
     case 3:
-        v0 = (int)&g_00585e3c;
+        v1 = (int)&g_00585e3c;
         goto L0048bcea;
     case 4:
-        v0 = (int)&g_00585e34;
+        v1 = (int)&g_00585e34;
         goto L0048bcea;
     case 5:
-        v0 = (int)&g_00585e2c;
+        v1 = (int)&g_00585e2c;
         goto L0048bcea;
     case 6:
-        v0 = (int)&g_00585e24;
+        v1 = (int)&g_00585e24;
         goto L0048bcea;
     case 7:
         fn_005277d6((int)&g_00585e1c);
         goto L0048bd14;
     case 8:
-        v0 = (int)&g_00585e14;
+        v1 = (int)&g_00585e14;
         goto L0048bcea;
     case 9:
         fn_005277d6((int)&g_00585e0c);
         goto L0048bd14;
     case 0xa:
-        v0 = (int)&g_00585e04;
+        v1 = (int)&g_00585e04;
         goto L0048bcea;
     case 0xb:
-        v0 = (int)&g_00585dfc;
+        v1 = (int)&g_00585dfc;
         goto L0048bcea;
     case 0xc:
-        v0 = (int)&g_00585df4;
+        v1 = (int)&g_00585df4;
         goto L0048bcea;
     case 0xd:
         fn_005277d6((int)&g_00585dec);
         goto L0048bd14;
     case 0xe:
-        v0 = (int)&g_00585de4;
+        v1 = (int)&g_00585de4;
         goto L0048bcea;
     case 0xf:
         fn_005277d6((int)&g_00585ddc);
         goto L0048bd14;
     case 0x10:
-        v0 = (int)&g_00585dd4;
+        v1 = (int)&g_00585dd4;
         goto L0048bcea;
     case 0x11:
-        v0 = (int)&g_00585dcc;
+        v1 = (int)&g_00585dcc;
         goto L0048bcea;
     case 0x12:
-        v0 = (int)&g_00585dc4;
+        v1 = (int)&g_00585dc4;
         goto L0048bcea;
     case 0x13:
-        v0 = (int)&g_00585dbc;
+        v1 = (int)&g_00585dbc;
         goto L0048bcea;
     case 0x14:
-        v0 = (int)&g_00585db4;
+        v1 = (int)&g_00585db4;
         goto L0048bcea;
     case 0x15:
         fn_005277d6((int)&g_00585dac);
         goto L0048bd14;
     case 0x16:
-        v0 = (int)&g_00585da4;
+        v1 = (int)&g_00585da4;
         goto L0048bcea;
     case 0x17:
-        v0 = (int)&g_00585d9c;
+        v1 = (int)&g_00585d9c;
         goto L0048bcea;
     case 0x18:
-        v0 = (int)&g_00585d94;
+        v1 = (int)&g_00585d94;
         goto L0048bcea;
     case 0x19:
         fn_005277d6((int)&g_00585d8c);
         goto L0048bd14;
     case 0x1a:
-        v0 = (int)&g_00585d84;
+        v1 = (int)&g_00585d84;
         goto L0048bcea;
     case 0x1b:
         fn_005277d6((int)&g_00585d7c);
         goto L0048bd14;
     case 0x1c:
-        v0 = (int)&g_00585d74;
+        v1 = (int)&g_00585d74;
 L0048bcea:
-        fn_005277d6(v0);
-        this->f50 = (S5 *)1;
+        fn_005277d6(v1);
+        this->f50 = (S6 *)1;
         goto L0048bd14;
     case 0x1d:
         fn_005277d6((int)&g_00585d6c);
         goto L0048bd14;
     }
-L0048bba9:
     fn_005277d6((int)&g_00585e54);
     goto L0048bd14;
-L0048bed9:
-    this->f104 = v11->f10;
-    this->f108 = v11->f14;
-L0048beeb:
-    fn_005275de();
-    fn_005275de();
-    fn_005275de();
 }

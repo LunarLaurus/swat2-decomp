@@ -1,10 +1,12 @@
-// 0x00402610 OPEN flags=/O2 size=260
-// OPEN: DIFFERENT size differs: the object's function "?fn_00402610@@YAXXZ" is 160 bytes, declared 260; DISTANCE order=66 size=100 slots=0 regs_local=15 regs_eval=1 bytes=130
-// OPEN: tried: Reddington draft or search.
+// 0x00402610 OPEN flags=/O2 /GX size=260
+// OPEN: DIFFERENT size differs: the object's function "?fn_00402610@@YAXXZ" is 192 bytes, declared 260; DISTANCE order=65 size=68 slots=0 regs_local=3 regs_eval=1 bytes=159
 typedef struct S1 S1;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int f0; int f4; int f8; int unkc; int unk10; int f14; int unk18; int f1c; };
 extern int g_00541cf4;
-extern int g_00541d94;
 extern int g_00541d98;
 extern int g_00541ea0;
 extern int g_005d2fa0;
@@ -31,25 +33,25 @@ void fn_00402610(void)
     v1 = 0;
     v2 = 0;
     if (loc32.f8 > 0) {
-        v3 = g_00541d98;
-        v4 = 0;
+        v3 = 0;
         do {
-            if (!((int (*)(void))g_00541d94)()) {
+            v4 = (int)((class CGraphicalObject *)((int *)loc32.f4)[v3])->GetProperties();
+            if (!v4) {
                 goto L004026d0;
             }
-            if (((char (__stdcall *)(int, int))v3)(0, 0) == 0) {
-                if ((unsigned char)((char (__stdcall *)(int, int))v3)(1, 0) <= 0) {
+            if ((int)((class CDataObject *)v4)->GetByteProperty(0, 0) == 0) {
+                if ((unsigned char)(int)((class CDataObject *)v4)->GetByteProperty(1, 0) <= 0) {
                     goto L004026be;
                 }
                 v1 = 1;
             }
 L004026be:
-            if (((char (__stdcall *)(int, int))v3)(0, 0) == 2) {
+            if ((int)((class CDataObject *)v4)->GetByteProperty(0, 0) == 2) {
                 v2 = 1;
             }
 L004026d0:
-            v4 = v4 + 1;
-        } while (v4 < loc32.f8);
+            v3 = v3 + 1;
+        } while (v3 < loc32.f8);
     }
     if (v1) {
         if (v2 != 0) {

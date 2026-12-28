@@ -1,6 +1,5 @@
-// 0x00512ae0 OPEN flags=/O2 size=413
-// OPEN: DIFFERENT size differs: the object's function "?fn_00512ae0@S2@@QAEXHHHPAUS3@@HHH@Z" is 336 bytes, declared 413; DISTANCE order=64 size=77 slots=0 regs_local=18 regs_eval=19 bytes=257
-// OPEN: tried: Reddington draft or search.
+// 0x00512ae0 OPEN flags=/O2 /GX size=413
+// OPEN: DIFFERENT size differs: the object's function "?fn_00512ae0@S2@@QAEXHHHPAUS3@@HHH@Z" is 336 bytes, declared 413; DISTANCE order=64 size=77 slots=0 regs_local=18 regs_eval=18 bytes=257
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -9,6 +8,8 @@ typedef struct S5 S5;
 typedef struct S6 S6;
 typedef struct S7 S7;
 typedef struct S8 S8;
+class CDataObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 struct S1 { int fn_00489450(S3 *, int, int, int); };
 struct S2 { void fn_00512ae0(int, int, int, S3 *, int, int, int); };
 struct S3 { S5 *fn_00407530(int, int, int, int, int, int, int, int); };
@@ -17,7 +18,6 @@ struct S5 { int fn_00407b70(int); };
 struct S6 { int unk0; S2 *f4; int f8; };
 struct S7 { int f0; int f4; };
 struct S8 { int fn_0045a8d0(S3 *, int, int); };
-extern int g_00541d98;
 extern int g_005cb3a8;
 extern S8 *g_005d23e8;
 extern S4 *g_005d2fa0;
@@ -46,7 +46,7 @@ void S2::fn_00512ae0(int p1, int p2, int p3, S3 *p4, int p5, int p6, int p7)
         if (v0->f20 != 0) {
             goto L00512b50;
         }
-        if (!((char (__stdcall *)(int, int))g_00541d98)(0x2a, p5)) {
+        if (!(int)((class CDataObject *)p1)->GetByteProperty(0x2a, p5)) {
             goto L00512b4a;
         }
         if (!p4) {
@@ -59,13 +59,12 @@ L00512b4a:
 L00512b50:
         switch (p5) {
         case 2:
-            goto L00512b58;
+            break;
         case 1:
             goto L00512b68;
         default:
             goto L00512b76;
         }
-L00512b58:
         if (v0->f1c8 != 0) {
             goto L00512c68;
         }

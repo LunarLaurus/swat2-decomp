@@ -1,35 +1,26 @@
-// 0x0042ff80 OPEN flags=/O2 size=116
-// OPEN: DIFFERENT size differs: the object's function "?fn_0042ff80@@YAXHH@Z" is 96 bytes, declared 116; DISTANCE order=30 size=20 slots=0 regs_local=0 regs_eval=3 bytes=54
-// OPEN: tried: Reddington draft or search.
+// 0x0042ff80 OPEN flags=/O2 /GX size=116
+// OPEN: DIFFERENT byte 1 (address 0x0042ff81) differs; DISTANCE order=27 size=0 slots=0 regs_local=0 regs_eval=2 bytes=68
 class CDataObject;
 class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
 
-void fn_0042ff80(int p1, int p2)
+int fn_0042ff80(int p1, int p2)
 {
+    int v0;
+
     if ((unsigned int)p2 > 3) {
-        goto L0042ffe1;
+        v0 = 0;
+        return v0;
     }
     switch (p2) {
     case 0:
-        goto L0042ff92;
+        break;
     case 1:
-        goto L0042ffba;
+        return (int)((class CDataObject *)p1)->GetByteProperty(9, 0) & 0xff;
     case 2:
-        goto L0042ffa6;
+        return (int)((class CDataObject *)p1)->GetByteProperty(0xa, 0) & 0xff;
     case 3:
-        goto L0042ffce;
+        v0 = (int)((class CDataObject *)p1)->GetByteProperty(0xb, 0) & 0xff;
+        return v0;
     }
-L0042ff92:
-    (int)((class CDataObject *)p1)->GetByteProperty(8, 0);
-    return;
-L0042ffa6:
-    (int)((class CDataObject *)p1)->GetByteProperty(0xa, 0);
-    return;
-L0042ffba:
-    (int)((class CDataObject *)p1)->GetByteProperty(9, 0);
-    return;
-L0042ffce:
-    (int)((class CDataObject *)p1)->GetByteProperty(0xb, 0);
-L0042ffe1:
-    ;
+    return (int)((class CDataObject *)p1)->GetByteProperty(8, 0) & 0xff;
 }

@@ -1,6 +1,5 @@
-// 0x00439e80 OPEN flags=/O2 size=2068
-// OPEN: DIFFERENT size differs: the object's function "?fn_00439e80@S6@@QAEDXZ" is 1728 bytes, declared 2068; DISTANCE order=495 size=340 slots=1 regs_local=21 regs_eval=38 bytes=1323
-// OPEN: tried: Reddington draft or search.
+// 0x00439e80 OPEN flags=/O2 /GX size=2068
+// OPEN: DIFFERENT size differs: the object's function "?fn_00439e80@S6@@QAEXXZ" is 1712 bytes, declared 2068; DISTANCE order=479 size=356 slots=2 regs_local=20 regs_eval=28 bytes=1297
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -16,12 +15,16 @@ typedef struct S12 S12;
 typedef struct S13 S13;
 typedef struct S14 S14;
 typedef struct S15 S15;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); unsigned short GetWordProperty(int, int); void SetProperty(int, unsigned char); };
+class __declspec(dllimport) CGraphicalObject { public: void ChangeCel(int); void ChangeLoop(int); class CDataObject * GetProperties(void); };
 struct S1 { int f0; int f4; };
 struct S2 { S9 *f0; int unk4; };
 struct S3 { int f0; int f4; };
 struct S4 { int f0; int f4; };
 struct S5 { int f0; };
-struct S6 { int unk0; int unk4; S7 *f8; int unkc; int f10; int f14; int unk18; int f1c; int f20; int f24; int f28; int unk2c; int f30; S13 *f34; int f38; unsigned char f3c; char fn_00439e80(void); };
+struct S6 { int unk0; int unk4; S7 *f8; int unkc; int f10; int f14; int unk18; int f1c; int f20; int f24; int f28; int unk2c; int f30; S13 *f34; int f38; unsigned char f3c; void fn_00439e80(void); };
 struct S7 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual void vf6(void); virtual void vf7(void); virtual void vf8(void); virtual void vf9(void); virtual void vf10(void); virtual void vf11(void); virtual void vf12(void); virtual void vf13(void); virtual void vf14(void); virtual void vf15(void); virtual void vf16(void); virtual void vf17(void); virtual void vf18(void); virtual void vf19(void); virtual void vf20(void); virtual void vf21(void); virtual void vf22(void); virtual void vf23(void); virtual void vf24(void); virtual void vf25(void); virtual void vf26(void); virtual void vf27(void); virtual void vf28(void); virtual void vf29(void); virtual void vf30(void); virtual S13 *vf31(S5 *); int unk4[27]; int f70; S14 *fn_00442850(void); int fn_00523b20(int, int); int fn_00523f70(int, int, int, int, int); int fn_00524320(int, int, int); int fn_005248b0(int); int fn_00525000(void); };
 struct S8 { int unk0[87]; int f15c; int unk160[26]; int f1c8; };
 struct S9 { int f0; S10 *fn_00407530(int, int, int, int, int, int, int, int); int fn_00411710(S7 *, int, int, int, int); int fn_0043f0a0(S6 *); int fn_0043f260(S6 *, int, S9 *); };
@@ -32,13 +35,8 @@ struct S13 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(vo
 struct S14 { int unk0; int unk4; int unk8; int unkc; S15 *f10; };
 struct S15 { int unk0; int unk4; int unk8; int unkc; int unk10; int f14; };
 extern unsigned char g_0043a5e0[];
-extern int g_00541c2c;
-extern int g_00541c30;
 extern int g_00541d18;
-extern int g_00541d24;
-extern int g_00541d94;
 extern int g_00541d98;
-extern int g_00541d9c;
 extern int g_00541ed0;
 extern int g_00545a98;
 extern int g_00575370;
@@ -55,26 +53,36 @@ int __stdcall fn_0050cfa0(S7 *, int, int);
 int fn_00524fb0(void);
 S9 *fn_005272b0(int);
 
-char S6::fn_00439e80(void)
+void S6::fn_00439e80(void)
 {
     int v0;
     S7 *v1;
-    int v2;
+    S7 *v2;
+    int v3;
+    int v4;
     unsigned char v5;
     unsigned char v6;
     unsigned char v7;
-    S8 *v8;
-    int v9;
-    S10 *v12;
-    S1 *v13;
-    S9 *v14;
-    S3 *v16;
-    int v17;
+    unsigned char v8;
+    S8 *v9;
+    int v10;
+    S9 *v11;
+    S9 *v12;
+    S10 *v13;
+    S1 *v14;
+    S9 *v15;
+    S10 *v16;
+    S3 *v17;
     int v18;
-    S2 *v24;
-    S4 *v25;
-    S10 *v26;
-    int v27;
+    int v19;
+    S9 *v20;
+    S10 *v21;
+    S9 *v22;
+    S10 *v23;
+    S10 *v24;
+    S2 *v25;
+    S4 *v26;
+    S10 *v27;
     int v28;
     int v29;
     int v30;
@@ -86,126 +94,145 @@ char S6::fn_00439e80(void)
     int v36;
     int v37;
     int v38;
-    S5 *v39;
-    S7 *v40;
-    int v41;
-    S9 *v42;
+    int v39;
+    S5 *v40;
+    S7 *v41;
+    int v42;
+    S9 *v43;
     S9 *v44;
-    int v45;
+    S9 *v45;
     int v46;
     int v47;
     int v48;
     int v49;
-    unsigned char v50;
     S2 loc488;
     S2 loc480;
     S11 loc472;
 
+L00439e80:
     v0 = 0;
     v1 = this->f8;
-    v2 = ((int (*)(void))g_00541d94)();
-    v30 = g_00541d98;
-    v50 = 0;
+    v2 = v1;
+    v3 = (int)((class CGraphicalObject *)v1)->GetProperties();
+    v4 = g_00541d98;
     v5 = 0;
-    v6 = ((char (__stdcall *)(int, int))v30)(0, 0);
-    v7 = ((char (__stdcall *)(int, int))v30)(0, 0);
-    v8 = g_005d2fa0;
-    if (!(char)!(v6 - 1)) {
+    v6 = 0;
+    v7 = (int)((class CDataObject *)v3)->GetByteProperty(0, 0);
+    v8 = (int)((class CDataObject *)v3)->GetByteProperty(0, 0);
+    v9 = g_005d2fa0;
+    if (!(char)!(v7 - 1)) {
         goto L00439efa;
     }
-    if (!v8->f1c8) {
+L00439ef0:
+    if (!v9->f1c8) {
         goto L00439f07;
     }
 L00439efa:
-    if (!(char)!v7) {
+    if (!(char)!v8) {
         goto L00439f16;
     }
-    if (v8->f1c8 != 1) {
+L00439efe:
+    if (v9->f1c8 != 1) {
         goto L00439f16;
     }
 L00439f07:
-    if (!fn_004ce300(v2)) {
+    if (!fn_004ce300(v3)) {
         goto L00439f3c;
     }
+L00439f14:
     goto L00439f37;
 L00439f16:
-    v9 = fn_00401020(v2, 0xd, 0);
-    if (v9 != 0) {
+    v10 = fn_00401020(v3, 0xd, 0);
+    if (v10 != 0) {
         goto L00439f37;
     }
-    if (!fn_00401020(v2, 0xe, v9)) {
+L00439f27:
+    if (!fn_00401020(v3, 0xe, v10)) {
         goto L00439f3c;
     }
 L00439f37:
-    v5 = 1;
+    v6 = 1;
 L00439f3c:
-    if (v1->fn_00525000() != 0) {
+    if (v2->fn_00525000() != 0) {
         goto L00439f56;
     }
+L00439f4b:
     if (!fn_00524fb0()) {
         goto L00439f5b;
     }
 L00439f56:
-    v50 = 1;
+    v5 = 1;
 L00439f5b:
-    if (!v5) {
+    if (!v6) {
         goto L00439f77;
     }
-    if (v50 != 0) {
+L00439f63:
+    if (v5 != 0) {
         goto L00439f77;
     }
+L00439f6b:
     this->f14 = 1;
     goto L0043a595;
 L00439f77:
-    if (((char (__stdcall *)(int, int))v30)(0, 0) != 3) {
+    if ((int)((class CDataObject *)v3)->GetByteProperty(0, 0) != 3) {
         goto L0043a014;
     }
+L00439f87:
     if (!g_005d2fa0->f1c8) {
         goto L0043a185;
     }
-    v14 = fn_005272b0(0x80);
-    if (!v14) {
+L00439f9a:
+    v11 = fn_005272b0(0x80);
+    v12 = v11;
+    if (!v11) {
         goto L00439fd8;
     }
-    v12 = v14->fn_00407530((int)&g_005753a4, 0, 0, 0, 0, 0, 0, 1);
+L00439fba:
+    v13 = v11->fn_00407530((int)&g_005753a4, 0, 0, 0, 0, 0, 0, 1);
     goto L00439fda;
 L00439fd8:
-    v12 = 0;
+    v13 = 0;
 L00439fda:
     loc472.f1d4 = -1;
-    v13 = ((S1 * (__stdcall *)(S2 *))g_00541d18)(&loc488);
-    v12->fn_00407d30(v13->f0, v13->f4);
-    v12->fn_00407b70(1);
-    v29 = -1;
-    v30 = g_00541d98;
+    v14 = ((S1 * (__stdcall *)(S2 *))g_00541d18)(&loc488);
+    v13->fn_00407d30(v14->f0, v14->f4);
+    v13->fn_00407b70(1);
+    v30 = -1;
+    v31 = g_00541d98;
     goto L0043a188;
 L0043a014:
-    if (((char (__stdcall *)(int, int))v30)(0, 0) != 4) {
+    if ((int)((class CDataObject *)v3)->GetByteProperty(0, 0) != 4) {
         goto L0043a085;
     }
-    v14 = fn_005272b0(0x80);
-    if (!v14) {
+L0043a020:
+    v15 = fn_005272b0(0x80);
+    v12 = v15;
+    if (!v15) {
         goto L0043a05e;
     }
-    v26 = v14->fn_00407530((int)&g_00575398, 0, 0, 0, 0, 0, 0, 1);
+L0043a040:
+    v16 = v15->fn_00407530((int)&g_00575398, 0, 0, 0, 0, 0, 0, 1);
     goto L0043a060;
 L0043a05e:
-    v26 = 0;
+    v16 = 0;
 L0043a060:
-    v16 = ((S3 * (__stdcall *)(S2 *))g_00541d18)(&loc488);
-    v27 = v16->f0;
-    v28 = v16->f4;
+    v17 = ((S3 * (__stdcall *)(S2 *))g_00541d18)(&loc488);
+    v27 = v16;
+    v28 = v17->f0;
+    v29 = v17->f4;
     goto L0043a16a;
 L0043a085:
-    if (v5 != 0) {
+    if (v6 != 0) {
         goto L0043a185;
     }
-    v17 = ((int (__stdcall *)(int, int))g_00541d24)(0x1c, 0);
-    v18 = v17 & 0xffff;
-    if ((unsigned int)v18 > 147) {
+L0043a08d:
+    v18 = (int)((class CDataObject *)v3)->GetWordProperty(0x1c, 0);
+    v19 = v18 & 0xffff;
+    if ((unsigned int)v19 > 147) {
         goto L0043a185;
     }
-    switch (v18) {
+L0043a0a9:
+    switch (v19) {
     case 0:
     case 1:
     case 2:
@@ -358,48 +385,61 @@ L0043a085:
         goto L0043a10a;
     }
 L0043a0b8:
-    v14 = fn_005272b0(0x80);
-    if (v14) {
-        v26 = v14->fn_00407530((int)&g_00575384, 0, 0, 0, 0, 0, 0, 1);
-    } else {
-        v26 = 0;
+    v22 = fn_005272b0(0x80);
+    v12 = v22;
+    if (!v22) {
+        goto L0043a0f6;
     }
-    v24 = &loc488;
+L0043a0d8:
+    v23 = v22->fn_00407530((int)&g_00575384, 0, 0, 0, 0, 0, 0, 1);
+    goto L0043a0f8;
+L0043a0f6:
+    v23 = 0;
+L0043a0f8:
+    v24 = v23;
+    v25 = &loc488;
     goto L0043a15a;
 L0043a10a:
-    v14 = fn_005272b0(0x80);
-    if (!v14) {
+    v20 = fn_005272b0(0x80);
+    v12 = v20;
+    if (!v20) {
         goto L0043a148;
     }
-    v26 = v14->fn_00407530((int)&g_00575370, 0, 0, 0, 0, 0, 0, 1);
+L0043a12a:
+    v21 = v20->fn_00407530((int)&g_00575370, 0, 0, 0, 0, 0, 0, 1);
     goto L0043a14a;
 L0043a148:
-    v26 = 0;
+    v21 = 0;
 L0043a14a:
-    v24 = &loc480;
+    v24 = v21;
+    v25 = &loc480;
 L0043a15a:
-    v25 = ((S4 * (__stdcall *)(S2 *))g_00541d18)(v24);
-    v27 = v25->f0;
-    v28 = v25->f4;
+    v26 = ((S4 * (__stdcall *)(S2 *))g_00541d18)(v25);
+    v27 = v24;
+    v28 = v26->f0;
+    v29 = v26->f4;
 L0043a16a:
-    v26->fn_00407d30(v27, v28);
-    v26->fn_00407b70(1);
-    v29 = -1;
-    v30 = g_00541d98;
+    v27->fn_00407d30(v28, v29);
+    v27->fn_00407b70(1);
+    v30 = -1;
+    v31 = g_00541d98;
     goto L0043a188;
 L0043a185:
-    v29 = -1;
+    v30 = -1;
+    v31 = v4;
 L0043a188:
     this->f8->fn_00442850()->f10->f14 = 0x7f;
-    if (v50 != 0) {
+    if (v5 != 0) {
         goto L0043a359;
     }
-    v31 = ((int (__stdcall *)(int, int))v30)(0, 0);
-    v32 = v31 & 0xff;
-    if ((unsigned int)v32 > 7) {
+L0043a1a6:
+    v32 = ((int (__stdcall *)(int, int))v31)(0, 0);
+    v33 = v32 & 0xff;
+    if ((unsigned int)v33 > 7) {
         goto L0043a359;
     }
-    switch (v32) {
+L0043a1bc:
+    switch (v33) {
     case 0:
         goto L0043a2ec;
     case 1:
@@ -416,15 +456,16 @@ L0043a188:
         goto L0043a1c3;
     }
 L0043a1c3:
-    if (!((char (__stdcall *)(int, int))v30)(0x1b, 0)) {
+    if (!((char (__stdcall *)(int, int))v31)(0x1b, 0)) {
         goto L0043a1e4;
     }
+L0043a1cf:
     (&loc472)->fn_004b0040();
-    loc472.f1d4 = v29;
+    loc472.f1d4 = v30;
     goto L0043a359;
 L0043a1e4:
     (&loc472)->fn_004af5c0();
-    loc472.f1d4 = v29;
+    loc472.f1d4 = v30;
     goto L0043a359;
 L0043a1f9:
     (&loc472)->fn_004b1700();
@@ -435,18 +476,18 @@ L0043a1f9:
         goto L0043a2e3;
     }
 L0043a22a:
+    this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     goto L0043a595;
 L0043a24f:
     (&loc472)->fn_004b08a0();
-    v33 = (&loc472)->fn_004b0d00(this->f8);
+    v34 = (&loc472)->fn_004b0d00(this->f8);
     goto L0043a293;
 L0043a272:
     (&loc472)->fn_004b1be0();
-    v33 = (&loc472)->fn_004b0d00(this->f8);
+    v34 = (&loc472)->fn_004b0d00(this->f8);
 L0043a293:
-    switch (v33) {
+    switch (v34) {
     case 2:
         goto L0043a29e;
     case 1:
@@ -455,20 +496,21 @@ L0043a293:
         goto L0043a2e3;
     }
 L0043a29e:
+    this->f8->fn_00524320(0x7530, 1, 0xeb);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_00524320(0x7530, 1, 0xeb);
     goto L0043a595;
 L0043a2be:
+    this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     goto L0043a595;
 L0043a2e3:
-    loc472.f1d4 = v29;
+    loc472.f1d4 = v30;
     goto L0043a359;
 L0043a2ec:
     if (g_005d2fa0->f1c8 != 0) {
         goto L0043a359;
     }
+L0043a2fc:
     (&loc472)->fn_004b2e30();
     switch ((&loc472)->fn_004b0d00(this->f8)) {
     case 1:
@@ -477,129 +519,140 @@ L0043a2ec:
         goto L0043a34a;
     }
 L0043a325:
+    this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_00523f70(this->f1c, this->f20, 1, 0xeb, 6);
     goto L0043a595;
 L0043a34a:
-    loc472.f1d4 = v29;
+    loc472.f1d4 = v30;
     loc472.f0 = (int)&g_00541ed0;
 L0043a359:
-    v34 = this->f24;
-    v35 = v34 - 0;
-    v36 = 0;
-    if (!v35) {
+    v35 = this->f24;
+    v36 = v35 - 0;
+    v37 = 0;
+    if (!v36) {
         goto L0043a38a;
     }
-    switch (v35) {
+L0043a366:
+    switch (v36) {
     case 2:
         goto L0043a36c;
     case 1:
         goto L0043a37b;
     default:
-        v37 = 0;
+        v38 = 0;
         goto L0043a392;
     }
 L0043a36c:
-    v36 = 0xea60;
-    v37 = 0x14;
+    v37 = 0xea60;
+    v38 = 0x14;
     goto L0043a392;
 L0043a37b:
-    v36 = 0xea60;
-    v37 = 0xa;
+    v37 = 0xea60;
+    v38 = 0xa;
     goto L0043a392;
 L0043a38a:
-    v36 = 0xea60;
-    v37 = 0;
+    v37 = 0xea60;
+    v38 = 0;
 L0043a392:
     this->f8->fn_00442850()->f10->f14 = 0xeb;
-    if (!v37) {
+    if (!v38) {
         goto L0043a43e;
     }
-    if (v5 != 0) {
+L0043a3ac:
+    if (v6 != 0) {
         goto L0043a43e;
     }
-    v38 = fn_004ce8b0(this->f8, v37, 0);
-    if (v38 > 0) {
+L0043a3b8:
+    v39 = fn_004ce8b0(this->f8, v38, 0);
+    if (v39 > 0) {
         goto L0043a3fe;
     }
+L0043a3cb:
     fn_0050cfa0(this->f8, this->f28, 0x33);
+    this->f8->fn_005248b0(0xfa);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_005248b0(0xfa);
     goto L0043a595;
 L0043a3fe:
-    if (v38 > g_005d09e0) {
+    if (v39 > g_005d09e0) {
         goto L0043a43e;
     }
+L0043a406:
     fn_0050cfa0(this->f8, this->f28, 0x34);
+    this->f8->fn_00523b20(0x2710, 0xf5);
     this->f14 = 1;
-    v50 = (char)this->f8->fn_00523b20(0x2710, 0xf5);
     goto L0043a595;
 L0043a43e:
-    ((int (__stdcall *)(int, int))g_00541d9c)(0x17, 1);
-    if (!v50) {
-        goto L0043a462;
-    }
+    ((class CDataObject *)v3)->SetProperty(0x17, (unsigned char)1);
     if (!v5) {
         goto L0043a462;
     }
-    if (v50 != 0) {
+L0043a452:
+    if (!v6) {
+        goto L0043a462;
+    }
+L0043a45a:
+    if (v5 != 0) {
         goto L0043a576;
     }
 L0043a462:
-    v39 = (S5 *)((int)this + 0x2c);
-    this->f34 = v1->vf31(v39);
-    v40 = this->f8;
-    v41 = v40->f70;
-    this->f30 = v41;
-    ((int (__stdcall *)(int))g_00541c2c)(v41);
-    ((int (__stdcall *)(int))g_00541c30)(0);
-    v42 = fn_005272b0(0x18);
-    loc480.f0 = v42;
-    if (!v42) {
+    v40 = (S5 *)((int)this + 0x2c);
+    this->f34 = v2->vf31(v40);
+    v41 = this->f8;
+    v42 = v41->f70;
+    this->f30 = v42;
+    ((class CGraphicalObject *)v2)->ChangeLoop(v42);
+    ((class CGraphicalObject *)v2)->ChangeCel(0);
+    v43 = fn_005272b0(0x18);
+    loc480.f0 = v43;
+    if (!v43) {
         goto L0043a562;
     }
-    v14 = fn_005272b0(0x14);
+L0043a4b3:
+    v44 = fn_005272b0(0x14);
+    v12 = v44;
     v0 = 1;
-    if (!v14) {
+    if (!v44) {
         goto L0043a4eb;
     }
-    v14->fn_0043f0a0(this);
-    v14->f0 = (int)&g_00545a98;
+L0043a4d7:
+    v44->fn_0043f0a0(this);
+    v44->f0 = (int)&g_00545a98;
+    v12 = v44;
     goto L0043a4f3;
 L0043a4eb:
-    v14 = 0;
+    v12 = 0;
 L0043a4f3:
-    v44 = fn_005272b0(0x38);
-    loc488.f0 = v44;
+    v45 = fn_005272b0(0x38);
+    loc488.f0 = v45;
     v0 = 3;
-    if (!v44) {
+    if (!v45) {
         goto L0043a545;
     }
-    v45 = v39->f0;
-    v46 = v44->fn_00411710(v1, 0, this->f34->vf17(this->f30) - 1, 0, v45);
+L0043a522:
+    v46 = v40->f0;
+    v47 = v45->fn_00411710(v2, 0, this->f34->vf17(this->f30) - 1, 0, v46);
     goto L0043a547;
 L0043a545:
-    v46 = 0;
+    v47 = 0;
 L0043a547:
-    v47 = v42->fn_0043f260(this, v46, v14);
+    v48 = v43->fn_0043f260(this, v47, v12);
     goto L0043a564;
 L0043a562:
-    v47 = 0;
+    v48 = 0;
 L0043a564:
-    this->f10 = v47;
+    this->f10 = v48;
     this->f3c = 1;
 L0043a576:
     if (!this) {
         goto L0043a57f;
     }
-    v48 = (int)this + 4;
+L0043a57a:
+    v49 = (int)this + 4;
     goto L0043a581;
 L0043a57f:
-    v48 = 0;
+    v49 = 0;
 L0043a581:
-    v49 = g_005d313c->fn_0051ace0(v48, v36);
-    this->f38 = v49;
-    v50 = (char)v49;
+    this->f38 = g_005d313c->fn_0051ace0(v49, v37);
 L0043a595:
-    return v50;
+    return;
 }

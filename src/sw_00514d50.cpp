@@ -1,6 +1,5 @@
-// 0x00514d50 OPEN flags=/O2 size=1008
-// OPEN: DIFFERENT size differs: the object's function "?fn_00514d50@S2@@QAEHXZ" is 864 bytes, declared 1008; DISTANCE order=205 size=144 slots=0 regs_local=29 regs_eval=9 bytes=554
-// OPEN: tried: Reddington draft or search.
+// 0x00514d50 OPEN flags=/O2 /GX size=1008
+// OPEN: DIFFERENT size differs: the object's function "?fn_00514d50@S2@@QAEHXZ" is 928 bytes, declared 1008; DISTANCE order=184 size=80 slots=0 regs_local=29 regs_eval=9 bytes=588
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -38,7 +37,7 @@ int fn_00527b12(void);
 int S2::fn_00514d50(void)
 {
     int v0;
-    S3 *v9;
+    S3 *v8;
     int v10;
     S4 *v11;
     int v12;
@@ -58,115 +57,100 @@ int S2::fn_00514d50(void)
     fn_005277f4();
     fn_00527b12();
     v0 = g_005d25b0;
-    if ((unsigned int)v0 > 29) {
-        goto L00514f14;
+    if ((unsigned int)v0 <= 29) {
+        switch (v0) {
+        case 0:
+        case 4:
+        case 8:
+        case 0xc:
+            break;
+        case 1:
+        case 5:
+        case 9:
+        case 0xd:
+            v8 = fn_005272b0(0x80);
+            loc20.f10 = 1;
+            if (!v8) {
+                goto L00514f90;
+            }
+            v10 = v8->fn_00407530((int)&g_005cb3f8, 1, 1, 0, 1, 0, 0, 1);
+            goto L00514f92;
+        case 2:
+        case 6:
+        case 0xa:
+        case 0xe:
+            v8 = fn_005272b0(0x80);
+            loc20.f10 = 2;
+            if (!v8) {
+                goto L00514f90;
+            }
+            v10 = v8->fn_00407530((int)&g_005cb3ec, 1, 1, 0, 1, 0, 0, 1);
+            goto L00514f92;
+        case 3:
+        case 7:
+        case 0xb:
+        case 0x12:
+        case 0x16:
+        case 0x1a:
+            goto L00514f14;
+        case 0xf:
+        case 0x13:
+        case 0x17:
+        case 0x1b:
+            v8 = fn_005272b0(0x80);
+            loc20.f10 = 3;
+            if (!v8) {
+                goto L00514f90;
+            }
+            v10 = v8->fn_00407530((int)&g_005cb3e0, 1, 1, 0, 1, 0, 0, 1);
+            goto L00514f92;
+        case 0x10:
+        case 0x14:
+        case 0x18:
+        case 0x1c:
+            v8 = fn_005272b0(0x80);
+            loc20.f10 = 4;
+            if (!v8) {
+                goto L00514f90;
+            }
+            v10 = v8->fn_00407530((int)&g_005cb3d4, 1, 1, 0, 1, 0, 0, 1);
+            goto L00514f92;
+        case 0x11:
+        case 0x15:
+        case 0x19:
+        case 0x1d:
+            v8 = fn_005272b0(0x80);
+            loc20.f10 = 5;
+            if (!v8) {
+                goto L00514f90;
+            }
+            v10 = v8->fn_00407530((int)&g_005cb3c8, 1, 1, 0, 1, 0, 0, 1);
+            goto L00514f92;
+        }
+        v8 = fn_005272b0(0x80);
+        loc20.f10 = 0;
+        if (!v8) {
+            goto L00514f90;
+        }
+        v10 = v8->fn_00407530((int)&g_005cb404, 1, 1, 0, 1, 0, 0, 1);
+        goto L00514f92;
     }
-    switch (v0) {
-    case 0:
-    case 4:
-    case 8:
-    case 0xc:
-        goto L00514d97;
-    case 1:
-    case 5:
-    case 9:
-    case 0xd:
-        goto L00514dd7;
-    case 2:
-    case 6:
-    case 0xa:
-    case 0xe:
-        goto L00514e17;
-    case 3:
-    case 7:
-    case 0xb:
-    case 0x12:
-    case 0x16:
-    case 0x1a:
-        goto L00514f14;
-    case 0xf:
-    case 0x13:
-    case 0x17:
-    case 0x1b:
-        goto L00514e57;
-    case 0x10:
-    case 0x14:
-    case 0x18:
-    case 0x1c:
-        goto L00514e97;
-    case 0x11:
-    case 0x15:
-    case 0x19:
-    case 0x1d:
-        goto L00514ed7;
-    }
-L00514d97:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 0;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb404, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514dd7:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 1;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3f8, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514e17:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 2;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3ec, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514e57:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 3;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3e0, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514e97:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 4;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3d4, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514ed7:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 5;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3c8, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
 L00514f14:
     if (!g_005d2fa0->f1c8) {
-        goto L00514f5c;
+        v8 = fn_005272b0(0x80);
+        loc20.f10 = 7;
+        if (!v8) {
+            goto L00514f90;
+        }
+        v10 = v8->fn_00407530((int)&g_005cb3b0, 1, 1, 0, 1, 0, 0, 1);
+        goto L00514f92;
     }
-    v9 = fn_005272b0(0x80);
+    v8 = fn_005272b0(0x80);
     loc20.f10 = 6;
-    if (!v9) {
-        goto L00514f90;
+    if (v8) {
+        v10 = v8->fn_00407530((int)&g_005cb3bc, 1, 1, 0, 1, 0, 0, 1);
+        goto L00514f92;
     }
-    v10 = v9->fn_00407530((int)&g_005cb3bc, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
-L00514f5c:
-    v9 = fn_005272b0(0x80);
-    loc20.f10 = 7;
-    if (!v9) {
-        goto L00514f90;
-    }
-    v10 = v9->fn_00407530((int)&g_005cb3b0, 1, 1, 0, 1, 0, 0, 1);
-    goto L00514f92;
 L00514f90:
     v10 = 0;
 L00514f92:
@@ -189,13 +173,15 @@ L00514f92:
     loc20.f0 = v16;
     loc20.f4 = v17;
     if (v20 >= 0) {
-    } else {
-        v20 = 0;
+        goto L0051500b;
     }
+    v20 = 0;
+L0051500b:
     if (v19 >= 0) {
-    } else {
-        v19 = 0;
+        goto L00515011;
     }
+    v19 = 0;
+L00515011:
     ((int (__stdcall *)(int, int, int))g_00541a68)(v20, v19, 1);
     this->fn_00510f90();
     this->fn_00510fe0();
@@ -204,18 +190,15 @@ L00514f92:
     fn_004826d0()->f1fc = 1;
     v22 = g_005d2fa0;
     v23 = v22->f15c;
-    if (!v23) {
-        goto L005150a1;
+    if (v23) {
+        v23->fn_0050c840();
+        v24 = v23->f354;
+        v25 = fn_004826d0();
+        if (v24) {
+            v24->fn_00446c10(v25->f208, v25->f20c, v25->f210, v25->f214);
+            v24->fn_00446c30();
+        }
     }
-    v23->fn_0050c840();
-    v24 = v23->f354;
-    v25 = fn_004826d0();
-    if (!v24) {
-        goto L005150a1;
-    }
-    v24->fn_00446c10(v25->f208, v25->f20c, v25->f210, v25->f214);
-    v24->fn_00446c30();
-L005150a1:
     this->f98 = 1;
     return fn_005278c0(1);
 }

@@ -1,15 +1,15 @@
-// 0x004a2c50 OPEN flags=/O2 size=530
-// OPEN: DIFFERENT size differs: the object's function "?fn_004a2c50@S1@@QAEHHHHH@Z" is 448 bytes, declared 530; DISTANCE order=116 size=82 slots=0 regs_local=3 regs_eval=22 bytes=353
-// OPEN: tried: Reddington draft or search.
+// 0x004a2c50 OPEN flags=/O2 /GX size=530
+// OPEN: DIFFERENT size differs: the object's function "?fn_004a2c50@S1@@QAEHHHHH@Z" is 448 bytes, declared 530; DISTANCE order=111 size=82 slots=0 regs_local=3 regs_eval=26 bytes=344
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
+class CGame;
+class __declspec(dllimport) CGame { public: unsigned long GetPlayerID(void); };
 struct S1 { int unk0[1071]; int f10bc; int fn_004a2c50(int, int, int, int); int fn_004a3420(void); };
 struct S2 { int unk0[114]; int f1c8; int unk1cc[129]; int f3d0; };
 struct S3 { int f0; };
 struct S4 { int f0; int f4; int f8; int unkc; int f10; };
-extern int g_00541ac4;
 extern int g_00541e20;
 extern int g_00586b18;
 extern S2 *g_005d2fa0;
@@ -43,7 +43,7 @@ L004a2c50:
         goto L004a2e0e;
     }
 L004a2c86:
-    if (p1 == ((int (*)(void))g_00541ac4)()) {
+    if (p1 == (int)((class CGame *)g_005d2fa0)->GetPlayerID()) {
         goto L004a2e0e;
     }
 L004a2c96:
@@ -97,7 +97,7 @@ L004a2de1:
     fn_005275de();
 L004a2e0e:
     fn_005277d6(p3);
-    v7 = ((int (*)(void))g_00541ac4)();
+    v7 = (int)((class CGame *)g_005d2fa0)->GetPlayerID();
     if (v7 != p1) {
         v8 = v7;
         goto L004a2e4d;

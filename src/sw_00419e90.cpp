@@ -1,12 +1,15 @@
-// 0x00419e90 OPEN flags=/O2 size=578
-// OPEN: DIFFERENT size differs: the object's function "?fn_00419e90@@YAHH@Z" is 544 bytes, declared 578; DISTANCE order=121 size=34 slots=1 regs_local=11 regs_eval=27 bytes=460
-// OPEN: tried: Reddington draft or search.
+// 0x00419e90 OPEN flags=/O2 /GX size=578
+// OPEN: DIFFERENT size differs: the object's function "?fn_00419e90@@YAHH@Z" is 544 bytes, declared 578; DISTANCE order=116 size=34 slots=1 regs_local=13 regs_eval=24 bytes=446
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
 typedef struct S4 S4;
 typedef struct S5 S5;
 typedef struct S6 S6;
+class CDataObject;
+class CGraphicalObject;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
 struct S1 { int f0; int f4; };
 struct S2 { int unk0; int f4; int f8; int unkc; int unk10; int f14; int unk18; int unk1c; };
 struct S3 { int f0; int f4; };
@@ -16,8 +19,6 @@ struct S6 { int f0; int unk4; };
 extern int g_00541cf4;
 extern int g_00541d18;
 extern int g_00541d1c;
-extern int g_00541d94;
-extern int g_00541d98;
 extern int g_005d2fa0;
 int fn_00405b50(int, int, int, int, int, int);
 int fn_0041a0e0(S5 *, int, int);
@@ -59,14 +60,14 @@ int fn_00419e90(int p1)
     }
     v2 = g_00541d1c;
     v15 = 0;
-    for (;;) {
+    do {
         v4 = loc32.f4;
         v5 = (S5 *)((int *)v4)[v15];
-        v6 = ((int (*)(void))g_00541d94)();
+        v6 = (int)((class CGraphicalObject *)v5)->GetProperties();
         if (!v6) {
             goto L0041a099;
         }
-        v7 = ((int (__stdcall *)(int, int))g_00541d98)(0, 0);
+        v7 = (int)((class CDataObject *)v6)->GetByteProperty(0, 0);
         v8 = v7 & 0xff;
         if (!v8) {
             goto L00419faf;
@@ -127,9 +128,6 @@ L0041a052:
 L0041a099:
         v15 = p1 + 1;
         p1 = v15;
-        if (v15 >= v0) {
-            break;
-        }
-    }
+    } while (v15 < v0);
     return fn_005275f0();
 }

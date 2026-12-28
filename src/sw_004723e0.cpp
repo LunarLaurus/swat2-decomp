@@ -1,6 +1,5 @@
-// 0x004723e0 OPEN flags=/O2 size=952
-// OPEN: DIFFERENT size differs: the object's function "?fn_004723e0@S8@@QAEXHH@Z" is 864 bytes, declared 952; DISTANCE order=190 size=88 slots=3 regs_local=24 regs_eval=22 bytes=701
-// OPEN: tried: Reddington draft or search.
+// 0x004723e0 OPEN flags=/O2 /GX size=952
+// OPEN: DIFFERENT size differs: the object's function "?fn_004723e0@S8@@QAEHHH@Z" is 896 bytes, declared 952; DISTANCE order=170 size=56 slots=5 regs_local=27 regs_eval=12 bytes=723
 typedef struct S1 S1;
 typedef struct S2 S2;
 typedef struct S3 S3;
@@ -12,6 +11,12 @@ typedef struct S8 S8;
 typedef struct S9 S9;
 typedef struct S10 S10;
 typedef struct S11 S11;
+class CDataObject;
+class CGraphicalObject;
+class CSprite;
+class __declspec(dllimport) CDataObject { public: unsigned char GetByteProperty(int, int); };
+class __declspec(dllimport) CGraphicalObject { public: class CDataObject * GetProperties(void); };
+class __declspec(dllimport) CSprite { public: int IsVisible(void); };
 struct S1 { int unk0; int f4; int f8; int unkc; int unk10; int f14; int unk18; int unk1c; };
 struct S2 { int f0; int f4; };
 struct S3 { int f0; int f4; };
@@ -19,16 +24,13 @@ struct S4 { int f0; int f4; };
 struct S5 { int f0; int f4; };
 struct S6 { int f0; int f4; };
 struct S7 { int f0; int f4; };
-struct S8 { int unk0[35]; int f8c; void fn_004723e0(int, int); };
+struct S8 { int unk0[35]; int f8c; int fn_004723e0(int, int); };
 struct S9 { int f0; int unk4; int unk8; int unkc; };
 struct S10 { int f0; int unk4; int unk8; int unkc; };
 struct S11 { int f0; int unk4; int unk8; int unkc; };
-extern int g_00541bcc;
 extern int g_00541cf4;
 extern int g_00541d18;
 extern int g_00541d1c;
-extern int g_00541d94;
-extern int g_00541d98;
 extern int g_005d2fa0;
 int fn_00405b50(int, int, int, int);
 char fn_00405de0(S8 *);
@@ -37,7 +39,7 @@ int fn_004a9920(S8 *, int, int, int, int);
 int fn_005275f0(void);
 int fn_005275fc(void);
 
-void S8::fn_004723e0(int p1, int p2)
+int S8::fn_004723e0(int p1, int p2)
 {
     int v0;
     int v1;
@@ -79,8 +81,7 @@ void S8::fn_004723e0(int p1, int p2)
 
 L004723e0:
     fn_005275fc();
-    ((int (*)(void))g_00541d94)();
-    switch (((int (__stdcall *)(int, int))g_00541d98)(0, 0) & 0xff) {
+    switch ((int)((class CDataObject *)(int)((class CGraphicalObject *)this)->GetProperties())->GetByteProperty(0, 0) & 0xff) {
     case 0xc:
         goto L0047243f;
     case 0xb:
@@ -107,7 +108,7 @@ L00472477:
         goto L00472541;
     }
 L00472486:
-    if (!((int (*)(void))g_00541bcc)()) {
+    if (!((class CSprite *)v26)->IsVisible()) {
         goto L00472541;
     }
 L00472496:
@@ -120,8 +121,7 @@ L004724c0:
         goto L00472541;
     }
 L004724cd:
-    ((int (*)(void))g_00541d94)();
-    if (!((char (__stdcall *)(int, int))g_00541d98)(1, 0)) {
+    if (!(int)((class CDataObject *)(int)((class CGraphicalObject *)v26)->GetProperties())->GetByteProperty(1, 0)) {
         goto L00472541;
     }
 L004724e5:
@@ -172,7 +172,7 @@ L00472590:
         goto L0047263f;
     }
 L0047259f:
-    if (!((int (*)(void))g_00541bcc)()) {
+    if (!((class CSprite *)v16)->IsVisible()) {
         goto L0047263f;
     }
 L004725af:
@@ -185,8 +185,7 @@ L004725d5:
         goto L0047263f;
     }
 L004725e2:
-    ((int (*)(void))g_00541d94)();
-    if (!((char (__stdcall *)(int, int))g_00541d98)(1, 0)) {
+    if (!(int)((class CDataObject *)(int)((class CGraphicalObject *)v16)->GetProperties())->GetByteProperty(1, 0)) {
         goto L0047263f;
     }
 L004725fa:
@@ -229,7 +228,7 @@ L00472691:
         goto L0047275d;
     }
 L004726a0:
-    if (!((int (*)(void))g_00541bcc)()) {
+    if (!((class CSprite *)v5)->IsVisible()) {
         goto L0047275d;
     }
 L004726b0:
@@ -242,8 +241,7 @@ L004726da:
         goto L0047275d;
     }
 L004726e7:
-    ((int (*)(void))g_00541d94)();
-    if (!((char (__stdcall *)(int, int))g_00541d98)(1, 0)) {
+    if (!(int)((class CDataObject *)(int)((class CGraphicalObject *)v5)->GetProperties())->GetByteProperty(1, 0)) {
         goto L0047275d;
     }
 L004726ff:
@@ -276,6 +274,5 @@ L0047275d:
         goto L00472691;
     }
 L00472772:
-    fn_005275f0();
-    return;
+    return fn_005275f0();
 }
