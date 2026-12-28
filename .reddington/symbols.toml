@@ -5461,3 +5461,47 @@ address = "0x005273d0"
 [[symbol]]
 name = '??2@YAPAXI@Z'
 address = "0x005272b0"
+
+[[symbol]]
+name = "??1B0050bd60@@UAE@XZ"
+address = "0x0050bd60"
+
+[[symbol]]
+name = "??_7S004b7450@@6B@"
+address = "0x0054d778"
+
+[[symbol]]
+name = "??_7S004bae60@@6B@"
+address = "0x0054d958"
+
+[[symbol]]
+name = "??_7S004bd0f0@@6B@"
+address = "0x0054da78"
+
+[[symbol]]
+name = "??_7S004c1580@@6B@"
+address = "0x0054dc70"
+
+[[symbol]]
+name = "??_7S004c40e0@@6B@"
+address = "0x0054ddf0"
+
+[[symbol]]
+name = "??_7S004c4b70@@6B@"
+address = "0x0054de50"
+
+[[symbol]]
+name = "??_7S004c6220@@6B@"
+address = "0x0054deb0"
+
+[[symbol]]
+name = "??_7S004c8a20@@6B@"
+address = "0x0054e000"
+
+[[symbol]]
+name = "??_7S004c9ff0@@6B@"
+address = "0x0054e0c0"
+
+[[symbol]]
+name = "??_7S0051bcd0@@6B@"
+address = "0x00552170"
