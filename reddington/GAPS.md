@@ -139,3 +139,11 @@ saved-register ones.
 
 0023: `draft` did not see the local that `push ecx` reserves under an exception frame and refused every use of it.
 Such refusals went from 96 to 21 and drafted functions from 1633 to 1700.
+
+Released gates disagree (no patch): for 0x00411d20 a source with a switch is `SAME` with an unpatched v0.98.0 build
+(196 bytes, 13 self-segment references) and `DIFFERENT` with the kit's 0.92.0 gate (208 bytes against 196). The
+project's gate is the kit's, so the function stays `OPEN`. A newer kit gate would take it.
+
+Still not drafted after 0023, by first reason (functions with no source): address outside the frame 21, saved register
+used 15 (`CString` passed by value is one shape), `FILD` 9, stack slot without a value 7, `STOSW` without its registers
+6, computed jump 5, stack depth differs 5, write outside the frame 4.
