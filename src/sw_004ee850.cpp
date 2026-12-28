@@ -1,33 +1,25 @@
-// 0x004ee850 OPEN flags=/O2 /GX size=93
-// OPEN: DIFFERENT size differs: the object's function "?fn_004ee850@@YAPAUfn_005275d2@@XZ" is 80 bytes, declared 93; DISTANCE order=11 size=13 slots=0 regs_local=0 regs_eval=0 bytes=18
-struct fn_005272b0
-{
-    void* operator new(unsigned int);
+// 0x004ee850 MATCH flags=/O2 /MD /GX size=93
+#define _AFXDLL
+#include <afxwin.h>
+#include <afxcoll.h>
+
+// Class and member names are guesses.
+struct B004ffad0 {
+    B004ffad0();
+    ~B004ffad0();
+    virtual void vf0();
+    static void __stdcall operator delete(void *);
+    // STAND-IN: B004ffad0, members at +0x4, what is unknown
+    char unknown_004[0x30];
+};
+struct C0054f9a8 : public B004ffad0 {
+    CPtrArray m_34;
+    // STAND-IN: C0054f9a8, members at +0x48, what is unknown
+    char unknown_048[0x8];
+    virtual void vf0();
 };
 
-struct fn_00404670 : fn_005272b0
+B004ffad0 *fn_004ee850()
 {
-    void __stdcall operator delete(void*);
-};
-
-struct b0_00542028
-{
-    virtual void v0();
-    // STAND-IN: b0_00542028, 24 bytes, members and their offsets unknown
-    char pad[24];
-};
-
-struct fn_005275d2 : public fn_00404670, public b0_00542028
-{
-    fn_005275d2();
-};
-
-struct T005164b0_00542028 : public fn_005275d2
-{
-    virtual void v0();
-};
-
-fn_005275d2* fn_004ee850()
-{
-    return new T005164b0_00542028;
+    return new C0054f9a8;
 }

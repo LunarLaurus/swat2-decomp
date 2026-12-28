@@ -5745,3 +5745,95 @@ address = "0x005164b0"
 [[symbol]]
 name = "??_7C00542610@@6B@"
 address = "0x00542610"
+
+[[symbol]]
+name = "??_7S0040a5f0@@6BI1@@@"
+address = "0x00542260"
+
+[[symbol]]
+name = "??_7S0040a5f0@@6BI2@@@"
+address = "0x00542258"
+
+[[symbol]]
+name = "??3B004ffad0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??_7S0043f3c0@@6B@"
+address = "0x00546198"
+
+[[symbol]]
+name = "??_7S0042a1d0@@6BI1@@@"
+address = "0x00544370"
+
+[[symbol]]
+name = "??_7S0042a1d0@@6BI2@@@"
+address = "0x00544368"
+
+[[symbol]]
+name = "??1B004ffad0@@QAE@XZ"
+address = "0x004ffb60"
+
+[[symbol]]
+name = "??0B004ffad0@@QAE@XZ"
+address = "0x004ffad0"
+
+[[symbol]]
+name = "??_7C0054f978@@6B@"
+address = "0x0054f978"
+
+[[symbol]]
+name = "??_7C0054f9a8@@6B@"
+address = "0x0054f9a8"
+
+[[symbol]]
+name = "??_7C0054f9d8@@6B@"
+address = "0x0054f9d8"
+
+[[symbol]]
+name = "??_7S00434fb0@@6BI1@@@"
+address = "0x005455a8"
+
+[[symbol]]
+name = "??_7S00434fb0@@6BI2@@@"
+address = "0x005455a0"
+
+[[symbol]]
+name = "??_7S00448090@@6B@"
+address = "0x00546a90"
+
+[[symbol]]
+name = "??1CPen@@UAE@XZ"
+address = "0x00442440"
+
+[[symbol]]
+name = "??_7S0048e110@@6B@"
+address = "0x0054b5b0"
+
+[[symbol]]
+name = "??3C004227b0@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??3C00426900@@SGXPAX@Z"
+address = "0x00404670"
+
+[[symbol]]
+name = "??0C004227b0@@QAE@PAUS004226c0@@H@Z"
+address = "0x004227b0"
+
+[[symbol]]
+name = "??0C00426900@@QAE@HHH@Z"
+address = "0x00426900"
+
+[[symbol]]
+name = "??0C0043f260@@QAE@PAUS004226c0@@PAUNode@@1@Z"
+address = "0x0043f260"
+
+[[symbol]]
+name = "??0C00422c50@@QAE@PAUS00422b60@@H@Z"
+address = "0x00422c50"
+
+[[symbol]]
+name = "??0C0043f260@@QAE@PAUS00422b60@@PAUNode@@1@Z"
+address = "0x0043f260"

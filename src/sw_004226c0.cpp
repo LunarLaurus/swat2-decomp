@@ -1,46 +1,51 @@
-// 0x004226c0 OPEN flags=/O2 size=239
-// OPEN: DIFFERENT size differs: the object's function "?fn_004226c0@S1@@QAEXXZ" is 128 bytes, declared 239; DISTANCE order=57 size=111 slots=0 regs_local=5 regs_eval=0 bytes=103
-typedef struct S1 S1;
-typedef struct S2 S2;
-// STAND-IN: unknown type, the members named unk at +0x0 and on only hold their places, what they are is unknown
-struct S1 { virtual void vf0(void); virtual void vf1(void); virtual void vf2(void); virtual void vf3(void); virtual void vf4(void); virtual void vf5(void); virtual int vf6(void); int unk4; int f8; int unkc; int f10; int unk14; int unk18; int f1c; void fn_004226c0(void); };
-struct S2 { int fn_004227b0(S1 *, int); int fn_00426900(int, int, int); int fn_0043f260(S1 *, int, int); };
-S2 *fn_005272b0(char);
+// 0x004226c0 MATCH flags=/O2 /MD /GX size=239
+#define _AFXDLL
+#include <afxwin.h>
 
-void S1::fn_004226c0(void)
+// Class and member names are guesses.
+struct S004226c0;
+struct Node {
+    int f0;
+    static void __stdcall operator delete(void *);
+};
+struct C00426900 : public Node {
+    C00426900(int, int, int);
+    // STAND-IN: C00426900, members at +0x4, what is unknown
+    char unknown_004[0x38];
+};
+struct C004227b0 : public Node {
+    C004227b0(S004226c0 *, int);
+    // STAND-IN: C004227b0, members at +0x4, what is unknown
+    char unknown_004[0x2c];
+};
+struct C0043f260 : public Node {
+    C0043f260(S004226c0 *, Node *, Node *);
+    // STAND-IN: C0043f260, members at +0x4, what is unknown
+    char unknown_004[0x14];
+};
+struct S004226c0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    int f4;
+    int f8;
+    int fc;
+    C0043f260 *f10;
+    // STAND-IN: S004226c0, members at +0x14, what is unknown
+    char unknown_014[8];
+    int f1c;
+    int f20;
+    int f24;
+    void fn_004226c0();
+};
+
+void S004226c0::fn_004226c0()
 {
-    int v1;
-    int v0;
-    S2 *v2;
-    int v3;
-    S2 *v4;
-    int v6;
-    unsigned int v8;
-
-    v0 = 0;
-    v2 = fn_005272b0(0x18);
-    v3 = 0;
-    if (!v2) {
-        this->f10 = v8 = 0;
-        this->vf6();
-        return;
-    }
-    v4 = fn_005272b0(0x30);
-    v0 = 1;
-    v3 = 1;
-    v6 = v4 ? v4->fn_004227b0(this, this->f1c) : 0;
-    v3 = 0;
-    v4 = fn_005272b0(0x3c);
-    v0 = 3;
-    if (!v4) {
-        v3 = 0;
-        v8 = v2->fn_0043f260(this, 0, v6);
-        goto L0042278b;
-    }
-    v3 = 0;
-    v1 = v4->fn_00426900(this->f8, this->f1c, 0x30);
-    v8 = v2->fn_0043f260(this, v1, v6);
-L0042278b:
-    this->f10 = v8;
-    this->vf6();
+    f10 = new C0043f260(this, new C00426900(f8, f1c, 0x30),
+        new C004227b0(this, f1c));
+    vf6();
 }

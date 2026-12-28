@@ -1,20 +1,32 @@
-// 0x0042a1d0 OPEN flags=/O2 size=109
-// OPEN: DIFFERENT size differs: the object's function "?fn_0042a1d0@S1@@QAEXXZ" is 48 bytes, declared 109; DISTANCE order=18 size=61 slots=0 regs_local=1 regs_eval=0 bytes=28
-// OPEN: tried: Reddington draft or search.
-typedef struct S1 S1;
-struct S1 { int f0; int f4; int unk8; int unkc; int unk10; int unk14; int unk18; int f1c; unsigned char f20; void fn_0042a1d0(void); int fn_0043edd0(void); };
-extern int g_00541d94;
-extern int g_00541d9c;
-extern int g_00544368;
-extern int g_00544370;
+// 0x0042a1d0 MATCH flags=/O2 /MD /GX size=109
+#define _AFXDLL
+#include <afxwin.h>
 
-void S1::fn_0042a1d0(void)
+class __declspec(dllimport) CDataObject { public: void SetProperty(int, unsigned char); };
+class __declspec(dllimport) CGraphicalObject { public: CDataObject * GetProperties(void); };
+
+// Class and member names are guesses.
+struct I1 {
+    virtual void vf0();
+};
+struct I2 {
+    virtual void vg0();
+};
+struct B0043edd0 : public I1, public I2 {
+    virtual ~B0043edd0();
+    // STAND-IN: B0043edd0, members at +0x8, what is unknown
+    char unknown_008[0x14];
+};
+struct S0042a1d0 : public B0043edd0 {
+    CGraphicalObject *m_1c;
+    char m_20;
+    virtual ~S0042a1d0();
+    virtual void vf0();
+    virtual void vg0();
+};
+
+S0042a1d0::~S0042a1d0()
 {
-    this->f0 = (int)&g_00544370;
-    this->f4 = (int)&g_00544368;
-    if (this->f20) {
-        ((int (__stdcall *)(int, int))g_00541d94)(0x46, 0);
-        ((int (*)(void))g_00541d9c)();
-    }
-    this->fn_0043edd0();
+    if (m_20)
+        m_1c->GetProperties()->SetProperty(0x46, 0);
 }
