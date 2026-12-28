@@ -136,3 +136,6 @@ away. Such offsets now count under slots only. Distances from a gate with this p
 0022: `draft` did not know the arguments of stubs that jump to imports, MFC among them. It now reads them from the
 decorated name. It drafts the same number of functions, with fewer stack-slot refusals (76 to 65) and four more
 saved-register ones.
+
+0023: `draft` did not see the local that `push ecx` reserves under an exception frame and refused every use of it.
+Such refusals went from 96 to 21 and drafted functions from 1633 to 1700.

@@ -1,0 +1,94 @@
+From a829afea88066f772d6173effb831ba12ac2ffcf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 10:00:31 +0000
+Subject: [PATCH] x86gate: draft sees the local under an exception frame
+
+After the prologue of a function with an exception frame, push ecx makes
+room for a local, as it does at the very start of other functions. Without
+that the frame looked empty and every use of the local was refused. The
+new-expression reader now also passes over the copy of the new memory that
+is kept in that local.
+---
+ internal/adapters/x86/draft/newexpr.go | 26 ++++++++++++++++++++++++++
+ internal/adapters/x86/draft/step.go    |  8 ++++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+
+diff --git a/internal/adapters/x86/draft/newexpr.go b/internal/adapters/x86/draft/newexpr.go
+index 59380a2..0e34026 100644
+--- a/internal/adapters/x86/draft/newexpr.go
++++ b/internal/adapters/x86/draft/newexpr.go
+@@ -3,6 +3,7 @@ package draft
+ import (
+ 	"encoding/binary"
+ 	"fmt"
++	"regexp"
+ 	"strings"
+ 
+ 	"golang.org/x/arch/x86/x86asm"
+@@ -115,6 +116,11 @@ func oneNew(f *csrc.File, i int, deleter string, stdcall bool) bool {
+ 		return body[at-1]
+ 	}
+ 	test := next()
++	// The new memory is also kept in a local for the unwind funclet: "t = o", and t is read by nothing else.
++	spare := ""
++	if copied, from := assigned(test); from != nil && from.Op == csrc.Name && from.Text == object && readOnce(body, copied) {
++		spare, test = copied, next()
++	}
+ 	if test.Kind != csrc.If || len(test.Else) > 0 || len(test.Body) != 1 || test.Body[0].Kind != csrc.Goto ||
+ 		test.E.Op != csrc.Unary || test.E.Text != "!" || test.E.Kids[0].Text != object {
+ 		return false
+@@ -153,11 +159,31 @@ func oneNew(f *csrc.File, i int, deleter string, stdcall bool) bool {
+ 			}
+ 		}
+ 	}
++	if spare != "" {
++		for k, s := range out {
++			if s.Kind == csrc.Decl && s.Label == spare {
++				out = append(out[:k], out[k+1:]...)
++				break
++			}
++		}
++	}
+ 	f.Func.Body = out
+ 	declare(f, newName, deleter, class, params, alloc.Kids[1].Text, stdcall)
+ 	return true
+ }
+ 
++// readOnce reports whether a local is named only by its declaration and by the one assignment to it.
++func readOnce(body []*csrc.Stmt, name string) bool {
++	word := regexp.MustCompile(`\b` + regexp.QuoteMeta(name) + `\b`)
++	var rest []*csrc.Stmt
++	for _, s := range body {
++		if s.Kind != csrc.Decl || s.Label != name {
++			rest = append(rest, s)
++		}
++	}
++	return len(word.FindAllString(csrc.StmtText(rest), -1)) == 1
++}
++
+ // takeMember removes the member function from the structure that declares it and returns its parameters.
+ func takeMember(f *csrc.File, name string) (string, bool) {
+ 	for _, it := range f.Items {
+diff --git a/internal/adapters/x86/draft/step.go b/internal/adapters/x86/draft/step.go
+index fdf8e2b..5e4d5b2 100644
+--- a/internal/adapters/x86/draft/step.go
++++ b/internal/adapters/x86/draft/step.go
+@@ -306,9 +306,13 @@ func (l *lifter) push(x *inst) {
+ 	// Straight after "push ebp; mov ebp,esp" a push of ecx makes room for a local, whatever ecx holds.
+ 	base := st.regs[ebp].v
+ 	framed := x.at == l.entry+3 && base != nil && base.kind == frame && base.num == -4
+-	if l.frame == 0 && isRegister(x.Args[0], ecx) && (framed || l.room && x.at == l.entry) {
++	// So does one that ends the prologue of a function with an exception frame: the record is twelve bytes and the
++	// local lies under it.
++	chained := l.stateSlot < 0 && st.esp == l.stateSlot-12
++	if l.frame == 0 && isRegister(x.Args[0], ecx) && (framed || chained || l.room && x.at == l.entry) {
+ 		l.frame, l.reserved = -st.esp, x.at
+-		if _, ok := l.loc(st.esp); !ok && c.v != nil && c.v.kind != saved {
++		// After an exception frame the push only makes room: the compiler stores what it keeps there again.
++		if _, ok := l.loc(st.esp); !ok && !chained && c.v != nil && c.v.kind != saved {
+ 			w := l.slot(st.esp, 4)
+ 			join(w.typ, c.v.typ)
+ 			l.emit(&stmt{kind: assignTo, to: w, v: l.use(c.v)})
+-- 
+2.43.0
+
